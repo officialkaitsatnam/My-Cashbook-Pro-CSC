@@ -12,6 +12,7 @@ function getTargetSpreadsheet_() {
 }
 
 function doGet(e) {
+  cb83Account_=null;
   var params = (e && e.parameter) ? e.parameter : {};
   var action = String(params.action || "").trim();
   var bridged = handleBridgeRequest_(e);
@@ -1304,10 +1305,14 @@ function handleBridgeRequest_(e) {
         if (!pp || String(pp.email).toLowerCase() !== cb83Account_.email) throw new Error("Account mismatch");
       }
     }
-    if (action === "v88Admin") {
+    if (action === "v93Logout") {
+      CacheService.getScriptCache().remove("CB83_SESSION_"+params.sessionToken); result={ok:true};
+    } else if (action === "v93Sync") { result=v93Sync_(params);
+    } else if (action === "v93AdminSet") { result=v93AdminSet_(params);
+    } else if (action === "v88Admin") {
       if (!cb83Account_ || cb83Account_.id !== "USR-923B8656" || cb83Account_.email !== "csc.kaitsatnam@gmail.com") throw Error("Admin access denied");
       var sh88=getUsersSheet_(SpreadsheetApp.openById(SPREADSHEET_ID));
-      var rows89=sh88.getLastRow()>1?sh88.getRange(2,1,sh88.getLastRow()-1,5).getDisplayValues():[]; result={ok:true,count:rows89.length,users:rows89.map(function(x){return {name:x[1],email:x[2],business:x[4]};})};
+      var rows89=sh88.getLastRow()>1?sh88.getRange(2,1,sh88.getLastRow()-1,5).getDisplayValues():[]; result={ok:true,count:rows89.length,users:rows89.map(function(x){return {name:x[1],email:x[2],business:x[4],id:x[0],blocked:v93Blocked_(x[0])};})};
     } else if (action === "v86Settings") {
       result = v86Settings_(params);
     } else if (action === "getInitialBundle") {
@@ -1434,7 +1439,7 @@ function handleBridgeRequest_(e) {
   }
   var jsonStr = JSON.stringify(result);
   var callback = String(params.callback || "").replace(/[^A-Za-z0-9_$]/g, "");
-  if (callback) {
+  if (false && callback) {
     return ContentService.createTextOutput(callback + "(" + jsonStr + ");")
       .setMimeType(ContentService.MimeType.JAVASCRIPT);
   }
@@ -1693,6 +1698,7 @@ function cb80Confirm_(items) {
 var cb83Account_ = null;
 function cb83Issue_(user) {
   var id=String(user.userId), email=String(user.email).toLowerCase();
+  if(v93Blocked_(id)) throw Error("Account disabled");
   if (!/^USR-[A-Z0-9]+$/.test(id)) throw new Error("Invalid account ID");
   var props=PropertiesService.getScriptProperties(), key="CB83_BOOK_"+id;
   var lock=LockService.getScriptLock(); lock.waitLock(20000);
@@ -1724,7 +1730,9 @@ function cb83Session_(token) {
   if (!/^[a-f0-9-]{72}$/i.test(String(token||""))) throw new Error("Sign in again");
   var raw=CacheService.getScriptCache().get("CB83_SESSION_"+token);
   if (!raw) throw new Error("Session expired. Sign in again");
-  return JSON.parse(raw);
+  var account=JSON.parse(raw);
+  if(v93Blocked_(account.id)) throw Error("Authentication required: account disabled");
+  return account;
 }
 
 function cscStyle_(sh, udh) {
@@ -1745,3 +1753,29 @@ function v86Settings_(p){
  if(p.settings!==undefined||p.rates!==undefined)r.setValues([old]);
  return {ok:true,settings:old[0]?JSON.parse(old[0]):null,rates:old[1]?JSON.parse(old[1]):null};
  }finally{lock.releaseLock();}}
+
+function v93Blocked_(id){return PropertiesService.getScriptProperties().getProperty('V93_BLOCK_'+id)==='1';}
+function v93AdminSet_(p){
+ if(!cb83Account_||cb83Account_.id!=='USR-923B8656'||cb83Account_.email!=='csc.kaitsatnam@gmail.com')throw Error('Admin access denied');
+ if(!/^USR-[A-Z0-9]+$/.test(p.id)||p.id===cb83Account_.id||typeof p.blocked!=='boolean')throw Error('Invalid account');
+ var ss=SpreadsheetApp.openById(SPREADSHEET_ID),sh=getUsersSheet_(ss);
+ if(!sh.getRange(2,1,Math.max(1,sh.getLastRow()-1),1).createTextFinder(p.id).matchEntireCell(true).findNext())throw Error('Account not found');
+ var lock=LockService.getScriptLock();lock.waitLock(10000);try{
+ var log=ss.getSheetByName('Admin_Audit')||ss.insertSheet('Admin_Audit');if(!log.getLastRow())log.appendRow(['Time','Admin','Account','Action']);
+ log.appendRow([new Date(),cb83Account_.id,p.id,p.blocked?'Block':'Activate']);
+ var props=PropertiesService.getScriptProperties();if(p.blocked)props.setProperty('V93_BLOCK_'+p.id,'1');else props.deleteProperty('V93_BLOCK_'+p.id);return {ok:true};
+ }finally{lock.releaseLock();}
+}
+function v93Sync_(p){
+ var lock=LockService.getScriptLock();lock.waitLock(10000);try{
+ var ss=SpreadsheetApp.openById(cb83Account_.book),sh=ss.getSheetByName('Receipt_Cloud_V93');if(!sh){sh=ss.insertSheet('Receipt_Cloud_V93');sh.appendRow(['Receipt ID','JSON']);sh.hideSheet();}
+ var props=PropertiesService.getScriptProperties(),key='V93_CAT_'+cb83Account_.id;
+ var cats=JSON.parse(props.getProperty(key)||'[]');
+ if(p.categories!==undefined){if(!Array.isArray(p.categories)||p.categories.length>100||p.categories.some(function(x){return typeof x!=='string'||x.length>80;}))throw Error('Invalid categories');cats=Array.from(new Set(cats.concat(p.categories)));if(cats.length>100||JSON.stringify(cats).length>3000)throw Error('Category limit');props.setProperty(key,JSON.stringify(cats));}
+ var rows=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,2).getValues():[],seen={};rows.forEach(function(r){seen[r[0]]=r[1];});
+ var incoming=p.receipts||[];if(!Array.isArray(incoming)||incoming.length>50)throw Error('Invalid receipt batch');
+ var add=[];incoming.forEach(function(r){if(!r||!/^R93-[a-f0-9-]{36}$/i.test(r.bill)||!r.fields||!Number.isFinite(Date.parse(r.date)))throw Error('Invalid receipt');var j=JSON.stringify(r);if(j.length>20000)throw Error('Receipt too large');if(seen[r.bill]&&seen[r.bill]!==j)throw Error('Receipt conflict');if(!seen[r.bill]){seen[r.bill]=j;add.push([r.bill,j]);}});
+ if(add.length)sh.getRange(sh.getLastRow()+1,1,add.length,2).setValues(add);
+ return {ok:true,categories:cats,receipts:Object.keys(seen).map(function(k){return JSON.parse(seen[k]);})};
+ }finally{lock.releaseLock();}
+}
