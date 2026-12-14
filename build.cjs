@@ -2,7 +2,7 @@ const fs = require('node:fs');
 fs.rmSync('www', {recursive:true, force:true});
 fs.mkdirSync('www', {recursive:true});
 fs.mkdirSync('assets', {recursive:true});
-for (const name of ['index.html','manifest.json','icon.png','stamp.png','icon-192.png','icon-512.png']) fs.copyFileSync(name, 'www/'+name);
+for (const name of ['index.html','manifest.json','icon.png','icon-192.png','icon-512.png']) fs.copyFileSync(name, 'www/'+name);
 for (const name of ['icon.png','icon-only.png']) fs.copyFileSync(name, 'assets/'+name);
 
 

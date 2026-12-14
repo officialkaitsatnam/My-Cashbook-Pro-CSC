@@ -313,10 +313,10 @@ var cb83Storage = (function(){
         <button type="button" id="navReportsBtn" class="side-nav-btn" onclick="switchView('UDHAAR_HOME', 'navReportsBtn')"><i class="fa-solid fa-book-open"></i><span>Udhaar</span></button>
         <button type="button" id="navAnalyticsBtn" class="side-nav-btn" onclick="switchView('ANALYTICS', 'navAnalyticsBtn')"><i class="fa-solid fa-chart-pie"></i><span>Analytics</span></button>
         <button type="button" id="navToolsBtn" class="side-nav-btn" onclick="switchView('TOOLS', 'navToolsBtn')"><i class="fa-solid fa-wrench"></i><span>Tools</span></button>
-        <button type="button" id="navProfileBtn" class="side-nav-btn" onclick="switchView('PROFILE', 'navProfileBtn')"><i class="fa-solid fa-user-shield"></i><span>Profile</span></button><button type="button" id="navAboutBtn" class="side-nav-btn" onclick="switchView('ABOUT', 'navAboutBtn')"><i class="fa-solid fa-circle-info"></i><span>About Us</span></button>
-        <button type="button" id="navContactBtn" class="side-nav-btn" onclick="switchView('CONTACT', 'navContactBtn')"><i class="fa-solid fa-address-book"></i><span>Contact Us</span></button>
-        <button type="button" id="navPrivacyBtn" class="side-nav-btn" onclick="switchView('PRIVACY', 'navPrivacyBtn')"><i class="fa-solid fa-user-shield"></i><span>Privacy Policy</span></button>
-        <button type="button" id="navTermsBtn" class="side-nav-btn" onclick="switchView('TERMS', 'navTermsBtn')"><i class="fa-solid fa-file-contract"></i><span>Terms &amp; Conditions</span></button>
+        <button type="button" id="navProfileBtn" class="side-nav-btn" onclick="switchView('PROFILE', 'navProfileBtn')"><i class="fa-solid fa-user-shield"></i><span>Profile</span></button>
+        
+        
+        
         <button type="button" id="navLogoutBtn" class="side-nav-btn text-danger" onclick="logoutCurrentUserSession()" title="Logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
       </div>
       <div class="text-center">
@@ -787,7 +787,7 @@ var cb83Storage = (function(){
       <!-- FULL PAGE PROFILE SECTION (v29.0.0) -->
       <div id="profilePageSection" style="display:none;">
         <div class="cb78-hero rounded-4 p-3 mb-3">
-          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V84</span></div>
+          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V90.0.0</span></div>
         </div>
 <div class="cb78-tabs mb-3" role="group" aria-label="Profile sections"><button type="button" data-cb78-tab="account" aria-pressed="true"><i class="fa-solid fa-user"></i><span>Account</span></button><button type="button" data-cb78-tab="business" aria-pressed="false"><i class="fa-solid fa-store"></i><span>Business</span></button><button type="button" data-cb78-tab="security" aria-pressed="false"><i class="fa-solid fa-shield-halved"></i><span>Security</span></button><button type="button" data-cb78-tab="settings" aria-pressed="false"><i class="fa-solid fa-gear"></i><span>Settings</span></button></div><section data-cb78-panel="account">          <div class="col-12">
             <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100">
@@ -857,7 +857,7 @@ var cb83Storage = (function(){
               
             </div>
           </div>
-</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V83.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
+</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V90.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
 
       <!-- FULL PAGE TOOLS SECTION (v29.0.0) -->
       <div id="toolsPageSection" style="display:none;">
@@ -906,7 +906,7 @@ var cb83Storage = (function(){
         </div>
       </div>
 
-      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">APK v83.0.0</span><span id="offlineSyncStatusPill" class="badge bg-success-subtle text-success"><i class="fa-solid fa-cloud-check me-1"></i>Synced</span></div>
+      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">APK V90.0.0</span><span id="offlineSyncStatusPill" class="badge bg-success-subtle text-success"><i class="fa-solid fa-cloud-check me-1"></i>Synced</span></div>
     </main>
   </div>
 
@@ -2812,7 +2812,7 @@ function toggleSettleUdhaar(id) {
 
 <script id="executive-suite-v16">
 (function() {
-  var APP_VERSION_STR = "v83.0.0";
+  var APP_VERSION_STR = "V90.0.0";
   var PROFILE_CACHE_KEY = "cb_user_profile_v16";
   var BIO_ENABLED_KEY = "cb_biometric_enabled_v15";
   var BIO_CRED_ID_KEY = "cb_biometric_cred_id_v15";
@@ -3418,7 +3418,7 @@ function toggleSettleUdhaar(id) {
       "<h3>My Cashbook Pro — Udhaar Statement (" + (party || "All Parties") + ")</h3>" +
       "<div>Owner: kaitsatnam@gmail.com | Generated: " + new Date().toLocaleString("en-IN") + "</div>" +
       "<table><thead><tr><th>#</th><th>Date & Time</th><th>Party</th><th>Note</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody>" +
-      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; APK v83.0.0</div></body></html>"
+      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; APK V90.0.0</div></body></html>"
     );
     w.document.close();
     w.focus();
@@ -3603,7 +3603,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CASHBOOK_BASELINE_LOCK = Object.freeze({
     version: "27.0.0",
-    label: "APK v83.0.0",
+    label: "APK V90.0.0",
     lockedAt: "2026-11-30",
     status: "LOCKED_BASELINE"
   });
@@ -4002,23 +4002,7 @@ function toggleSettleUdhaar(id) {
     }
   };
 
-  document.addEventListener("DOMContentLoaded", function() {
-    var mw = document.querySelector(".main-workspace");
-    if (mw && !document.getElementById("cbInfoFooterBar")) {
-      var footer = document.createElement("footer");
-      footer.id = "cbInfoFooterBar";
-      footer.className = "mt-4 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted no-print";
-      footer.innerHTML =
-        '<div>© 2026 My Cashbook Pro — Satnam Kait</div>' +
-        '<div class="d-flex flex-wrap gap-3">' +
-          '<a href="javascript:void(0)" onclick="switchView(\'ABOUT\',\'navAboutBtn\')" class="text-decoration-none fw-semibold">About Us</a>' +
-          '<a href="javascript:void(0)" onclick="switchView(\'CONTACT\',\'navContactBtn\')" class="text-decoration-none fw-semibold">Contact Us</a>' +
-          '<a href="javascript:void(0)" onclick="switchView(\'PRIVACY\',\'navPrivacyBtn\')" class="text-decoration-none fw-semibold">Privacy Policy</a>' +
-          '<a href="javascript:void(0)" onclick="switchView(\'TERMS\',\'navTermsBtn\')" class="text-decoration-none fw-semibold">Terms &amp; Conditions</a>' +
-        '</div>';
-      mw.appendChild(footer);
-    }
-  });
+
 })();
 </script>
 
@@ -4522,7 +4506,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CB_LOCKED_BASELINE = Object.freeze({
     baseVersion: "v38.0.0",
-    currentVersion: "v83.0.0",
+    currentVersion: "V90.0.0",
     status: "LOCKED_SAFE"
   });
 
@@ -7209,7 +7193,7 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
   window.cbV55ExportJsonBackup = function() {
     var payload = {
       app: "My Cashbook Pro",
-      version: "v83.0.0",
+      version: "V90.0.0",
       exportedAt: new Date().toISOString(),
       upiId: getUpiId58(),
       statementEntries: Array.isArray(window.allEntries) ? window.allEntries : [],
@@ -7713,15 +7697,15 @@ window.cb87Bluetooth=async r=>{try{let p=window.Capacitor.Plugins.DeviceTools,de
 })();</script><script id="cb88">
 (function(){const $=id=>document.getElementById(id),e=window.cb87Escape;
 function stamp(root){const b=v86Business();root.querySelectorAll('.cb-v52-small-stamp-img').forEach(i=>{if(/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(b.stamp||'')){i.src=b.stamp;i.hidden=false;}else{i.removeAttribute('src');i.hidden=true;}});root.querySelectorAll('.cb-v49-stamp-left').forEach(x=>{let d=x.querySelector('.text-muted');if(d)d.textContent=[b.business,b.csc?'CSC ID: '+b.csc:'',b.address].filter(Boolean).join(' • ');});root.querySelectorAll('.cb-v49-stamp-right .text-muted').forEach(x=>x.textContent=b.business);}
-function printSection(id,title){const u=cbGetSavedAuth();if(!u)return;let b=v86Business();$('v88PrintEmail').textContent=u.email||'';$('v88PrintAccount').textContent=b.business;setText('printMonthSubtitle',id==='statementSection'?'Period: '+ensureCurrentMonthSelected():'Udhaar Khata');setText('printGeneratedAt','Printed: '+formatNowDisplayIN());let root=$(id);stamp(root);let clone=root.cloneNode(true);clone.querySelectorAll(".table-responsive").forEach(x=>x.style.overflow="visible");clone.style.display='block';clone.querySelectorAll('.no-print,button,input,select').forEach(x=>x.remove());let head=document.querySelector('.print-title').outerHTML;let compact=document.getElementById("v89PrintMode")?.value!=="standard";let category=document.getElementById("v89Category")?.value||"All categories";if(id==="statementSection")head+='<p>Category: '+e(category)+'</p>';let styles=Array.from(document.querySelectorAll('style,link[rel=stylesheet]')).map(x=>x.outerHTML).join('');let html='<!doctype html><html><head><meta charset="utf-8">'+styles+'<style>.print-title{display:block!important;background:#062873;color:white;padding:8px}.table{width:100%;border-collapse:collapse}td,th{padding:4px;border:1px solid #cbd5e1}body{background:white;margin:6mm}.cb-v49-stamp-box{display:flex;justify-content:space-between}.cb-v52-small-stamp-img{width:90px;height:45px;object-fit:contain} [hidden]{display:none!important} @page{size:A4;margin:7mm} thead{display:table-header-group} tr{break-inside:avoid} .table-responsive{overflow:visible!important} body{margin:0!important} '+(compact?'body,table{font-size:9pt!important} td,th,.ledger-table td,.ledger-table th{padding:2px 3px!important;line-height:1.15!important} .print-title{padding:4px!important} .cat-pill{padding:0!important;font-size:8pt!important} .card{margin-bottom:4px!important} .cb-v52-small-stamp-img{height:36px!important}':'')+'</style></head><body>'+head+clone.outerHTML+'</body></html>';cb87PrintDocument(html,title,'A4');}
+function printSection(id,title){const u=cbGetSavedAuth();if(!u)return;let b=v86Business();$('v88PrintEmail').textContent=u.email||'';$('v88PrintAccount').textContent=b.business;setText('printMonthSubtitle',id==='statementSection'?'Period: '+ensureCurrentMonthSelected():'Udhaar Khata');setText('printGeneratedAt','Printed: '+formatNowDisplayIN());let root=$(id);stamp(root);let clone=root.cloneNode(true);clone.querySelectorAll(".table-responsive").forEach(x=>x.style.overflow="visible");clone.style.display='block';clone.querySelectorAll('.no-print,button,input,select').forEach(x=>x.remove());if(id==='statementSection'){let summary=document.createElement('div');summary.className='v90-print-summary';let keys=[['Opening','cbStripOpeningVal'],['Credit','totalCredit'],['Debit','totalDebit'],['Balance','netBalance'],['Today Cr/Dr','cbStripTodayVal'],['Income','cbStripMonthIncVal'],['Expense','cbStripMonthExpVal']];keys.forEach(([label,key])=>{let cell=document.createElement('div');let name=document.createElement('small');name.textContent=label;let value=document.createElement('strong');value.textContent=$(key)?.textContent||'—';cell.append(name,value);summary.append(cell);});clone.querySelector(':scope > .row.g-3.mb-3')?.remove();clone.querySelector('#cbScreenshot100Strip')?.remove();clone.querySelector('#statementSyncStatus61')?.remove();clone.querySelector('#cbMainCreditDebitRow')?.remove();clone.querySelectorAll('.closing-tag').forEach(x=>x.remove());clone.querySelectorAll('td[colspan="8"]').forEach(x=>x.colSpan=7);clone.prepend(summary);}let head=document.querySelector('.print-title').outerHTML;let compact=document.getElementById("v89PrintMode")?.value!=="standard";let category=document.getElementById("v89Category")?.value||"All categories";if(id==="statementSection")head+='<div class="v90-print-category">Category: '+e(category)+' · Summary: full loaded period; rows: current filters</div>';let styles=Array.from(document.querySelectorAll('style,link[rel=stylesheet]')).map(x=>x.outerHTML).join('');let html='<!doctype html><html><head><meta charset="utf-8">'+styles+'<style>.print-title{display:block!important;background:#062873;color:white;padding:8px}.table{width:100%;border-collapse:collapse}td,th{padding:4px;border:1px solid #cbd5e1}body{background:white;margin:6mm}.cb-v49-stamp-box{display:flex;justify-content:space-between}.cb-v52-small-stamp-img{width:90px;height:45px;object-fit:contain} [hidden]{display:none!important} @page{size:A4;margin:7mm} thead{display:table-header-group} tr{break-inside:avoid} .table-responsive{overflow:visible!important} body{margin:0!important} .v90-print-summary{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:3px 0 5px;break-inside:avoid}.v90-print-summary>div{border:1px solid #b8c8dc;padding:3px 2px;text-align:center;min-width:0}.v90-print-summary small,.v90-print-summary strong{display:block;font-size:8px;overflow-wrap:anywhere}.v90-print-summary strong{font-size:9px;color:#102c58}.v90-print-category{font-size:8px;margin:2px 0} .print-header-top{display:flex;justify-content:space-between;gap:5px}.print-header-top h4{font-size:12px!important}.print-header-sub{display:flex;justify-content:space-between;font-size:8px}.ledger-top-bar{padding:3px!important}.ledger-body-pad{padding:0!important}.ledger-card{box-shadow:none!important;margin:0!important}.ledger-table td{white-space:normal!important;overflow-wrap:anywhere}.ledger-table td:nth-child(n+5){white-space:nowrap!important}.ledger-table td:nth-child(4){font-weight:normal!important} '+(compact?'body,table{font-size:8pt!important} td,th,.ledger-table td,.ledger-table th{padding:1px 2px!important;line-height:1.12!important} .ledger-table th{font-size:8pt!important} .bal-chip{padding:0!important;font-size:8pt!important} .print-title{padding:4px!important} .cat-pill{padding:0!important;font-size:8pt!important} .card{margin-bottom:4px!important} .cb-v52-small-stamp-img{height:36px!important}':'')+'</style></head><body>'+head+clone.outerHTML+'</body></html>';cb87PrintDocument(html,title,'A4');}
 window.printFullMonth=function(){let was=showAllEntries;try{showAllEntries=true;filterTable();printSection('statementSection','Statement');}finally{showAllEntries=was;filterTable();}};window.cbV49SafePrint=window.printFullMonth;window.printSelectedPartyStatement=()=>printSection('udhaarSection','Udhaar Statement');
 function modalPrint(id,title){let root=$(id);if(!root)return;stamp(root);cb87PrintDocument('<html><head><meta charset="utf-8"><style>body{font:12px Arial}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:5px}.cb-v49-stamp-box{display:flex;justify-content:space-between}.cb-v52-small-stamp-img{width:90px;height:45px;object-fit:contain}[hidden]{display:none!important}</style></head><body><h3>'+e(v86Business().business)+' — '+e(title)+'</h3>'+root.outerHTML+'</body></html>',title,'A4');}window.cbV54PrintPartySlip=()=>modalPrint('cbV54PrintablePartySlip','Party Statement');window.cbV55PrintPartySummary=()=>modalPrint('cbV55PrintableSummary','Party Balance Sheet');
 let old=window.cbV55OpenReceiptModal;window.cbV55OpenReceiptModal=function(){old.apply(this,arguments);$('v88ReceiptIdentity').textContent=[v86Business().business,v86Business().csc].filter(Boolean).join(' • ');};
-let panel=document.createElement('div');panel.className='card p-3 my-3';panel.hidden=true;panel.innerHTML='<h5>Admin Dashboard</h5><p id="v88Count"></p><button class="btn btn-outline-primary mb-2" id="v88MyStatement">My Statement</button><button class="btn btn-outline-primary" id="v88MyUdhaar">My Udhaar</button>'; $('profilePageSection').append(panel);$('v88MyStatement').onclick=()=>switchView('STATEMENT','navStatementBtn');$('v88MyUdhaar').onclick=()=>switchView('UDHAAR','navReportsBtn');let render=window.cbRenderFullProfilePage;window.cbRenderFullProfilePage=function(){render.apply(this,arguments);panel.hidden=true;let u=cbGetSavedAuth();if(u?.userId==='USR-923B8656')callGasJsonp('v88Admin',{},r=>{if(cbGetSavedAuth()?.userId===u.userId&&r?.ok){panel.hidden=false;$('v88Count').textContent='Registered users: '+r.count;window.v89AdminRender?.(panel,r);}},()=>{});};
+let panel=document.createElement('div');panel.className='card p-2 my-2 v90-admin';panel.hidden=true;panel.innerHTML='<h6 class="fw-bold mb-1">Administrator · Account directory</h6><p class="small mb-2" id="v88Count"></p><button class="btn btn-outline-primary mb-2" id="v88MyStatement">My Statement</button><button class="btn btn-outline-primary" id="v88MyUdhaar">My Udhaar</button>'; $('profilePageSection').append(panel);$('v88MyStatement').onclick=()=>switchView('STATEMENT','navStatementBtn');$('v88MyUdhaar').onclick=()=>switchView('UDHAAR','navReportsBtn');let render=window.cbRenderFullProfilePage;window.cbRenderFullProfilePage=function(){render.apply(this,arguments);panel.hidden=true;let u=cbGetSavedAuth();if(u?.userId==='USR-923B8656')callGasJsonp('v88Admin',{},r=>{if(cbGetSavedAuth()?.userId===u.userId&&r?.ok){panel.hidden=false;$('v88Count').textContent='Registered users: '+r.count;window.v89AdminRender?.(panel,r);}},()=>{});};
 })();</script><script id="cb89">(function(){
 const $=id=>document.getElementById(id);const wrap=document.createElement('div');wrap.className='no-print d-flex flex-wrap gap-2 my-2';wrap.innerHTML='<label>Category <select id="v89Category" class="form-select form-select-sm"></select></label><label>Print layout <select id="v89PrintMode" class="form-select form-select-sm"><option value="compact">Compact</option><option value="standard">Standard</option></select></label><button type="button" id="v89AddCategory" class="btn btn-outline-primary btn-sm">Add category</button><div id="v89Totals" class="small w-100"></div>';$('statementSection').prepend(wrap);
 function refresh(){let sel=$('v89Category'),old=sel.value;let names=[...new Set([...getAllCategories(),...allEntries.map(x=>String(x.category||'General'))])].sort();sel.replaceChildren(new Option('All categories',''),...names.map(x=>new Option(x,x)));sel.value=names.includes(old)?old:'';}
 let original=window.filterTable;window.filterTable=function(){refresh();original.apply(this,arguments);let c=$('v89Category').value,rows=allEntries.filter(x=>!c||String(x.category||'General')===c);let sum=k=>rows.reduce((a,x)=>a+(Number(x[k])||0),0).toFixed(2);$('v89Totals').textContent='Loaded month category totals (before other filters): '+rows.length+' entries | Credit ₹'+sum('credit')+' | Debit ₹'+sum('debit');};$('v89Category').onchange=()=>window.filterTable();$('v89AddCategory').onclick=()=>{let n=prompt('New category name');if(!n)return;n=n.trim();if(!n||n.length>80||/[<>"']/g.test(n))return alert('Use a category name up to 80 characters, without quotes or angle brackets.');if(!getAllCategories().includes(n)){writeCustomCategories([...readCustomCategories(),n]);populateCategoryDatalist();}refresh();$('v89Category').value=n;window.filterTable();};refresh();
-window.v89AdminRender=function(panel,r){let old=panel.querySelector('.v89-admin');if(old)old.remove();let d=document.createElement('div');d.className='v89-admin mt-3';let h=document.createElement('h6');h.textContent='Registered account directory';d.append(h);let q=document.createElement('input');q.className='form-control mb-2';q.placeholder='Search name or email';d.append(q);let list=document.createElement('div');d.append(list);function draw(){list.replaceChildren();(r.users||[]).filter(u=>[u.name,u.email,u.business].join(' ').toLowerCase().includes(q.value.toLowerCase())).forEach(u=>{let x=document.createElement('div');x.className='border rounded p-2 mb-1';x.textContent=[u.name,u.email,u.business].filter(Boolean).join(' • ');list.append(x);});}q.oninput=draw;draw();panel.append(d);};
-})();</script></body>
+window.v89AdminRender=function(panel,r){let old=panel.querySelector('.v89-admin');if(old)old.remove();let d=document.createElement('div');d.className='v89-admin mt-3';let h=document.createElement('h6');h.textContent='Registered account directory';d.append(h);let q=document.createElement('input');q.className='form-control mb-2';q.placeholder='Search name or email';d.append(q);let list=document.createElement('div');d.append(list);function draw(){list.replaceChildren();(r.users||[]).filter(u=>[u.name,u.email,u.business].join(' ').toLowerCase().includes(q.value.toLowerCase())).forEach(u=>{let x=document.createElement('div');x.className='v90-user-row';x.textContent=[u.name,u.email,u.business].filter(Boolean).join(' • ');list.append(x);});}q.oninput=draw;draw();panel.append(d);};
+})();</script><style id="v90-ui">#profilePageSection{max-width:980px;margin-inline:auto}#profilePageSection .cb78-hero{background:linear-gradient(120deg,#eaf2ff,#fff);border:1px solid #c7d9f2}#profilePageSection .card{border:1px solid #dbe4ef!important;box-shadow:none!important}#profilePageSection .cb78-tabs{display:flex;flex-wrap:wrap;gap:5px}#profilePageSection .cb78-tabs button{flex:1 1 85px} .v90-admin .btn{font-size:.78rem;padding:4px 8px}.v90-admin .v89-admin{margin-top:8px!important}.v90-admin .v89-admin>div:last-child{max-height:260px;overflow:auto}.v90-user-row{padding:5px 2px;border-bottom:1px solid #dbe4ef;font-size:.78rem;overflow-wrap:anywhere}.v90-admin input{font-size:.8rem}#infoPagesSection .card-body{padding:10px!important}#infoPagesSection .btn-group{flex-wrap:wrap}</style><script id="v90-profile">(function(){const root=document.getElementById('profilePageSection'),info=document.getElementById('infoPagesSection'),tabs=root.querySelector('.cb78-tabs');const tab=document.createElement('button');tab.type='button';tab.dataset.cb78Tab='legal';tab.setAttribute('aria-pressed','false');tab.innerHTML='<i class="fa-solid fa-circle-info"></i><span>Help & Legal</span>';tabs.append(tab);const section=document.createElement('section');section.dataset.cb78Panel='legal';section.hidden=true;section.append(info);root.append(section);info.style.display='block';const old=window.switchView;window.switchView=function(view,id){const legal=['ABOUT','CONTACT','PRIVACY','TERMS'].includes(view);const result=old.call(this,legal?'PROFILE':view,legal?'navProfileBtn':id);info.style.display='block';if(legal){tab.click();window.cbShowInfoPageTab(view);}return result;};info.querySelector('button[onclick*="Back"]')?.remove();})();</script></body>
 </html>

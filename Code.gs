@@ -1537,26 +1537,6 @@ function doPost(e) {
 
 
 // --- v16 Fast Cache & Combined Initial Bundle ---
-function cbCacheGet_(key) {
-  key = (cb83Account_ ? cb83Account_.id : "system") + ":" + key;
-  try {
-    var raw = CacheService.getScriptCache().get(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch (e) {
-    return null;
-  }
-}
-
-function cbCachePut_(key, obj, sec) {
-  key = (cb83Account_ ? cb83Account_.id : "system") + ":" + key;
-  try {
-    var str = JSON.stringify(obj);
-    if (str && str.length < 95000) {
-      CacheService.getScriptCache().put(key, str, sec || 60);
-    }
-  } catch (e) {}
-}
-
 function cbCacheBustAll_(monthKey) {
   try {
     var tz = Session.getScriptTimeZone() || "Asia/Kolkata";
