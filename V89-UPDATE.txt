@@ -1,0 +1,1 @@
+V89 web test: deploy Code.gs as new version; upload index.html to GitHub. Existing category field retained; category filter, loaded-month totals, local custom categories, compact statement and Udhaar print, read-only admin directory. No blocking, backup, announcements or cloud category sync implemented. No live tests performed. APK later.

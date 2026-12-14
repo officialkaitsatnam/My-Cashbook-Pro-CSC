@@ -1,0 +1,6 @@
+V85 CSC — incremental sync safety update, based on V84.
+1. Back up your existing Code.gs and index.html. Do not delete any user sheets.
+2. CSC Master > Extensions > Apps Script: replace Code.gs with this package's Code.gs. Save, Manage deployments > Edit > New version > Deploy. Keep existing URL.
+3. CSC GitHub repository: replace index.html only. Do not publish private import scripts or financial data. Keep native and workflow folder structure.
+4. Test old email login, mobile login, new registration, profile, separate user sheets, add/edit/delete on dummy accounts, and retry confirmation. Test APK via Actions only after web testing.
+Changes: reject conflicting reuse of a transaction sync ID; reject invalid edit row instead of appending; guard pending confirmation callbacks against changed account context. Existing duplicate IDs are not rewritten. No live data migration. No OTP, no Android compile or live integration test performed. All other V84 files preserved. Row-index edits still require fresh data; full concurrent edit protection is not implemented.

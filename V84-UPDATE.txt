@@ -1,0 +1,1 @@
+Deploy Code.gs as a new version of existing CSC deployment, then replace index.html. Test with dummy users. No OTP mobile verification. Existing email login remains. No private import scripts included.

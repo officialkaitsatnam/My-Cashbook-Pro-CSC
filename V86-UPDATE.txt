@@ -1,0 +1,7 @@
+V86 CSC pilot — backup V85 before updating.
+1. Replace Apps Script Code.gs; save and deploy a new version of existing web app.
+2. Replace GitHub index.html. For Android build also replace native/DeviceTools.java. Keep directory paths. Do not upload private import scripts.
+3. Sign in, open Profile > Business & Receipt Settings, verify details, upload own stamp and save. Existing owner ID has editable CSC/mobile defaults. Other accounts have no owner-specific defaults.
+4. Rate list: enter a new name and rate; entering the same name updates its rate. Select product in receipt, quantity multiplies rate. Existing single-service receipt storage is retained.
+5. Print: 58/80/85 mm or A5. Select actual printer paper in driver and disable browser headers/footers. Bluetooth is text plus optional custom stamp; not exact browser layout.
+6. Test with a second account before production. Cloud settings sync on profile/rate card opening; no conflict resolution for simultaneous edits. Receipt history remains local. No live database changes made by packaging.
