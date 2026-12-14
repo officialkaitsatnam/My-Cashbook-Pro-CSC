@@ -1,0 +1,1 @@
+V95: Half-page service column left aligned; customer name/mobile/address first; manual and saved services require confirmation before adding. Backend unchanged. Test browser and physical printing before APK build.
