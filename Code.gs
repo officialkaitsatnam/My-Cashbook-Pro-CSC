@@ -1307,9 +1307,11 @@ function handleBridgeRequest_(e) {
     }
     if (action === "v93Logout") {
       CacheService.getScriptCache().remove("CB83_SESSION_"+params.sessionToken); result={ok:true};
+    } else if (action === "v97ReceiptTools") { result=v97ReceiptTools_(params);
     } else if (action === "v96Business") { result=v96Business_(params);
     } else if (action === "v93Sync") { result=v93Sync_(params);
     } else if (action === "v93AdminSet") { result=v93AdminSet_(params);
+    } else if (action === "v99AdminOverview") { result=v99AdminOverview_();
     } else if (action === "v88Admin") {
       if (!cb83Account_ || cb83Account_.id !== "USR-923B8656" || cb83Account_.email !== "csc.kaitsatnam@gmail.com") throw Error("Admin access denied");
       var sh88=getUsersSheet_(SpreadsheetApp.openById(SPREADSHEET_ID));
@@ -1799,4 +1801,29 @@ function v96Business_(p){
  else if(p.op!=='list')throw Error('Invalid operation');
  return {ok:true,apps:rows(apps),tickets:rows(tickets).filter(function(x){return x.owner===a.id;}),news:props.getProperty('V96_NEWS')||''};
  }finally{lock.releaseLock();}
+}
+
+// Account-scoped sequential display references; UUID remains the immutable receipt key.
+function v97ReceiptTools_(p){
+ var ss=getTargetSpreadsheet_(), lock=LockService.getScriptLock();lock.waitLock(10000);
+ try{
+ var source=ss.getSheetByName('Receipt_Cloud_V93');
+ var records=source&&source.getLastRow()>1?source.getRange(2,1,source.getLastRow()-1,2).getValues():[];
+ var sh=ss.getSheetByName('Receipt_References_V97');if(!sh){sh=ss.insertSheet('Receipt_References_V97');sh.appendRow(['Receipt ID','Sequence']);sh.hideSheet();}
+ var rows=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,2).getValues():[], map={},max=0;
+ rows.forEach(function(r){map[r[0]]=r[1];max=Math.max(max,Number(r[1])||0);});
+ var add=[];records.forEach(function(r){if(/^R93-[a-f0-9-]{36}$/i.test(r[0])&&!map[r[0]]){map[r[0]]=++max;add.push([r[0],max]);}});
+ if(add.length)sh.getRange(sh.getLastRow()+1,1,add.length,2).setValues(add);
+ return {ok:true,refs:map};
+ }finally{lock.releaseLock();}
+}
+
+function v99AdminOverview_(){
+ if(!cb83Account_||cb83Account_.id!=="USR-923B8656"||cb83Account_.email!=="csc.kaitsatnam@gmail.com")throw Error("Admin access denied");
+ var ss=SpreadsheetApp.openById(SPREADSHEET_ID), sh=getUsersSheet_(ss), props=PropertiesService.getScriptProperties().getProperties();
+ var users=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,1).getDisplayValues():[], blocked=users.filter(function(r){return props['V93_BLOCK_'+r[0]]==='1';}).length;
+ var audit=ss.getSheetByName('Admin_Audit'), logs=[], tickets=ss.getSheetByName('Support_V96'), open=0,closed=0;
+ if(audit&&audit.getLastRow()>1){var n=Math.min(50,audit.getLastRow()-1);logs=audit.getRange(audit.getLastRow()-n+1,1,n,4).getDisplayValues().reverse();}
+ if(tickets&&tickets.getLastRow()>1)tickets.getRange(2,2,tickets.getLastRow()-1,1).getValues().forEach(function(r){try{var x=JSON.parse(r[0]);if(x.status==='Closed')closed++;else if(x.status==='Open')open++;}catch(e){}});
+ return {ok:true,total:users.length,blocked:blocked,active:users.length-blocked,open:open,closed:closed,logs:logs,news:props.V96_NEWS||'',checked:new Date().toISOString()};
 }
