@@ -1,9 +1,10 @@
 {
   "name": "my-cashbook-pro",
-  "version": "100.0.0",
+  "version": "101.0.0",
   "description": "My Cashbook Pro Web & Android APK",
   "scripts": {
-    "build": "node scripts/build.cjs"
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/test-v101.cjs"
   },
   "dependencies": {
     "@capacitor/android": "^6.0.0",

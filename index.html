@@ -1392,8 +1392,8 @@ function formatNowDisplayIN() {
         if (q && String(item.description || "").toLowerCase().indexOf(q) === -1 && String(item.category || "").toLowerCase().indexOf(q) === -1 && String(item.credit || "").toLowerCase().indexOf(q) === -1 && String(item.debit || "").toLowerCase().indexOf(q) === -1) return false;
         if (document.getElementById("v89Category")?.value && String(item.category || "General") !== document.getElementById("v89Category").value) return false;
         var rd = String(item.rawDate || "");
-        if (fDate && rd && rd < fDate) return false;
-        if (tDate && rd && rd > tDate) return false;
+        if (fDate && (!rd || rd < fDate)) return false;
+        if (tDate && (!rd || rd > tDate)) return false;
         if (currentQuickFilter === "CREDIT") return (Number(item.credit) || 0) > 0;
         if (currentQuickFilter === "DEBIT") return (Number(item.debit) || 0) > 0;
         return true;
@@ -7780,7 +7780,7 @@ function overview(){api('v99AdminOverview',{},a=>{counts(a);news.value=a.news||'
 <style id="v100-filter-style">#v100Filtered{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 10px;margin:6px 0;border:1px solid #b8c8dc;border-radius:8px;font-size:.85rem}#v100Filtered strong{flex-basis:100%}@media print{#v100Filtered{font-size:8pt;break-inside:avoid;padding:3px;margin:3px 0}}</style><script id="v100-filter">(function(){
 const $=id=>document.getElementById(id), box=document.createElement('div');box.id='v100Filtered';box.setAttribute('role','status');$('v89Category').closest('.no-print').after(box);
 function summarize(rows){const paise=v=>{const n=Number(v);return Number.isFinite(n)?Math.round(n*100):0};let credit=0,debit=0;for(const r of rows){credit+=paise(r.credit);debit+=paise(r.debit)}return {count:rows.length,credit,debit,net:credit-debit};}
-function draw(rows){const a=summarize(rows), money=n=>'₹'+(n/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});const h=document.createElement('strong');h.textContent=($('v89Category').value||'All categories')+' — Filtered totals (loaded period)';box.replaceChildren(h);for(const [k,v] of [['Entries',a.count],['Credit',money(a.credit)],['Debit',money(a.debit)],['Net',money(a.net)]]){const x=document.createElement('span');x.textContent=k+': '+v;box.append(x)}}
+function draw(rows){const a=summarize(rows), money=n=>'₹'+(n/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});const h=document.createElement('strong');h.textContent=($('v89Category').value||'All categories')+' — Filtered totals (all matching records in loaded period)';box.replaceChildren(h);for(const [k,v] of [['Entries',a.count],['Credit',money(a.credit)],['Debit',money(a.debit)],['Net',money(a.net)]]){const x=document.createElement('span');x.textContent=k+': '+v;box.append(x)}}
 const original=window.renderTable;window.renderTable=function(rows){const result=original.apply(this,arguments);if(Array.isArray(rows))draw(rows);return result;};draw([]);window.filterTable();
 })();</script>
 </body>

@@ -1,0 +1,10 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');let n=0;
+for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(/\bsrc\s*=/.test(m[1]))continue;new vm.Script(m[2]);n++;}
+new vm.Script(fs.readFileSync('Code.gs','utf8'));
+const filter=html.slice(html.indexOf('    function filterTable() {'),html.indexOf('    /* Order: S.No.'));
+const summary=html.match(/function summarize\(rows\)\{[^\n]+/)[0];
+let fields={searchInput:{value:''},fromDateFilter:{value:''},toDateFilter:{value:''},v89Category:{value:''}};
+let result;const ctx=vm.createContext({document:{getElementById:k=>fields[k]},currentQuickFilter:'ALL',allEntries:[{category:'Shop Income',credit:100.10,rawDate:'2026-12-01'},{category:'Shop Income',credit:300,rawDate:'2026-12-02'},{category:'Shop Income',debit:50.05,rawDate:'2026-12-02'},{category:'Other',credit:10,rawDate:'2026-12-03'},{category:'Other',credit:5,rawDate:''}],renderTable:r=>result=r});vm.runInContext(filter+'\n'+summary,ctx);
+function check(expected){vm.runInContext('filterTable()',ctx);ctx.rows=result;assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(summarize(rows))',ctx)),expected);}
+check({count:5,credit:41510,debit:5005,net:36505});fields.v89Category.value='Shop Income';check({count:3,credit:40010,debit:5005,net:35005});fields.fromDateFilter.value='2026-12-02';check({count:2,credit:30000,debit:5005,net:24995});ctx.currentQuickFilter='DEBIT';check({count:1,credit:0,debit:5005,net:-5005});ctx.currentQuickFilter='ALL';fields.v89Category.value='Other';check({count:1,credit:1000,debit:0,net:1000});fields.v89Category.value='Missing';check({count:0,credit:0,debit:0,net:0});fields.v89Category.value='';fields.fromDateFilter.value='';ctx.allEntries=Array.from({length:200},()=>({credit:.1,category:'Custom'}));check({count:200,credit:2000,debit:0,net:2000});console.log(`${n} inline scripts and backend syntax passed; 7 accounting tests passed.`);
