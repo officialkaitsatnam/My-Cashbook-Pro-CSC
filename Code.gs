@@ -54,8 +54,6 @@ function getNextMonthKey_(monthKey) {
   return nextDate.getFullYear() + "-" + String(nextDate.getMonth() + 1).padStart(2, "0");
 }
 
-function cb97Money_(value) { return Math.sign(value) * Math.round((Math.abs(value) + Number.EPSILON) * 100) / 100; }
-
 function parseMoney_(val) {
   if (typeof val === "number") return isNaN(val) ? 0 : val;
   var cleaned = String(val || "0").replace(/[^0-9.-]/g, "");
@@ -124,7 +122,14 @@ function getOrCreateMonthSheet_(ss, monthKey) {
   var sh = ss.getSheetByName(tabName);
   if (sh) return sh;
 
-  // Preserve existing conflict and backup sheets.
+  var allSh = ss.getSheets();
+  for (var k = allSh.length - 1; k >= 0; k--) {
+    var nm = allSh[k].getName();
+    if (nm.indexOf("Copy of " + tabName) === 0 || nm.indexOf(tabName + "_conflict") === 0) {
+      try { ss.deleteSheet(allSh[k]); } catch (eDel) {}
+    }
+  }
+
   var templateSh = findNovemberTemplateSheet_(ss);
   var headerRow = 5;
 
@@ -137,7 +142,7 @@ function getOrCreateMonthSheet_(ss, monthKey) {
     sh.getRange("A1").setValue("MY CASHBOOK — FINANCIAL LEDGER & PERFORMANCE (" + tabName.toUpperCase() + ")");
 
     // Clear old entries below header row (row 6 onwards) while preserving formatting
-    var maxRows = sh.getLastRow();
+    var maxRows = sh.getMaxRows();
     var maxCols = Math.max(sh.getLastColumn(), 8);
     if (maxRows > headerRow) {
       sh.getRange(headerRow + 1, 1, maxRows - headerRow, maxCols).clearContent();
@@ -205,12 +210,12 @@ function ensureNextMonthTabIfDue_() {
       getOrCreateMonthSheet_(ss, getNextMonthKey_(curMonthKey));
     }
     ensureUdhaarSheet_(ss);
-  } catch (err) { console.error("Month preparation failed: " + err.message); }
+  } catch (err) {}
 }
 
 function parseDateTimeInput_(rawStr, zone) {
   var tz = zone || getTargetSpreadsheet_().getSpreadsheetTimeZone() || "Asia/Kolkata";
-  if (rawStr instanceof Date && !isNaN(rawStr.getTime())) return {dateObj:rawStr,displayStr:Utilities.formatDate(rawStr,tz,"dd/MM/yyyy hh:mm a"),isoLocal:Utilities.formatDate(rawStr,tz,"yyyy-MM-dd'T'HH:mm")};
+  if (rawStr instanceof Date) rawStr = Utilities.formatDate(rawStr, tz, "yyyy-MM-dd HH:mm:ss");
   var fallback = new Date();
   if (!rawStr) {
     return {
@@ -221,10 +226,6 @@ function parseDateTimeInput_(rawStr, zone) {
   }
   var s = String(rawStr).trim();
 
-  if (/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
-    var absolute = new Date(s);
-    if (!isNaN(absolute.getTime())) return {dateObj:absolute, displayStr:Utilities.formatDate(absolute,tz,"dd/MM/yyyy hh:mm a"), isoLocal:Utilities.formatDate(absolute,tz,"yyyy-MM-dd'T'HH:mm")};
-  }
   // Case 1: ISO local "YYYY-MM-DDTHH:mm" or "YYYY-MM-DD HH:mm(:ss)"
   var mIsoDt = s.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?/);
   if (mIsoDt) {
@@ -273,7 +274,7 @@ function parseDateTimeInput_(rawStr, zone) {
 
 function ensureUdhaarSheet_(ss) {
   var sh = ss.getSheetByName(UDHAAR_SHEET_NAME);
-  var tz = ss.getSpreadsheetTimeZone() || "Asia/Kolkata";
+  var tz = Session.getScriptTimeZone() || "Asia/Kolkata";
   if (!sh) {
     sh = ss.insertSheet(UDHAAR_SHEET_NAME);
   }
@@ -349,8 +350,6 @@ function ensureUdhaarSheet_(ss) {
         ]);
       }
     }
-    // Preserve a full copy before legacy migration changes the original.
-    sh.copyTo(ss).setName("Udhaar_Backup_" + Utilities.getUuid().slice(0,8));
     sh.clear();
     if (migrated.length > 0) {
       sh.getRange(6, 1, migrated.length, 9).setValues(migrated);
@@ -412,7 +411,7 @@ function formatUdhaarSheetRows_(sh, changedRow) {
       var a = parseMoney_(r[4]), b = parseMoney_(r[5]);
       var valid = !!String(r[2] || "").trim() || a !== 0 || b !== 0;
       var settled = String(r[6] || "").toLowerCase().indexOf("settled") !== -1;
-      if (valid) { count++; if (!settled) { lena = cb97Money_(lena+a); dena = cb97Money_(dena+b); } }
+      if (valid) { count++; if (!settled) { lena += a; dena += b; } }
       serial.push([valid ? count : r[0]]);
       amounts.push(valid ? [a,b,settled ? "✅ SETTLED" : "⏳ PENDING"] : [r[4],r[5],r[6]]);
       backgrounds.push(Array(9).fill(settled ? "#f1f5f9" : (i % 2 ? "#f8fafc" : "#ffffff")));
@@ -439,7 +438,7 @@ function formatUdhaarSheetRows_(sh, changedRow) {
   }
   sh.getRange("A3").setValue(lena);
   sh.getRange("C3").setValue(dena);
-  sh.getRange("E3").setValue(cb97Money_(lena-dena));
+  sh.getRange("E3").setValue(lena-dena);
   sh.getRange("H3").setValue(count);
 }
 
@@ -555,9 +554,9 @@ function recalculateMonthSheet_(sh, headerRow) {
       continue;
     }
     validCount++;
-    running = cb97Money_(running + cr - dr);
-    totCr = cb97Money_(totCr + cr);
-    totDr = cb97Money_(totDr + dr);
+    running += (cr - dr);
+    totCr += cr;
+    totDr += dr;
     snoCol.push([validCount]);
     balCol.push([running]);
   }
@@ -617,8 +616,8 @@ function getDashboardDataUncached_(monthKey) {
     var runningBalance = 0;
     var totalCredit = 0;
     var totalDebit = 0;
-    var categoryTotals = Object.create(null);
-    var dailyTrend = Object.create(null);
+    var categoryTotals = {};
+    var dailyTrend = {};
     var entries = [];
 
     for (var i = 0; i < values.length; i++) {
@@ -633,16 +632,16 @@ function getDashboardDataUncached_(monthKey) {
 
       if (!desc && cr === 0 && dr === 0) continue;
 
-      runningBalance = cb97Money_(runningBalance + cr - dr);
-      totalCredit = cb97Money_(totalCredit + cr);
-      totalDebit = cb97Money_(totalDebit + dr);
+      runningBalance += (cr - dr);
+      totalCredit += cr;
+      totalDebit += dr;
 
       if (dr > 0) {
-        categoryTotals[cat] = cb97Money_((Number(categoryTotals[cat]) || 0) + dr);
+        categoryTotals[cat] = (Number(categoryTotals[cat]) || 0) + dr;
       }
       if (!dailyTrend[rawD]) dailyTrend[rawD] = { credit: 0, debit: 0 };
-      dailyTrend[rawD].credit = cb97Money_(dailyTrend[rawD].credit + cr);
-      dailyTrend[rawD].debit = cb97Money_(dailyTrend[rawD].debit + dr);
+      dailyTrend[rawD].credit += cr;
+      dailyTrend[rawD].debit += dr;
 
       entries.push({
         rowIndex: sheetRowNum,
@@ -688,14 +687,16 @@ function saveTransaction_(payload) {
   try {
     lock.waitLock(15000);
     var ss = getTargetSpreadsheet_();
-    var tz = ss.getSpreadsheetTimeZone() || "Asia/Kolkata";
+    var tz = Session.getScriptTimeZone() || "Asia/Kolkata";
     var rawDateStr = (payload && payload.date) ? String(payload.date).trim() : Utilities.formatDate(new Date(), tz, "yyyy-MM-dd");
-    if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(rawDateStr)) throw Error("Invalid transaction date");
     var monthKey = rawDateStr.slice(0, 7);
+    var sh = getOrCreateMonthSheet_(ss, monthKey);
+    var headerRow = findHeaderRow_(sh);
+
     var rowIndex = payload && payload.rowIndex ? Number(payload.rowIndex) : 0;
     var nowTimePart = Utilities.formatDate(new Date(), tz, "HH:mm:ss");
-    var dateObj = Utilities.parseDate(rawDateStr + " " + nowTimePart, tz, "yyyy-MM-dd HH:mm:ss");
-    if (isNaN(dateObj.getTime()) || Utilities.formatDate(dateObj,tz,"yyyy-MM-dd") !== rawDateStr) throw Error("Invalid transaction date");
+    var dateObj = new Date(rawDateStr + "T" + nowTimePart);
+    if (isNaN(dateObj.getTime())) dateObj = new Date();
 
     var desc = String((payload && payload.description) || "").trim();
     var cat = String((payload && payload.category) || "General").trim() || "General";
@@ -703,9 +704,6 @@ function saveTransaction_(payload) {
     var dr = parseFloat(payload && payload.debit);
     cr = isNaN(cr) || cr < 0 ? 0 : cr;
     dr = isNaN(dr) || dr < 0 ? 0 : dr;
-    if (!Number.isFinite(cr) || !Number.isFinite(dr) || (cr > 0 && dr > 0) || (cr === 0 && dr === 0)) throw Error("Enter one valid positive amount");
-    var sh = getOrCreateMonthSheet_(ss, monthKey);
-    var headerRow = findHeaderRow_(sh);
     var typeTag = cr > 0 ? "📈 CREDIT" : "📉 DEBIT";
 
     var requestId = String(payload && payload.cb80Id || "");
@@ -723,8 +721,6 @@ function saveTransaction_(payload) {
         var old=sh.getRange(found,2,1,7).getValues()[0];
         var oldDate=old[0] instanceof Date ? Utilities.formatDate(old[0],tz,"yyyy-MM-dd") : String(old[0]).slice(0,10);
         if(oldDate!==rawDateStr || String(old[1])!==desc || Number(old[2]||0)!==cr || Number(old[3]||0)!==dr || String(old[5])!==cat) throw Error("Sync ID conflict. Refresh and review the existing entry before retrying.");
-        recalculateMonthSheet_(sh, headerRow);
-        cbCacheBustAll_(monthKey);
         return {ok:true,rowIndex:found,monthKey:monthKey};
       }
     }
@@ -750,15 +746,12 @@ function saveTransaction_(payload) {
 }
 
 function deleteTransaction_(rowIndex, monthKey) {
-  var lock = LockService.getScriptLock();
   try {
-    lock.waitLock(15000);
     var ss = getTargetSpreadsheet_();
     var sh = ss.getSheetByName(monthKeyToTabName_(monthKey));
     if (!sh) return { ok: false, error: "Month sheet not found." };
     var headerRow = findHeaderRow_(sh);
     var rIdx = Number(rowIndex);
-    if (!Number.isInteger(rIdx) || rIdx <= headerRow || rIdx > sh.getLastRow()) return {ok:false,error:"Entry no longer exists. Refresh before deleting."};
     if (rIdx > headerRow && rIdx <= sh.getLastRow()) {
       sh.deleteRow(rIdx);
       recalculateMonthSheet_(sh, headerRow);
@@ -767,13 +760,11 @@ function deleteTransaction_(rowIndex, monthKey) {
     return { ok: true };
   } catch (err) {
     return { ok: false, error: err && err.message ? err.message : String(err) };
-  } finally { if (lock.hasLock()) lock.releaseLock(); }
+  }
 }
 
 function clearMonthEntries_(monthKey) {
-  var lock = LockService.getScriptLock();
   try {
-    lock.waitLock(15000);
     var ss = getTargetSpreadsheet_();
     var sh = ss.getSheetByName(monthKeyToTabName_(monthKey));
     if (!sh) return { ok: true, message: "No sheet found for this month." };
@@ -789,7 +780,7 @@ function clearMonthEntries_(monthKey) {
     return { ok: true, message: "Cleared " + count + " entries!" };
   } catch (err) {
     return { ok: false, error: err && err.message ? err.message : String(err) };
-  } finally { if (lock.hasLock()) lock.releaseLock(); }
+  }
 }
 
 function getUdhaarEntries_(monthKey) {
@@ -852,15 +843,12 @@ function getUdhaarEntries_(monthKey) {
 }
 
 function saveUdhaarEntry_(item) {
-  var lock = LockService.getScriptLock();
   try {
-    lock.waitLock(15000);
     var ss = getTargetSpreadsheet_();
     var sh = ensureUdhaarSheet_(ss);
     var targetId = String((item && item.id) || "").trim();
     var isDena = (item && item.type === "DENA");
-    var amtNum = Number(item && item.amount);
-    if (!Number.isFinite(amtNum) || amtNum <= 0) throw Error("Invalid Udhaar amount");
+    var amtNum = Number(item && item.amount) || 0;
     var lenaVal = isDena ? 0 : amtNum;
     var denaVal = isDena ? amtNum : 0;
     var partyStr = String((item && item.party) || "").trim();
@@ -895,7 +883,7 @@ function saveUdhaarEntry_(item) {
     return { ok: true, updated: updated, dateTime: dtInfo.displayStr, dateTimeInput: dtInfo.isoLocal };
   } catch (err) {
     return { ok: false, error: err && err.message ? err.message : String(err) };
-  } finally { if (lock.hasLock()) lock.releaseLock(); }
+  }
 }
 
 function settleUdhaarEntry_(id, settledBool, settledDateStr) {
@@ -921,7 +909,7 @@ function settleUdhaarEntry_(id, settledBool, settledDateStr) {
       for (var i = 0; i < rows.length; i++) {
         if (String(rows[i][8] || "").trim() === String(id).trim()) {
           found = true; changedRow = 6+i;
-          if (settledBool && String(rows[i][6]).toLowerCase().indexOf("settled") !== -1) return { ok: true, settledDate: rows[i][7] instanceof Date ? Utilities.formatDate(rows[i][7],tz,"dd/MM/yyyy hh:mm a") : String(rows[i][7] || "") };
+          if (settledBool && String(rows[i][6]).toLowerCase().indexOf("settled") !== -1) return { ok: true, settledDate: String(rows[i][7] || "") };
           if (!settledBool && String(rows[i][6]).toLowerCase().indexOf("settled") === -1) { syncUdhaarSettlementToCashbook_(ss, id, "", "", "LENA", 0, false, new Date()); return {ok:true, recoveredDate: rows[i][7] instanceof Date ? Utilities.formatDate(rows[i][7], tz, "dd/MM/yyyy hh:mm a") : String(rows[i][7] || "")}; }
           if (!settledBool && rows[i][7]) nowDt = parseDateTimeInput_(rows[i][7], tz).dateObj;
           party = String(rows[i][2] || "").trim();
@@ -950,9 +938,7 @@ function settleUdhaarEntry_(id, settledBool, settledDateStr) {
 }
 
 function deleteUdhaarEntryOnSheet_(id) {
-  var lock = LockService.getScriptLock();
   try {
-    lock.waitLock(15000);
     var ss = getTargetSpreadsheet_();
     var sh = ensureUdhaarSheet_(ss);
     if (sh.getLastRow() >= 6) {
@@ -970,7 +956,7 @@ function deleteUdhaarEntryOnSheet_(id) {
     return { ok: true };
   } catch (err) {
     return { ok: false, error: err && err.message ? err.message : String(err) };
-  } finally { if (lock.hasLock()) lock.releaseLock(); }
+  }
 }
 
 function getExcelExportInfo_(monthKey) {
@@ -1311,7 +1297,6 @@ function handleBridgeRequest_(e) {
   var result = { ok: false, error: "Unknown action: " + action };
   try {
     if (!e.postData) throw new Error("Use secure POST API");
-    if (["deleteTransaction","clearMonthEntries"].indexOf(action)>=0 && !/^\d{4}-(0[1-9]|1[0-2])$/.test(String(params.monthKey || params.month || ""))) throw Error("Invalid ledger month");
     var publicActions = ["registerAccountOnSheet","loginAccountOnSheet","verifyGoogleLogin","sendPasswordResetOtp","resetPasswordWithOtp"];
     if (publicActions.indexOf(action) < 0) {
       cb83Account_ = cb83Session_(params.sessionToken);
@@ -1322,6 +1307,7 @@ function handleBridgeRequest_(e) {
     }
     if (action === "v93Logout") {
       CacheService.getScriptCache().remove("CB83_SESSION_"+params.sessionToken); result={ok:true};
+    } else if (action === "v96Business") { result=v96Business_(params);
     } else if (action === "v93Sync") { result=v93Sync_(params);
     } else if (action === "v93AdminSet") { result=v93AdminSet_(params);
     } else if (action === "v88Admin") {
@@ -1677,9 +1663,7 @@ function getInitialBundle_(monthKey) {
     var tz = Session.getScriptTimeZone() || "Asia/Kolkata";
     var mk = String(monthKey || Utilities.formatDate(new Date(), tz, "yyyy-MM")).trim();
     var dash = getDashboardData_(mk);
-    if (!dash || !dash.ok) return dash || {ok:false,error:"Dashboard unavailable"};
     var udh = getUdhaarEntries_(mk);
-    if (!udh || !udh.ok) return udh || {ok:false,error:"Udhaar unavailable"};
     return {
       ok: true,
       month: mk,
@@ -1748,7 +1732,6 @@ function cb83Session_(token) {
   var raw=CacheService.getScriptCache().get("CB83_SESSION_"+token);
   if (!raw) throw new Error("Session expired. Sign in again");
   var account=JSON.parse(raw);
-  if (PropertiesService.getScriptProperties().getProperty("CB83_BOOK_"+account.id) !== account.book) throw Error("Account storage changed. Sign in again");
   if(v93Blocked_(account.id)) throw Error("Authentication required: account disabled");
   return account;
 }
@@ -1795,5 +1778,25 @@ function v93Sync_(p){
  var add=[];incoming.forEach(function(r){if(!r||!/^R93-[a-f0-9-]{36}$/i.test(r.bill)||!r.fields||!Number.isFinite(Date.parse(r.date)))throw Error('Invalid receipt');var j=JSON.stringify(r);if(j.length>20000)throw Error('Receipt too large');if(seen[r.bill]&&seen[r.bill]!==j)throw Error('Receipt conflict');if(!seen[r.bill]){seen[r.bill]=j;add.push([r.bill,j]);}});
  if(add.length)sh.getRange(sh.getLastRow()+1,1,add.length,2).setValues(add);
  return {ok:true,categories:cats,receipts:Object.keys(seen).map(function(k){return JSON.parse(seen[k]);})};
+ }finally{lock.releaseLock();}
+}
+
+function v96Business_(p){
+ var a=cb83Account_,admin=a.id==='USR-923B8656'&&a.email==='csc.kaitsatnam@gmail.com', lock=LockService.getScriptLock();lock.waitLock(10000);
+ try{
+ var props=PropertiesService.getScriptProperties(),master=SpreadsheetApp.openById(SPREADSHEET_ID),book=SpreadsheetApp.openById(a.book);
+ function sheet(ss,n){var sh=ss.getSheetByName(n);if(!sh){sh=ss.insertSheet(n);sh.appendRow(['ID','JSON']);}return sh;}
+ function rows(sh){return sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,2).getValues().map(function(r){return JSON.parse(r[1]);}):[];}
+ function save(sh,x){var f=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,1).createTextFinder(x.id).matchEntireCell(true).findNext():null;if(f)sh.getRange(f.getRow(),2).setValue(JSON.stringify(x));else sh.appendRow([x.id,JSON.stringify(x)]);}
+ function str(x,n){if(typeof x!=='string'||x.length>n)throw Error('Invalid text');return x.trim();}
+ function id(x){if(!/^[a-f0-9-]{36}$/i.test(x))throw Error('Invalid ID');return x;}
+ var apps=sheet(book,'Applications_V96'),tickets=sheet(master,'Support_V96'),statuses=['Pending','Under Process','Completed','Rejected'];
+ if(p.op==='add'){var x={id:id(p.id),name:str(p.name,120),service:str(p.service,160),ref:str(p.ref,160),status:'Pending',date:new Date().toISOString()};if(!x.name||!x.service)throw Error('Required fields');if(!rows(apps).some(function(y){return y.id===x.id;}))save(apps,x);}
+ else if(p.op==='status'){var x=rows(apps).find(function(y){return y.id===p.id;});if(!x||statuses.indexOf(p.status)<0)throw Error('Invalid application');x.status=p.status;save(apps,x);}
+ else if(p.op==='ticket'){var x={id:id(p.id),owner:a.id,message:str(p.message,1500),status:'Open'};if(!x.message)throw Error('Empty ticket');if(!rows(tickets).some(function(y){return y.id===x.id;}))save(tickets,x);}
+ else if(p.op==='news'){if(!admin)throw Error('Admin required');props.setProperty('V96_NEWS',str(p.news,1500));}
+ else if(p.op==='inbox'||p.op==='close'){if(!admin)throw Error('Admin required');if(p.op==='close'){var x=rows(tickets).find(function(y){return y.id===p.id;});if(!x)throw Error('Ticket not found');x.status='Closed';save(tickets,x);}return {ok:true,tickets:rows(tickets)};}
+ else if(p.op!=='list')throw Error('Invalid operation');
+ return {ok:true,apps:rows(apps),tickets:rows(tickets).filter(function(x){return x.owner===a.id;}),news:props.getProperty('V96_NEWS')||''};
  }finally{lock.releaseLock();}
 }

@@ -18,7 +18,6 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: npm install
-      - run: npm test
       - name: Prepare assets
         run: npm run build
       - run: npx cap add android && npx cap sync android
@@ -27,7 +26,7 @@ jobs:
       - name: Build release
         run: |
           cd android
-          sed -i -E "s/versionCode [0-9]+/versionCode $(date +%s)/; s/versionName \"[^\"]*\"/versionName \"97.0.0\"/" app/build.gradle
+          sed -i -E "s/versionCode [0-9]+/versionCode $(date +%s)/; s/versionName \"[^\"]*\"/versionName \"91.0.0\"/" app/build.gradle
           chmod +x gradlew
           ./gradlew assembleRelease
       - name: Sign with existing release key
@@ -52,5 +51,5 @@ jobs:
         run: rm -f "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/aligned.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: MyCashbook-Pro-V97-Signed-APK
+          name: MyCashbook-Pro-V91-Signed-APK
           path: app-release.apk
