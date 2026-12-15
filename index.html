@@ -19,7 +19,7 @@ var cb83Storage = (function(){
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.js"></script>
   <style>
     :root { --bg-canvas: #edf3fb; --surface: #ffffff; --ink-main: #0f172a; }
     body { background: linear-gradient(135deg, #e7effa 0%, #f4f8fd 50%, #e4eefb 100%); font-family: "Segoe UI", "Nirmala UI", system-ui, sans-serif; color: var(--ink-main); margin: 0; padding: 0; min-height: 100vh; }
@@ -262,7 +262,8 @@ var cb83Storage = (function(){
   </style>
 <style id="cb64-dashboard-style">
 .cb64-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cb64-tile,.cb64-action{background:#fff;border:1px solid #dbe5f1;border-radius:16px;padding:14px;min-width:0;color:#173454}.cb64-tile strong{display:block;font-size:clamp(15px,2.3vw,23px);overflow-wrap:anywhere}.cb64-tile small{display:block;color:#64748b;font-weight:600}.cb64-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:700;min-height:90px;text-align:center;font-size:13px}.cb64-action i{font-size:23px;color:#2563eb}.cb64-action:active{transform:scale(.98)}.cb64-hero{background:linear-gradient(120deg,#102b49,#1757a5);color:white;border-radius:20px;padding:20px;margin-bottom:14px}.cb64-hero strong{font-size:clamp(24px,5vw,38px);display:block}.cb64-title{font-weight:800;font-size:16px;margin:20px 0 10px}.cb64-green strong{color:#15803d}.cb64-red strong{color:#dc2626}.dark-mode .cb64-tile,.dark-mode .cb64-action{background:#111c2e;color:#f8fafc;border-color:#334155}.dark-mode .cb64-tile small{color:#cbd5e1}.dark-mode .cb64-green strong{color:#86efac}.dark-mode .cb64-red strong{color:#fca5a5}.cb-v56-privacy-blur .cb64-value{filter:blur(7px);user-select:none}.cb64-statement-only #statementSection > .row.g-3.mb-3,.cb64-statement-only #cbScreenshot100Strip > div:not(:last-child),.cb64-statement-only #cbStripMonthExpVal,.cb64-statement-only #cbScreenshot100Strip > div:last-child > div:first-child{display:none!important}.cb64-statement-only #cbScreenshot100Strip{grid-template-columns:1fr!important}.cb64-statement-only #cbScreenshot100Strip > div:last-child{padding:4px!important}.cb64-statement-only #cbMainCreditDebitRow{display:none!important}.cb64-udhaar-only #udhaarSection > .row.g-3.mb-3{display:none!important}@media(max-width:600px){.cb64-grid{gap:8px}.cb64-tile{padding:10px}.cb64-action{padding:9px;min-height:78px;font-size:11px}.cb64-hero{padding:16px}}@media print{#cb64Home,#cb64UdhaarHome{display:none!important}.cb64-statement-only #statementSection > .row.g-3.mb-3{display:flex!important}.cb64-udhaar-only #udhaarSection > .row.g-3.mb-3{display:flex!important}}
-</style><style>.cb64-hero{background:linear-gradient(125deg,#1d4ed8,#1e40af);box-shadow:0 8px 22px #1d4ed825}.cb65-hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;margin:14px 0}.cb65-hero-grid>div{min-width:0;padding:6px 2px}.cb65-hero-grid>div+div{border-left:1px solid #ffffff40}.cb65-hero-grid strong{font-size:clamp(13px,3.4vw,26px);overflow-wrap:anywhere}.cb65-hero-grid small{font-size:clamp(10px,2.4vw,13px)}.cb65-income{color:#bbf7d0}.cb65-expense{color:#fecaca}.cb64-action{box-shadow:0 3px 10px #183b6810}.cb64-action:nth-child(1) i{color:#15803d}.cb64-action:nth-child(2) i{color:#dc2626}.cb65-status{padding:9px 12px;border-radius:10px;background:#e0efff;color:#174080;margin:8px 0;overflow-wrap:anywhere}</style><style>.cb66-symbol{display:grid;place-items:center;margin:0 auto 7px;width:30px;height:30px;border-radius:50%;background:#ffffff20;font-size:19px;font-style:normal}.cb65-hero-grid small{display:block}.cb66-closing{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #ffffff40;padding:10px 0;margin-top:4px}.cb66-closing strong{overflow-wrap:anywhere;min-width:0}.cb65-hero-grid .cb65-income{color:#bbf7d0}.cb65-hero-grid .cb65-expense{color:#fecaca}</style><style>.cb67-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:10px}.cb67-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--edge);border-radius:18px;background:linear-gradient(120deg,#fff,var(--tint));color:var(--ink);min-width:0;box-shadow:0 3px 12px #1734540b}.cb67-credit{--ink:#15803d;--edge:#a7e5ba;--tint:#e1fae9}.cb67-debit{--ink:#dc2626;--edge:#f3b9bf;--tint:#ffebed}.cb67-balance{--ink:#1454c5;--edge:#b2d2f5;--tint:#e5f1ff}.cb67-icon{display:grid;place-items:center;background:var(--ink);color:white;border-radius:50%;width:54px;height:54px;flex-shrink:0;font-size:23px}.cb67-copy{min-width:0}.cb67-copy small{display:block;font-weight:700;font-size:12px;color:#334155}.cb67-copy strong{display:block;font-size:clamp(14px,2vw,23px);overflow-wrap:anywhere;line-height:1.25}.cb67-copy .cb67-note{color:var(--ink);font-size:11px;margin-top:4px}.cb67-secondary{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}.dark-mode .cb67-card{background:#14243a;color:var(--edge)}.dark-mode .cb67-copy small{color:#e2e8f0}.dark-mode .cb67-copy .cb67-note{color:var(--edge)}@media(max-width:600px){.cb67-summary{gap:6px}.cb67-card{flex-direction:column;align-items:flex-start;gap:6px;padding:9px;border-radius:13px}.cb67-icon{width:34px;height:34px;font-size:16px}.cb67-copy small{font-size:10px}.cb67-copy strong{font-size:clamp(11px,3.5vw,17px)}.cb67-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style id="cb68-menu">.side-nav-btn,.mobile-dock button{--nav-color:#2563eb}.side-nav-btn i,.mobile-dock button:not(.btn) i{color:var(--nav-color);background:color-mix(in srgb,var(--nav-color) 13%,transparent);border-radius:10px;padding:7px;line-height:1;}.side-nav-btn:not(.active){background:color-mix(in srgb,var(--nav-color) 6%,transparent)}.side-nav-btn.active i{color:white;background:#ffffff26}.side-nav-btn:hover:not(.active){background:color-mix(in srgb,var(--nav-color) 16%,transparent)}.cb-recover-udh-btn{background:#e8f0ff;color:#1746a2;border:1px solid #a9c5f5;border-radius:9px;white-space:nowrap}.cb-recover-udh-btn:hover{background:#1746a2;color:white}.cb-recover-udh-btn:disabled{opacity:.55}body.dark-mode .side-nav-btn:not(.active){color:#e2e8f0}body.dark-mode .side-nav-btn i,body.dark-mode .mobile-dock button:not(.btn) i{color:color-mix(in srgb,var(--nav-color) 55%,white)}body.dark-mode .side-nav-btn.active i{color:white}.mobile-dock button:not(.btn) i{padding:4px}[id="navHomeBtn"],.mobile-dock button[onclick*="navHomeBtn"]{--nav-color:#2563eb}[id="navStatementBtn"],.mobile-dock button[onclick*="navStatementBtn"]{--nav-color:#0891b2}[id="navReportsBtn"],.mobile-dock button[onclick*="navReportsBtn"]{--nav-color:#16a34a}[id="navAnalyticsBtn"],.mobile-dock button[onclick*="navAnalyticsBtn"]{--nav-color:#9333ea}[id="navToolsBtn"],.mobile-dock button[onclick*="navToolsBtn"]{--nav-color:#d97706}[id="navProfileBtn"],.mobile-dock button[onclick*="navProfileBtn"]{--nav-color:#4f46e5}[id="navAboutBtn"],.mobile-dock button[onclick*="navAboutBtn"]{--nav-color:#0284c7}[id="navContactBtn"],.mobile-dock button[onclick*="navContactBtn"]{--nav-color:#0d9488}[id="navPrivacyBtn"],.mobile-dock button[onclick*="navPrivacyBtn"]{--nav-color:#64748b}[id="navTermsBtn"],.mobile-dock button[onclick*="navTermsBtn"]{--nav-color:#7c3aed}[id="navLogoutBtn"],.mobile-dock button[onclick*="navLogoutBtn"]{--nav-color:#dc2626}</style><style id="cb69-colors">.cb64-action{--ac:#2563eb;--ab:#eaf2ff;background:var(--ab)!important;color:var(--ac)!important;border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)!important}.cb64-action i{color:var(--ac)!important}.cb64-action:nth-child(6n+1){--ac:#15803d;--ab:#e6f8ec}.cb64-action:nth-child(6n+2){--ac:#dc2626;--ab:#fff0f0}.cb64-action:nth-child(6n+3){--ac:#7c3aed;--ab:#f3eaff}.cb64-action:nth-child(6n+4){--ac:#0369a1;--ab:#e5f5ff}.cb64-action:nth-child(6n+5){--ac:#b45309;--ab:#fff4df}.cb64-action:nth-child(6n){--ac:#0f766e;--ab:#e2f8f4}.cb-recover-udh-btn{background:transparent!important;color:#198754!important;border:1px solid #198754!important;border-radius:6px!important;padding:.25rem .5rem!important;min-width:0!important;white-space:nowrap}.cb-recover-udh-btn:hover{background:#198754!important;color:white!important}</style><style id="cb78-profile-style">#profilePageSection .cb78-hero{background:linear-gradient(120deg,#12347a,#2563eb);color:white}#profilePageSection .cb78-hero .text-muted{color:#dbeafe!important}#profilePageSection .cb78-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#profilePageSection .cb78-tabs button{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:12px;padding:12px 2px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px}#profilePageSection .cb78-tabs button[aria-pressed=true]{background:#1d4ed8;color:white;border-color:#1d4ed8}#profilePageSection [hidden]{display:none!important}#profilePageSection .card{margin-bottom:12px}body.dark-mode #profilePageSection .cb78-tabs button:not([aria-pressed=true]){background:#172438;color:#e2e8f0}body.dark-mode #profilePageSection .bg-light{background:#172438!important;color:#e2e8f0}body.dark-mode #profilePageSection .text-dark{color:#e2e8f0!important}</style></head>
+</style><style>.cb64-hero{background:linear-gradient(125deg,#1d4ed8,#1e40af);box-shadow:0 8px 22px #1d4ed825}.cb65-hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;margin:14px 0}.cb65-hero-grid>div{min-width:0;padding:6px 2px}.cb65-hero-grid>div+div{border-left:1px solid #ffffff40}.cb65-hero-grid strong{font-size:clamp(13px,3.4vw,26px);overflow-wrap:anywhere}.cb65-hero-grid small{font-size:clamp(10px,2.4vw,13px)}.cb65-income{color:#bbf7d0}.cb65-expense{color:#fecaca}.cb64-action{box-shadow:0 3px 10px #183b6810}.cb64-action:nth-child(1) i{color:#15803d}.cb64-action:nth-child(2) i{color:#dc2626}.cb65-status{padding:9px 12px;border-radius:10px;background:#e0efff;color:#174080;margin:8px 0;overflow-wrap:anywhere}</style><style>.cb66-symbol{display:grid;place-items:center;margin:0 auto 7px;width:30px;height:30px;border-radius:50%;background:#ffffff20;font-size:19px;font-style:normal}.cb65-hero-grid small{display:block}.cb66-closing{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #ffffff40;padding:10px 0;margin-top:4px}.cb66-closing strong{overflow-wrap:anywhere;min-width:0}.cb65-hero-grid .cb65-income{color:#bbf7d0}.cb65-hero-grid .cb65-expense{color:#fecaca}</style><style>.cb67-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:10px}.cb67-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--edge);border-radius:18px;background:linear-gradient(120deg,#fff,var(--tint));color:var(--ink);min-width:0;box-shadow:0 3px 12px #1734540b}.cb67-credit{--ink:#15803d;--edge:#a7e5ba;--tint:#e1fae9}.cb67-debit{--ink:#dc2626;--edge:#f3b9bf;--tint:#ffebed}.cb67-balance{--ink:#1454c5;--edge:#b2d2f5;--tint:#e5f1ff}.cb67-icon{display:grid;place-items:center;background:var(--ink);color:white;border-radius:50%;width:54px;height:54px;flex-shrink:0;font-size:23px}.cb67-copy{min-width:0}.cb67-copy small{display:block;font-weight:700;font-size:12px;color:#334155}.cb67-copy strong{display:block;font-size:clamp(14px,2vw,23px);overflow-wrap:anywhere;line-height:1.25}.cb67-copy .cb67-note{color:var(--ink);font-size:11px;margin-top:4px}.cb67-secondary{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}.dark-mode .cb67-card{background:#14243a;color:var(--edge)}.dark-mode .cb67-copy small{color:#e2e8f0}.dark-mode .cb67-copy .cb67-note{color:var(--edge)}@media(max-width:600px){.cb67-summary{gap:6px}.cb67-card{flex-direction:column;align-items:flex-start;gap:6px;padding:9px;border-radius:13px}.cb67-icon{width:34px;height:34px;font-size:16px}.cb67-copy small{font-size:10px}.cb67-copy strong{font-size:clamp(11px,3.5vw,17px)}.cb67-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style id="cb68-menu">.side-nav-btn,.mobile-dock button{--nav-color:#2563eb}.side-nav-btn i,.mobile-dock button:not(.btn) i{color:var(--nav-color);background:color-mix(in srgb,var(--nav-color) 13%,transparent);border-radius:10px;padding:7px;line-height:1;}.side-nav-btn:not(.active){background:color-mix(in srgb,var(--nav-color) 6%,transparent)}.side-nav-btn.active i{color:white;background:#ffffff26}.side-nav-btn:hover:not(.active){background:color-mix(in srgb,var(--nav-color) 16%,transparent)}.cb-recover-udh-btn{background:#e8f0ff;color:#1746a2;border:1px solid #a9c5f5;border-radius:9px;white-space:nowrap}.cb-recover-udh-btn:hover{background:#1746a2;color:white}.cb-recover-udh-btn:disabled{opacity:.55}body.dark-mode .side-nav-btn:not(.active){color:#e2e8f0}body.dark-mode .side-nav-btn i,body.dark-mode .mobile-dock button:not(.btn) i{color:color-mix(in srgb,var(--nav-color) 55%,white)}body.dark-mode .side-nav-btn.active i{color:white}.mobile-dock button:not(.btn) i{padding:4px}[id="navHomeBtn"],.mobile-dock button[onclick*="navHomeBtn"]{--nav-color:#2563eb}[id="navStatementBtn"],.mobile-dock button[onclick*="navStatementBtn"]{--nav-color:#0891b2}[id="navReportsBtn"],.mobile-dock button[onclick*="navReportsBtn"]{--nav-color:#16a34a}[id="navAnalyticsBtn"],.mobile-dock button[onclick*="navAnalyticsBtn"]{--nav-color:#9333ea}[id="navToolsBtn"],.mobile-dock button[onclick*="navToolsBtn"]{--nav-color:#d97706}[id="navProfileBtn"],.mobile-dock button[onclick*="navProfileBtn"]{--nav-color:#4f46e5}[id="navAboutBtn"],.mobile-dock button[onclick*="navAboutBtn"]{--nav-color:#0284c7}[id="navContactBtn"],.mobile-dock button[onclick*="navContactBtn"]{--nav-color:#0d9488}[id="navPrivacyBtn"],.mobile-dock button[onclick*="navPrivacyBtn"]{--nav-color:#64748b}[id="navTermsBtn"],.mobile-dock button[onclick*="navTermsBtn"]{--nav-color:#7c3aed}[id="navLogoutBtn"],.mobile-dock button[onclick*="navLogoutBtn"]{--nav-color:#dc2626}</style><style id="cb69-colors">.cb64-action{--ac:#2563eb;--ab:#eaf2ff;background:var(--ab)!important;color:var(--ac)!important;border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)!important}.cb64-action i{color:var(--ac)!important}.cb64-action:nth-child(6n+1){--ac:#15803d;--ab:#e6f8ec}.cb64-action:nth-child(6n+2){--ac:#dc2626;--ab:#fff0f0}.cb64-action:nth-child(6n+3){--ac:#7c3aed;--ab:#f3eaff}.cb64-action:nth-child(6n+4){--ac:#0369a1;--ab:#e5f5ff}.cb64-action:nth-child(6n+5){--ac:#b45309;--ab:#fff4df}.cb64-action:nth-child(6n){--ac:#0f766e;--ab:#e2f8f4}.cb-recover-udh-btn{background:transparent!important;color:#198754!important;border:1px solid #198754!important;border-radius:6px!important;padding:.25rem .5rem!important;min-width:0!important;white-space:nowrap}.cb-recover-udh-btn:hover{background:#198754!important;color:white!important}</style><style id="cb78-profile-style">#profilePageSection .cb78-hero{background:linear-gradient(120deg,#12347a,#2563eb);color:white}#profilePageSection .cb78-hero .text-muted{color:#dbeafe!important}#profilePageSection .cb78-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#profilePageSection .cb78-tabs button{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:12px;padding:12px 2px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px}#profilePageSection .cb78-tabs button[aria-pressed=true]{background:#1d4ed8;color:white;border-color:#1d4ed8}#profilePageSection [hidden]{display:none!important}#profilePageSection .card{margin-bottom:12px}body.dark-mode #profilePageSection .cb78-tabs button:not([aria-pressed=true]){background:#172438;color:#e2e8f0}body.dark-mode #profilePageSection .bg-light{background:#172438!important;color:#e2e8f0}body.dark-mode #profilePageSection .text-dark{color:#e2e8f0!important}</style><style id="v96-responsive">@media screen and (min-width: 768px){.main-workspace,.ledger-card,.table-responsive{min-width:0;max-width:100%}.table-responsive{overflow-x:auto}.top-ribbon{flex-wrap:wrap}}</style>
+</head>
 <body>
   <!-- 6-Digit PIN Lock & Professional Reset Overlay -->
   <div id="pinLockOverlay">
@@ -787,7 +788,7 @@ var cb83Storage = (function(){
       <!-- FULL PAGE PROFILE SECTION (v29.0.0) -->
       <div id="profilePageSection" style="display:none;">
         <div class="cb78-hero rounded-4 p-3 mb-3">
-          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V91.0.0</span></div>
+          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V97.0.0</span></div>
         </div>
 <div class="cb78-tabs mb-3" role="group" aria-label="Profile sections"><button type="button" data-cb78-tab="account" aria-pressed="true"><i class="fa-solid fa-user"></i><span>Account</span></button><button type="button" data-cb78-tab="business" aria-pressed="false"><i class="fa-solid fa-store"></i><span>Business</span></button><button type="button" data-cb78-tab="security" aria-pressed="false"><i class="fa-solid fa-shield-halved"></i><span>Security</span></button><button type="button" data-cb78-tab="settings" aria-pressed="false"><i class="fa-solid fa-gear"></i><span>Settings</span></button></div><section data-cb78-panel="account">          <div class="col-12">
             <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100">
@@ -857,7 +858,7 @@ var cb83Storage = (function(){
               
             </div>
           </div>
-</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V91.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
+</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V97.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
 
       <!-- FULL PAGE TOOLS SECTION (v29.0.0) -->
       <div id="toolsPageSection" style="display:none;">
@@ -906,7 +907,7 @@ var cb83Storage = (function(){
         </div>
       </div>
 
-      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">APK V91.0.0</span><span id="offlineSyncStatusPill" class="badge bg-success-subtle text-success"><i class="fa-solid fa-cloud-check me-1"></i>Synced</span></div>
+      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">APK V97.0.0</span><span id="offlineSyncStatusPill" class="badge bg-success-subtle text-success"><i class="fa-solid fa-cloud-check me-1"></i>Synced</span></div>
     </main>
   </div>
 
@@ -1331,7 +1332,7 @@ function formatNowDisplayIN() {
       statementStatus(keepRows ? "Refreshing — showing previous data" : "Loading statement…");
       if (!keepRows) { ["totalCredit", "totalDebit", "netBalance", "cbStripOpeningVal", "cbStripMonthIncVal", "cbStripMonthExpVal", "cbStripTodayVal"].forEach(function(id) { setText(id, "—"); }); }
       var completed = false;
-      var deadline = setTimeout(function() { if (!completed) { completed = true; fail("Request timed out"); } }, 28000);
+      var deadline = setTimeout(function() { if (!completed) { completed = true; fail("Request timed out"); } }, 48000);
       function current() { return requestId === statementRequestId && key === statementContextKey(ensureCurrentMonthSelected()); }
       function fail(message) {
         if (!current()) return;
@@ -1865,9 +1866,10 @@ function toggleSettleUdhaar(id) {
         return;
       }
       var u=window.cbGetSavedAuth && window.cbGetSavedAuth();
+      var ownerToken=u&&u.sessionToken;
       var controller=new AbortController(), timer=setTimeout(()=>controller.abort(),45000);
       fetch(baseUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(Object.assign({},payloadObj,{action:action,sessionToken:u&&u.sessionToken||''})),signal:controller.signal,redirect:'follow'})
-      .then(r=>{if(!r.ok)throw Error('Server connection failed');return r.json();}).then(data=>{if(data&&data.ok===false&&/Sign in again|Session expired|Authentication required/i.test(data.error||'')){sessionStorage.removeItem('cb_pro_authenticated_user_v831_csc');location.reload();return;} if(onSuccess)onSuccess(data);}).catch(e=>{if(onFailure)onFailure(e);}).finally(()=>clearTimeout(timer));
+      .then(r=>{if(!r.ok)throw Error('Server connection failed');return r.json();}).then(data=>{if(ownerToken && window.cbGetSavedAuth?.()?.sessionToken !== ownerToken) return; if(data&&data.ok===false&&/Sign in again|Session expired|Authentication required/i.test(data.error||'')){sessionStorage.removeItem('cb_pro_authenticated_user_v831_csc');location.reload();return;} if(onSuccess)onSuccess(data);}).catch(e=>{if(onFailure)onFailure(e);}).finally(()=>clearTimeout(timer));
     }
 
     function runBackend(methodName, argsArray, onSuccess, onFailure) {
@@ -2810,7 +2812,7 @@ function toggleSettleUdhaar(id) {
 
 <script id="executive-suite-v16">
 (function() {
-  var APP_VERSION_STR = "V91.0.0";
+  var APP_VERSION_STR = "V97.0.0";
   var PROFILE_CACHE_KEY = "cb_user_profile_v16";
   var BIO_ENABLED_KEY = "cb_biometric_enabled_v15";
   var BIO_CRED_ID_KEY = "cb_biometric_cred_id_v15";
@@ -3416,7 +3418,7 @@ function toggleSettleUdhaar(id) {
       "<h3>My Cashbook Pro — Udhaar Statement (" + (party || "All Parties") + ")</h3>" +
       "<div>Owner: kaitsatnam@gmail.com | Generated: " + new Date().toLocaleString("en-IN") + "</div>" +
       "<table><thead><tr><th>#</th><th>Date & Time</th><th>Party</th><th>Note</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody>" +
-      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; APK V91.0.0</div></body></html>"
+      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; APK V97.0.0</div></body></html>"
     );
     w.document.close();
     w.focus();
@@ -3601,7 +3603,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CASHBOOK_BASELINE_LOCK = Object.freeze({
     version: "27.0.0",
-    label: "APK V91.0.0",
+    label: "APK V97.0.0",
     lockedAt: "2026-11-30",
     status: "LOCKED_BASELINE"
   });
@@ -4306,7 +4308,7 @@ function toggleSettleUdhaar(id) {
     var ticket=cb65Begin("main",payload); if(!ticket)return;
     payload.cb80Id=ticket.id;
     if(btn)btn.disabled=true;
-    var context=statementContextKey(""); cbCloseEntryModal("newEntryModal"); doneBtn(); showAlert("Entry recorded locally — syncing to Sheet");
+    var context=statementContextKey(""); showAlert("Saving entry to Sheet…");
     runBackend("saveTransaction", [payload], function(res) {
       doneBtn();
       if (!res || res.ok === false) {
@@ -4314,6 +4316,7 @@ function toggleSettleUdhaar(id) {
         return;
       }
       cb65Finish(ticket); if(context!==statementContextKey(""))return;
+      cbCloseEntryModal("newEntryModal");
       if (res.rowIndex) newRowObj.rowIndex = Number(res.rowIndex);
       if (rawDate.slice(0, 7) === ensureCurrentMonthSelected()) {
         window.allEntries = [newRowObj].concat((window.allEntries || []).filter(function(row) { return Number(row.rowIndex) !== Number(newRowObj.rowIndex); }));
@@ -4504,7 +4507,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CB_LOCKED_BASELINE = Object.freeze({
     baseVersion: "v38.0.0",
-    currentVersion: "V91.0.0",
+    currentVersion: "V97.0.0",
     status: "LOCKED_SAFE"
   });
 
@@ -5628,11 +5631,12 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
       if (sBtn) { sBtn.disabled = false; sBtn.innerHTML = "Save Entry"; }
       alert("Udhaar save not confirmed: " + ((err && err.message) || err || "Unknown error") + ". Check sheet before retrying.");
     }
-    var ticket=cb65Begin("udhaar",it); if(!ticket)return;
-    var context=statementContextKey(""); cbCloseEntryModal("cbV44AddUdhaarModal"); showAlert("Udhaar recorded locally — syncing to Sheet");
+    var ticket=cb65Begin("udhaar",it); if(!ticket){if(sBtn){sBtn.disabled=false;sBtn.innerHTML="Save Entry";}return;}
+    var context=statementContextKey(""); showAlert("Saving Udhaar to Sheet…");
     runBackend("saveUdhaarEntry", [it], function(res) {
       if (!res || !res.ok) { failed(res && res.error); return; }
       cb65Finish(ticket); if(context!==statementContextKey(""))return;
+      cbCloseEntryModal("cbV44AddUdhaarModal");
       if (res.dateTime) it.dateTime = res.dateTime;
       if (res.dateTimeInput) it.dateTimeInput = res.dateTimeInput;
       var list = readUdhaarList().filter(function(r){return r.id !== it.id;});
@@ -7194,7 +7198,7 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
   window.cbV55ExportJsonBackup = function() {
     var payload = {
       app: "My Cashbook Pro",
-      version: "V91.0.0",
+      version: "V97.0.0",
       exportedAt: new Date().toISOString(),
       upiId: getUpiId58(),
       statementEntries: Array.isArray(window.allEntries) ? window.allEntries : [],
@@ -7399,73 +7403,23 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
   }
 
   // 3) SETTLE BUTTON CLICK: Udhaar Khata se hatakar Main Statement + Balance mein jodein
+  var v96Settling = new Set();
   window.toggleSettleUdhaar = function(id) {
-    var list = (typeof readUdhaarList === "function") ? readUdhaarList() : [];
-    var target = null;
-    for (var i = 0; i < list.length; i++) {
-      if (String(list[i].id) === String(id)) {
-        target = list[i];
-        break;
-      }
-    }
-    if (!target) return;
-
-    var settledAtStr = (typeof formatNowDisplayIN === "function")
-      ? formatNowDisplayIN()
-      : new Date().toLocaleString("en-IN");
-
-    var settledCopy = Object.assign({}, target, {
-      settled: true,
-      settledDate: settledAtStr
-    });
-    pushToArchive(settledCopy);
-
-    var remaining = list.filter(function(x) { return String(x.id) !== String(id); });
-    if (typeof writeUdhaarList === "function") writeUdhaarList(remaining);
-
-    if (!Array.isArray(window.allEntries)) window.allEntries = [];
-    var marker = "[UDH_SETTLE:" + target.id + "]";
-    window.allEntries = window.allEntries.filter(function(item) {
-      return String(item.description || "").indexOf(marker) === -1;
-    });
-
-    var amt = Number(target.amount || 0);
-    var isLena = (target.type !== "DENA");
-    var now = new Date();
-    var isoD = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
-
-    if (amt > 0) {
-      window.allEntries.unshift({
-        rowIndex: "udh_" + target.id,
-        date: settledAtStr,
-        rawDate: isoD,
-        description: "Udhaar Settled (" + (isLena ? "Received from " : "Paid to ") +
-          (target.party || "Party") + (target.note ? " - " + target.note : "") + ") " + marker,
-        credit: isLena ? amt : 0,
-        debit: isLena ? 0 : amt,
-        balance: 0,
-        category: "Udhaar Settlement",
-        type: isLena ? "📈 CREDIT" : "📉 DEBIT"
-      });
-    }
-
-    recalculateMainStatementAndUI();
-    if (typeof renderUdhaarKhata === "function") renderUdhaarKhata();
-    refreshUdhaarBalancesOnly();
-
-    if (typeof showAlert === "function") {
-      showAlert(target.party + " settled! Main Statement aur Balance update ho gaya.");
-    }
-
-    if (typeof enqueueUdhaarCloudTask === "function" && typeof runBackend === "function") {
-      enqueueUdhaarCloudTask(function(done) {
-        runBackend("settleUdhaarEntry", [target.id, true, settledAtStr], function() {
-          done();
-        }, function() {
-          done();
-        });
-      });
-    }
+    var context = statementContextKey("");
+    var target = readUdhaarList().find(x => String(x.id) === String(id));
+    if (!target || v96Settling.has(id)) return;
+    if (!navigator.onLine) { showAlert("Offline — settlement requires cloud confirmation."); return; }
+    v96Settling.add(id);
+    function finish() { v96Settling.delete(id); }
+    runBackend("settleUdhaarEntry", [id, true, ""], function(res) {
+      finish(); if (context !== statementContextKey("")) return;
+      if (!res || !res.ok) { showAlert("Settlement not confirmed: " + (res?.error || "Retry")); return; }
+      pushToArchive(Object.assign({}, target, {settled:true, settledDate:res.settledDate}));
+      writeUdhaarList(readUdhaarList().filter(x => String(x.id) !== String(id)));
+      renderUdhaarKhata(); refreshUdhaarBalancesOnly();
+      loadData(); syncUdhaarFromCloud(false);
+      showAlert("Settlement confirmed: " + res.settledDate);
+    }, function(err) { finish(); if(context === statementContextKey("")) showAlert("Settlement not confirmed. Refresh before retrying."); });
   };
 
   document.addEventListener("click", function(ev) {
@@ -7716,11 +7670,11 @@ window.v92Receipt=function(r,size){const half=size==='A5',e=v=>String(v??'').rep
 </script>
 <script id="v93-cloud">(function(){
 let busy=false,timer;const auth=()=>window.cbGetSavedAuth?.();
-function sync(){if(busy||!auth()||!navigator.onLine)return;let owner=auth().userId;busy=true;let data;try{data=receipt70Read();}catch(e){busy=false;return;}let sent=JSON.parse(cb83Storage.getItem('v93Sent')||'[]');let pending=data.bills.filter(x=>/^R93-/.test(x.bill)&&!sent.includes(x.bill)).slice(0,50);callGasJsonp('v93Sync',{categories:readCustomCategories(),receipts:pending},r=>{busy=false;if(auth()?.userId!==owner)return;if(!r?.ok){status(r?.error||'Cloud sync failed');return;}try{let current=receipt70Read(),map=new Map(current.bills.map(x=>[x.bill,x]));r.receipts.forEach(x=>{if(!map.has(x.bill))map.set(x.bill,x)});current.bills=[...map.values()];cb83Storage.setItem(receipt70Key(),JSON.stringify(current));cb83Storage.setItem('v93Sent',JSON.stringify(r.receipts.map(x=>x.bill)));cb83Storage.setItem(CUSTOM_CATS_KEY,JSON.stringify([...new Set([...readCustomCategories(),...r.categories])]));populateCategoryDatalist();status('Cloud sync complete');if(pending.length===50)window.v93Queue();}catch(e){status('Local storage full or unavailable');}},()=>{busy=false;status('Cloud unavailable; local receipts retained');});}
+function sync(){if(busy||!auth()||!navigator.onLine)return;let owner=auth().userId;busy=true;let data;try{data=receipt70Read();}catch(e){busy=false;return;}let sent;try{sent=JSON.parse(cb83Storage.getItem('v93Sent')||'[]');if(!Array.isArray(sent))sent=[];}catch(e){sent=[];}let pending=data.bills.filter(x=>/^R93-/.test(x.bill)&&!sent.includes(x.bill)).slice(0,50);callGasJsonp('v93Sync',{categories:readCustomCategories(),receipts:pending},r=>{busy=false;if(auth()?.userId!==owner)return;if(!r?.ok){status(r?.error||'Cloud sync failed');return;}try{let current=receipt70Read(),map=new Map(current.bills.map(x=>[x.bill,x]));r.receipts.forEach(x=>{if(!map.has(x.bill))map.set(x.bill,x)});current.bills=[...map.values()];cb83Storage.setItem(receipt70Key(),JSON.stringify(current));cb83Storage.setItem('v93Sent',JSON.stringify(r.receipts.map(x=>x.bill)));cb83Storage.setItem(CUSTOM_CATS_KEY,JSON.stringify([...new Set([...readCustomCategories(),...r.categories])]));populateCategoryDatalist();status('Cloud sync complete');if(pending.length===50)window.v93Queue();}catch(e){status('Local storage full or unavailable');}},()=>{busy=false;status('Cloud unavailable; local receipts retained');});}
 function status(t){let el=document.getElementById('v93Status');if(el)el.textContent=t;}
 window.v93Queue=()=>{clearTimeout(timer);timer=setTimeout(sync,1000);};let old=writeCustomCategories;writeCustomCategories=function(a){old(a);window.v93Queue();};
 let settings=document.querySelector('[data-cb78-panel="settings"]');let box=document.createElement('div');box.className='card p-3 mb-2';box.innerHTML='<strong>Cloud receipts & categories</strong><small id="v93Status">New V93 receipts sync automatically. Older receipts stay on this device.</small><button type="button" class="btn btn-outline-primary mt-2">Sync now</button>';box.querySelector('button').onclick=sync;settings.prepend(box);
-let open=window.cbV55OpenReceiptModal;window.cbV55OpenReceiptModal=function(){open.apply(this,arguments);window.v93Queue();};window.addEventListener('online',sync);setTimeout(sync,2500);
+let open=window.cbV55OpenReceiptModal;window.cbV55OpenReceiptModal=function(){open.apply(this,arguments);window.v93Queue();};window.addEventListener('online',sync);window.addEventListener('focus',()=>{if(auth())window.v93Queue();});setTimeout(sync,2500);
 let logout=window.logoutCurrentUserSession;window.logoutCurrentUserSession=function(){if(!auth())return logout();let done=false;const finish=()=>{if(!done){done=true;logout();}};callGasJsonp('v93Logout',{},finish,finish);setTimeout(finish,3000);};
 let admin=window.v89AdminRender;window.v89AdminRender=function(panel,r){admin(panel,r);let d=document.createElement('div');d.className='card p-2 mt-2';let h=document.createElement('strong');h.textContent='Active: '+r.users.filter(x=>!x.blocked).length+' | Blocked: '+r.users.filter(x=>x.blocked).length;d.append(h);r.users.filter(x=>x.id&&x.id!==auth()?.userId).forEach(x=>{let row=document.createElement('div');row.className='d-flex justify-content-between align-items-center gap-2 my-1';let label=document.createElement('span');label.textContent=x.name+' · '+(x.blocked?'Blocked':'Active');let b=document.createElement('button');b.className='btn btn-sm btn-outline-primary';b.textContent=x.blocked?'Activate':'Block';b.onclick=()=>{if(!confirm(b.textContent+' '+x.name+'?'))return;b.disabled=true;callGasJsonp('v93AdminSet',{id:x.id,blocked:!x.blocked},res=>{if(res?.ok)window.cbRenderFullProfilePage();else{b.disabled=false;alert(res?.error||'Failed');}},()=>{b.disabled=false;alert('Connection failed');});};row.append(label,b);d.append(row);});panel.append(d);};
 })();</script></body>
