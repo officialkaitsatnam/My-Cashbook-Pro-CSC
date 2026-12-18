@@ -787,7 +787,7 @@ var cb83Storage = (function(){
       <!-- FULL PAGE PROFILE SECTION (v29.0.0) -->
       <div id="profilePageSection" style="display:none;">
         <div class="cb78-hero rounded-4 p-3 mb-3">
-          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V102.0.0</span></div>
+          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V103.0.0</span></div>
         </div>
 <div class="cb78-tabs mb-3" role="group" aria-label="Profile sections"><button type="button" data-cb78-tab="account" aria-pressed="true"><i class="fa-solid fa-user"></i><span>Account</span></button><button type="button" data-cb78-tab="business" aria-pressed="false"><i class="fa-solid fa-store"></i><span>Business</span></button><button type="button" data-cb78-tab="security" aria-pressed="false"><i class="fa-solid fa-shield-halved"></i><span>Security</span></button><button type="button" data-cb78-tab="settings" aria-pressed="false"><i class="fa-solid fa-gear"></i><span>Settings</span></button></div><section data-cb78-panel="account">          <div class="col-12">
             <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100">
@@ -857,7 +857,7 @@ var cb83Storage = (function(){
               
             </div>
           </div>
-</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V102.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
+</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V103.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
 
       <!-- FULL PAGE TOOLS SECTION (v29.0.0) -->
       <div id="toolsPageSection" style="display:none;">
@@ -906,7 +906,7 @@ var cb83Storage = (function(){
         </div>
       </div>
 
-      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V102.0.0</span><span id="offlineSyncStatusPill" class="badge bg-success-subtle text-success"><i class="fa-solid fa-cloud-check me-1"></i>Synced</span></div>
+      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V103.0.0</span><span id="offlineSyncStatusPill" class="badge bg-success-subtle text-success"><i class="fa-solid fa-cloud-check me-1"></i>Synced</span></div>
     </main>
   </div>
 
@@ -2810,7 +2810,7 @@ function toggleSettleUdhaar(id) {
 
 <script id="executive-suite-v16">
 (function() {
-  var APP_VERSION_STR = "V102.0.0";
+  var APP_VERSION_STR = "V103.0.0";
   var PROFILE_CACHE_KEY = "cb_user_profile_v16";
   var BIO_ENABLED_KEY = "cb_biometric_enabled_v15";
   var BIO_CRED_ID_KEY = "cb_biometric_cred_id_v15";
@@ -3416,7 +3416,7 @@ function toggleSettleUdhaar(id) {
       "<h3>My Cashbook Pro — Udhaar Statement (" + (party || "All Parties") + ")</h3>" +
       "<div>Owner: kaitsatnam@gmail.com | Generated: " + new Date().toLocaleString("en-IN") + "</div>" +
       "<table><thead><tr><th>#</th><th>Date & Time</th><th>Party</th><th>Note</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody>" +
-      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V102.0.0</div></body></html>"
+      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V103.0.0</div></body></html>"
     );
     w.document.close();
     w.focus();
@@ -3601,7 +3601,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CASHBOOK_BASELINE_LOCK = Object.freeze({
     version: "27.0.0",
-    label: "V102.0.0",
+    label: "V103.0.0",
     lockedAt: "2026-11-30",
     status: "LOCKED_BASELINE"
   });
@@ -4504,7 +4504,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CB_LOCKED_BASELINE = Object.freeze({
     baseVersion: "v38.0.0",
-    currentVersion: "V102.0.0",
+    currentVersion: "V103.0.0",
     status: "LOCKED_SAFE"
   });
 
@@ -7194,7 +7194,7 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
   window.cbV55ExportJsonBackup = function() {
     var payload = {
       app: "My Cashbook Pro",
-      version: "V102.0.0",
+      version: "V103.0.0",
       exportedAt: new Date().toISOString(),
       upiId: getUpiId58(),
       statementEntries: Array.isArray(window.allEntries) ? window.allEntries : [],
@@ -8007,7 +8007,7 @@ head.append(intro,online);home.prepend(head);
 function net(){online.textContent=navigator.onLine?'Internet connected':'Offline';online.dataset.offline=String(!navigator.onLine);}
 window.addEventListener('online',net);window.addEventListener('offline',net);net();
 document.querySelector('.brand-title-gold').textContent='My Cashbook Pro';
-document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V102';
+document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V103';
 document.querySelector('.side-wallet-logo').after(node('div','v102-side-name','My Cashbook Pro'));
 document.querySelector('.side-rail>div:first-child').append(node('div','v102-shortcuts','Alt + H  Home\nAlt + C  Credit\nAlt + D  Debit\nAlt + S  Statement\nAlt + R  Receipt'));
 let kids=Array.from(home.children),actionHeading=kids.find(e=>e.tagName==='H2'),actionGrid=actionHeading.nextElementSibling;
@@ -8024,12 +8024,14 @@ function draw(){
  reportBody.replaceChildren();
  if(!ready()){reportBody.append(node('small','','Waiting for statement data.'));return;}
  let rows=categoryTotals(allEntries);
- if(!rows.length){reportBody.append(node('small','','No transactions in this period.'));return;}
+ if(window.v103CategoryView)rows=window.v103CategoryView(rows);
+ if(!rows.length){reportBody.append(node('small','','No categories match this view.'));return;}
  let t=node('table','v102-report-table'),thead=node('thead'),tr=node('tr');
  for(let col of ['Category','Credit','Debit','Net'])tr.append(node('th','',col));thead.append(tr);t.append(thead);let body=node('tbody');
  for(let g of rows){let r=node('tr'),td=node('td');td.append(button(g.name,()=>{switchView('STATEMENT','navStatementBtn');v102SetCategory('v89Category',g.name);filterTable();},''));r.append(td,node('td','v102-money v102-in',money(g.credit)),node('td','v102-money v102-out',money(g.debit)),node('td','v102-money',money(g.credit-g.debit)));body.append(r);}
  t.append(body);reportBody.append(t);
 }
+window.v103RedrawCategories=draw;
 new MutationObserver(()=>{draw();refresh();}).observe($('statementSyncStatus61'),{childList:true,subtree:true,characterData:true});
 let lastFiltered=[],filteredContext='';
 let oldRender=window.renderTable;window.renderTable=function(rows){let v=oldRender.apply(this,arguments);if(Array.isArray(rows)){lastFiltered=rows.slice();filteredContext=statementContextKey(ensureCurrentMonthSelected());if(home.style.display!=='none')draw();}return v;};
@@ -8050,6 +8052,182 @@ if(platform==='windows')document.addEventListener('keydown',e=>{
 draw();
 })();
 
+</script>
+<style id="v103-style">
+@media screen {
+html[data-platform=web] .main-workspace{padding-top:12px}
+html[data-platform=web] .top-ribbon .brand-title-gold{display:none}
+html[data-platform=web] .v102-home-head{margin:8px 0 12px}
+html[data-platform=web] #cb64Home .cb67-card{min-height:82px;padding:12px}
+html[data-platform=web] #cb64Home .v102-actions .cb64-grid{gap:8px}
+html[data-platform=web] #cb64Home .cb64-action{min-height:62px;padding:9px;gap:5px}
+html[data-platform=web] #cb64Home .cb64-action i{font-size:19px}
+html[data-platform=web] #cb64Home .v102-detail{align-items:start}
+.v103-controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:8px 0}
+.v103-controls input,.v103-controls select{flex:1 1 110px;min-width:0;font-size:.78rem}
+.v103-controls button{white-space:normal}
+.v103-recent{margin-top:10px!important}
+.v103-recent-list{list-style:none;padding:0;margin:0}
+.v103-recent-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--v102-line);font-size:.8rem;align-items:center}
+.v103-recent-list li:last-child{border:0}
+.v103-recent-list li strong{display:block;overflow-wrap:anywhere}
+.v103-recent-list li small{display:block;font-size:.7rem}
+.v103-recent-money{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.v103-credit{color:#16844e}.v103-debit{color:#c44a45}
+.dark-mode .v103-credit{color:#86efac}.dark-mode .v103-debit{color:#fca5a5}
+.v103-reconcile{margin:12px 0}
+.v103-reconcile p{font-size:.8rem;color:var(--v102-muted)}
+.v103-reconcile label{font-size:.78rem;font-weight:700;display:block;margin-bottom:4px}
+.v103-reconcile .form-control,.v103-reconcile .form-select{font-size:.85rem}
+.v103-reconcile-grid{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,3fr);gap:10px}
+.v103-reconcile-results{overflow:auto;max-height:440px}
+.v103-reconcile-results table{width:100%;font-size:.75rem}
+.v103-reconcile-results td,.v103-reconcile-results th{padding:7px;vertical-align:top;border-bottom:1px solid var(--v102-line)}
+.v103-reconcile-results th{position:sticky;top:0;background:var(--v102-surface)}
+.v103-reconcile-results td:nth-child(2){min-width:150px;overflow-wrap:anywhere}
+.v103-reconcile-results td:nth-child(3){white-space:nowrap}
+.v103-review-counts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.v103-review-counts span{padding:5px 8px;border:1px solid var(--v102-line);border-radius:6px;font-size:.75rem}
+.cb-v56-privacy-blur .v103-sensitive{display:none!important}
+@media(max-width:650px){html[data-platform=web] #cb64Home .v102-detail{grid-template-columns:1fr}.v103-reconcile-grid{grid-template-columns:1fr}.v103-recent-list li{font-size:.76rem}}
+}
+</style>
+<script id="v103-improvements">
+(function(){
+'use strict';
+// Pure functions for CSV import, categorization and read-only reconciliation.
+function opening(r){return /opening/i.test(String(r.category||''))||/opening balance/i.test(String(r.description||''));}
+function dateKey(s){
+ s=String(s||'').trim();let m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/),y,n,d;
+ if(m){[,y,n,d]=m;}else {m=s.match(/^(\d{2})([-/])(\d{2})\2(\d{4})$/);if(!m)return '';d=m[1];n=m[3];y=m[4];}
+ let t=new Date(Date.UTC(+y,+n-1,+d));return +y>=1900&&+n===t.getUTCMonth()+1&&+d===t.getUTCDate()&&+y===t.getUTCFullYear()?y+'-'+n+'-'+d:'';
+}
+function parseAmount(s){
+ s=String(s??'').trim();if(!s)return 0;
+ if(!/^\d+(\.\d{1,2})?$/.test(s))throw Error('Amounts must be non-negative rupees, with up to two decimal places and no currency symbols or grouping commas.');
+ let p=s.split('.'),v=Number(p[0])*100+Number((p[1]||'').padEnd(2,'0'));
+ if(!Number.isSafeInteger(v)||v>10000000000000)throw Error('Amount is too large.');return v;
+}
+function csvRows(input){
+ let s=String(input).replace(/^\uFEFF/,''),rows=[],row=[],cell='',quoted=false,closed=false;
+ function field(){row.push(cell);cell='';closed=false;if(row.length>20)throw Error('Too many columns.');}
+ function end(){field();if(row.some(v=>v.trim()))rows.push(row);row=[];if(rows.length>5001)throw Error('Maximum 5,000 data rows.');}
+ for(let i=0;i<s.length;i++){let c=s[i];
+  if(quoted){if(c==='"'){if(s[i+1]==='"'){cell+='"';i++;}else{quoted=false;closed=true;}}else cell+=c;}
+  else if(c===','){field();}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;end();}
+  else if(c==='"'&&!cell&&!closed){quoted=true;}
+  else{if(closed||c==='"')throw Error('Invalid CSV quoting near record '+(rows.length+1));cell+=c;}
+  if(cell.length>20000)throw Error('A CSV field is too long.');
+ }
+ if(quoted)throw Error('Unclosed quoted CSV field.');if(cell||row.length||closed)end();return rows;
+}
+function parseBank(input){
+ let rows=csvRows(input);if(!rows.length)throw Error('CSV is empty.');
+ let headers=rows.shift().map(x=>x.trim().toLowerCase()),cols=['date','description','credit','debit'];
+ if(headers.length!==4||cols.some(x=>headers.filter(h=>h===x).length!==1))throw Error('Required CSV columns: Date, Description, Credit, Debit.');
+ return rows.map((r,i)=>{
+  try{if(r.length!==4)throw Error('Expected four fields.');let read=k=>r[headers.indexOf(k)],date=dateKey(read('date')),credit=parseAmount(read('credit')),debit=parseAmount(read('debit'));
+   if(!date)throw Error('Invalid date. Use YYYY-MM-DD or DD-MM-YYYY.');
+   if((credit>0)===(debit>0))throw Error('Exactly one of Credit or Debit must be positive.');
+   return {date,description:read('description'),direction:credit?'CREDIT':'DEBIT',amount:credit||debit,sourceRow:i+2};
+  }catch(e){throw Error('CSV record '+(i+2)+': '+e.message);}
+ });
+}
+function reconcile(bank,entries,month,mode){
+ let ledger=[],excluded=0,ignored=0;
+ for(let r of entries){
+  if(opening(r))continue;
+  let date=dateKey(r.rawDate||r.date);
+  if(!date||date.slice(0,7)!==month)continue;
+  let tag=String(r.description||'').match(/\[(Bank|UPI)\]\s*$/i);
+  if(!tag){excluded++;continue;}
+  if(tag[1].toLowerCase()!==mode.toLowerCase())continue;
+  let credit=Math.round(Number(r.credit||0)*100),debit=Math.round(Number(r.debit||0)*100);
+  if(!Number.isSafeInteger(credit)||!Number.isSafeInteger(debit)||credit<0||debit<0||(credit>0)===(debit>0)){excluded++;continue;}
+  ledger.push({date,description:String(r.description||''),direction:credit?'CREDIT':'DEBIT',amount:credit||debit});
+ }
+ let filtered=bank.filter(r=>{let same=r.date.slice(0,7)===month;if(!same)ignored++;return same;});
+ let key=r=>[r.date,r.direction,r.amount].join('|'),group=rows=>{let m=new Map();for(let r of rows){let k=key(r),list=m.get(k)||[];list.push(r);m.set(k,list);}return m;},b=group(filtered),l=group(ledger);
+ let results=[],counts={possible:0,ambiguous:0,bankOnly:0,ledgerOnly:0};
+ for(let r of filtered){let k=key(r),c=l.get(k)||[],status=!c.length?'bankOnly':c.length===1&&b.get(k).length===1?'possible':'ambiguous';counts[status]++;results.push({...r,status,ledgerDescription:status==='possible'?c[0].description:c.length?c.length+' ledger candidates':''});}
+ for(let r of ledger){if(!b.has(key(r))){counts.ledgerOnly++;results.push({...r,status:'ledgerOnly',ledgerDescription:r.description,description:''});}}
+ return {results,counts,ignored,excluded,bankCount:filtered.length,ledgerCount:ledger.length};
+}
+function categoryView(rows,search,sort){
+ let q=String(search||'').trim().toLowerCase(),list=rows.filter(r=>r.name.toLowerCase().includes(q));
+ const order={name:(a,b)=>a.name.localeCompare(b.name),credit:(a,b)=>b.credit-a.credit,debit:(a,b)=>b.debit-a.debit,net:(a,b)=>(b.credit-b.debit)-(a.credit-a.debit),count:(a,b)=>b.count-a.count,activity:(a,b)=>(b.credit+b.debit)-(a.credit+a.debit)};
+ return list.sort((a,b)=>(order[sort]||order.activity)(a,b)||a.name.localeCompare(b.name));
+}
+function csvCell(x,numeric=false){let s=String(x??'');if(!numeric&&/^[\s\u0000-\u001f]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+// UI starts here; all imported data stays in local memory.
+const $=id=>document.getElementById(id),node=(tag,cls,t)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n;};
+const btn=(s,fn)=>{let b=node('button','btn btn-sm btn-outline-primary',s);b.type='button';b.addEventListener('click',fn);return b;};
+const auth=()=>window.cbGetSavedAuth?.(),month=()=>ensureCurrentMonthSelected(),privacy=()=>document.body.classList.contains('cb-v56-privacy-blur');
+const permitted=()=>!!auth()?.userId&&!privacy()&&getComputedStyle($('cbLoginGateOverlay')).display==='none'&&getComputedStyle($('pinLockOverlay')).display==='none';
+const ready=()=>permitted()&&statementLoadedKey===statementContextKey(month());
+const synced=()=>ready()&&$('statementSyncStatus61').textContent.startsWith('Synced at ');
+const identity=()=>JSON.stringify([auth()?.userId||'',auth()?.sessionToken||'',statementContextKey(month()),statementLastSync]);
+const fmt=p=>fmtINR(p/100);
+const download=(name,lines)=>{let a=node('a'),u=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=name;a.href=u;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);};
+const report=document.querySelector('.v102-insights'),control=node('div','v103-controls v103-sensitive'),search=node('input','form-control form-control-sm'),sort=node('select','form-select form-select-sm');
+search.type='search';search.placeholder='Find category';search.setAttribute('aria-label','Find category');
+for(let [v,t] of [['activity','Most activity'],['name','Name A–Z'],['credit','Highest credit'],['debit','Highest debit'],['net','Highest net'],['count','Most entries']])sort.add(new Option(t,v));
+let currentCategories=[],lastAccount='';
+window.v103CategoryView=rows=>{currentCategories=ready()?categoryView(rows,search.value,sort.value):[];return currentCategories;};
+const categoryRedraw=()=>window.v103RedrawCategories?.();
+search.addEventListener('input',categoryRedraw);sort.addEventListener('change',categoryRedraw);
+control.append(search,sort,btn('Summary CSV',()=>{
+ if(!ready())return alert('Load and unlock the selected statement first.');categoryRedraw();
+ const lines=['Category,Credit,Debit,Net,Entries',...currentCategories.map(g=>[csvCell(g.name),csvCell((g.credit/100).toFixed(2),true),csvCell((g.debit/100).toFixed(2),true),csvCell(((g.credit-g.debit)/100).toFixed(2),true),csvCell(g.count,true)].join(','))];download('Category-summary-'+month()+'.csv',lines);
+}));
+report.querySelector('.v102-insight-head').after(control);
+report.querySelector('.v102-insight-head small').textContent='Loaded statement • includes opening balance if listed • not accounting profit';
+const recent=node('section','v102-insights v103-recent'),rh=node('div','v102-insight-head'),recentList=node('ul','v103-recent-list v103-sensitive'),recentMsg=node('small');
+rh.append(node('h2','','Recent transactions'),btn('Statement',()=>switchView('STATEMENT','navStatementBtn')));recent.append(rh,recentMsg,recentList);document.querySelector('.v102-balances').append(recent);
+function drawRecent(){
+ recentList.replaceChildren();if(!ready()){recentMsg.textContent=privacy()?'Hidden in privacy mode.':'Waiting for unlocked statement data.';return;}
+ let rows=sortDescending(allEntries.filter(r=>!opening(r))).slice(0,5);recentMsg.textContent=rows.length?'Latest entries in '+month():'No transactions in this month.';
+ for(let r of rows){let item=node('li'),left=node('div'),right=node('div','v103-recent-money');left.append(node('strong','',String(r.description||r.category||'Entry')),node('small','',String(r.date||r.rawDate||'')+' • '+String(r.category||'General')));let c=Math.round(Number(r.credit||0)*100),d=Math.round(Number(r.debit||0)*100);if(c)right.append(node('div','v103-credit','+'+fmt(c)));if(d)right.append(node('div','v103-debit','−'+fmt(d)));item.append(left,right);recentList.append(item);}
+}
+const box=node('section','v102-insights v103-reconcile'),header=node('div','v102-insight-head'),label=node('div'),content=node('div','v103-sensitive'),inputs=node('div','v103-reconcile-grid'),mode=node('select','form-select'),file=node('input','form-control'),status=node('p'),counts=node('div','v103-review-counts'),results=node('div','v103-reconcile-results'),pages=node('div','v103-controls');
+box.id='v103Reconcile';header.append(node('h2','','Bank / UPI reconciliation'));box.append(header,node('p','','Compare a CSV against the selected month’s tagged entries. Review only — no entries are added or changed.'),content);
+mode.id='v103Mode';mode.add(new Option('Bank','Bank'));mode.add(new Option('UPI','UPI'));file.id='v103BankFile';file.type='file';file.accept='.csv,text/csv';
+for(let [name,input] of [['Payment mode',mode],['Statement CSV',file]]){let w=node('div'),l=node('label','',name);l.htmlFor=input.id;w.append(l,input);inputs.append(w);}
+let buttons=node('div','v103-controls'),result=null,reviewKey='',page=0,job=0;
+function reset(message){job++;result=null;reviewKey='';page=0;file.value='';counts.replaceChildren();results.replaceChildren();pages.replaceChildren();status.textContent=message||'Load the current month, then choose a CSV.';}
+function renderReview(){
+ if(!result||!synced()||reviewKey!==identity()){reset('Statement or account changed. Choose the CSV again.');return;}
+ counts.replaceChildren(...[['Possible matches',result.counts.possible],['Ambiguous CSV rows',result.counts.ambiguous],['CSV only',result.counts.bankOnly],['Ledger only',result.counts.ledgerOnly]].map(([n,v])=>node('span','',n+': '+v)));
+ status.textContent=result.bankCount+' CSV rows / '+result.ledgerCount+' eligible ledger rows in '+month()+'. '+result.ignored+' CSV rows outside month; '+result.excluded+' untagged/invalid ledger rows skipped. Match by date, direction and amount; verify each reference manually.';
+ results.replaceChildren();pages.replaceChildren();let t=node('table'),h=node('thead'),tr=node('tr');for(let title of ['Date','Bank / ledger description','Amount','Review'])tr.append(node('th','',title));h.append(tr);t.append(h);let tbody=node('tbody'),labels={possible:'Possible match',ambiguous:'Ambiguous — review',bankOnly:'CSV only',ledgerOnly:'Ledger only'},size=100,max=Math.max(1,Math.ceil(result.results.length/size));page=Math.min(page,max-1);
+ for(let r of result.results.slice(page*size,(page+1)*size)){let tr=node('tr'),desc=node('td');desc.append(node('div','',r.description||'—'));if(r.ledgerDescription)desc.append(node('small','','Ledger: '+r.ledgerDescription));tr.append(node('td','',r.date),desc,node('td','', (r.direction==='CREDIT'?'+':'−')+fmt(r.amount)),node('td','',labels[r.status]));tbody.append(tr);}
+ t.append(tbody);results.append(t);let prev=btn('Previous',()=>{page--;renderReview();}),next=btn('Next',()=>{page++;renderReview();});prev.disabled=page===0;next.disabled=page>=max-1;pages.append(prev,node('span','small','Page '+(page+1)+' / '+max),next);
+}
+buttons.append(btn('CSV template',()=>download('Bank-UPI-template.csv',['Date,Description,Credit,Debit'])),btn('Compare CSV',async()=>{
+ if(!synced())return reset('Refresh the selected month and wait for a successful sync before comparing.');
+ let chosen=file.files[0];if(!chosen){status.textContent='Choose a CSV file first.';return;}
+ if(chosen.size>2*1024*1024){reset('CSV exceeds 2 MB.');return;}
+ let token=++job,key=identity(),selectedMode=mode.value;result=null;counts.replaceChildren();results.replaceChildren();pages.replaceChildren();status.textContent='Reading CSV locally…';
+ try{let raw=await chosen.text();if(token!==job)return;if(!synced()||key!==identity()||selectedMode!==mode.value){reset('Statement changed. Select the CSV again.');return;}
+ let bank=parseBank(raw);result=reconcile(bank,allEntries,month(),selectedMode);reviewKey=key;page=0;file.value='';renderReview();}
+ catch(e){if(token===job)reset(e.message||'Unable to read CSV.');}
+}),btn('Clear',()=>reset()));
+mode.addEventListener('change',()=>reset('Mode changed. Choose a CSV for this mode.'));
+file.addEventListener('change',()=>{job++;result=null;reviewKey='';counts.replaceChildren();results.replaceChildren();pages.replaceChildren();status.textContent='Ready to compare the selected CSV.';});
+status.setAttribute('role','status');content.append(inputs,node('p','','Columns: Date, Description, Credit, Debit. Dates: YYYY-MM-DD or DD-MM-YYYY. Amounts: plain INR, no grouping commas; use one account/channel per file. Only explicit [Bank] / [UPI] tags are compared. No CSV data is uploaded.'),buttons,status,counts,results,pages);
+$('toolsPageSection').firstElementChild.after(box);reset();
+function update(){
+ let who=auth()?.userId||'';if(who!==lastAccount){lastAccount=who;search.value='';sort.value='activity';currentCategories=[];}
+ if(!permitted()||(result&&(!synced()||reviewKey!==identity()))){if(result||file.value||reviewKey)reset('Account, privacy or statement changed. Choose a CSV again.');}
+ drawRecent();categoryRedraw();
+}
+const changes=new MutationObserver(update);changes.observe($('statementSyncStatus61'),{childList:true,subtree:true,characterData:true});changes.observe($('cbLoginGateOverlay'),{attributes:true,attributeFilter:['style','class']});changes.observe($('pinLockOverlay'),{attributes:true,attributeFilter:['style','class']});changes.observe(document.body,{attributes:true,attributeFilter:['class']});
+$('monthFilter').addEventListener('change',()=>{reset('Month changed. Load the statement then choose a CSV.');update();});
+let oldRender=window.renderTable;window.renderTable=function(){let r=oldRender.apply(this,arguments);if(result)reset('Ledger refreshed or filtered. Choose the CSV again.');drawRecent();return r;};
+let oldSwitch=window.switchView;window.switchView=function(view){let r=oldSwitch.apply(this,arguments);if(view!=='TOOLS'&&(result||file.value))reset('Review cleared. Choose a CSV again.');update();return r;};
+update();
+})();
 </script>
 </body>
 </html>
