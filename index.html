@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" data-platform="web">
 <head>
   <base target="_top">
   <meta charset="UTF-8">
@@ -787,7 +787,7 @@ var cb83Storage = (function(){
       <!-- FULL PAGE PROFILE SECTION (v29.0.0) -->
       <div id="profilePageSection" style="display:none;">
         <div class="cb78-hero rounded-4 p-3 mb-3">
-          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V91.0.0</span></div>
+          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V102.0.0</span></div>
         </div>
 <div class="cb78-tabs mb-3" role="group" aria-label="Profile sections"><button type="button" data-cb78-tab="account" aria-pressed="true"><i class="fa-solid fa-user"></i><span>Account</span></button><button type="button" data-cb78-tab="business" aria-pressed="false"><i class="fa-solid fa-store"></i><span>Business</span></button><button type="button" data-cb78-tab="security" aria-pressed="false"><i class="fa-solid fa-shield-halved"></i><span>Security</span></button><button type="button" data-cb78-tab="settings" aria-pressed="false"><i class="fa-solid fa-gear"></i><span>Settings</span></button></div><section data-cb78-panel="account">          <div class="col-12">
             <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100">
@@ -857,7 +857,7 @@ var cb83Storage = (function(){
               
             </div>
           </div>
-</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V91.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
+</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V102.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
 
       <!-- FULL PAGE TOOLS SECTION (v29.0.0) -->
       <div id="toolsPageSection" style="display:none;">
@@ -906,7 +906,7 @@ var cb83Storage = (function(){
         </div>
       </div>
 
-      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">APK V91.0.0</span><span id="offlineSyncStatusPill" class="badge bg-success-subtle text-success"><i class="fa-solid fa-cloud-check me-1"></i>Synced</span></div>
+      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V102.0.0</span><span id="offlineSyncStatusPill" class="badge bg-success-subtle text-success"><i class="fa-solid fa-cloud-check me-1"></i>Synced</span></div>
     </main>
   </div>
 
@@ -930,7 +930,7 @@ var cb83Storage = (function(){
             <div class="mb-3"><label class="form-label small fw-bold">Date</label><input type="date" id="newDate" class="form-control" required></div>
             <div class="mb-3"><label class="form-label small fw-bold">Description</label><input type="text" id="newDescription" class="form-control" placeholder="Enter transaction details" required></div>
             <div class="row g-2 mb-3">
-              <div class="col-7"><label class="form-label small fw-bold">Category</label><input type="text" id="newCategory" list="catOptions" class="form-control" required><datalist id="catOptions"></datalist></div>
+              <div class="col-7"><label class="form-label small fw-bold">Category</label><select id="newCategory" class="form-select" required><option value="">Select category</option></select><datalist id="catOptions"></datalist></div>
               <div class="col-5"><label class="form-label small fw-bold">Mode</label><select id="newPaymentMode" class="form-select"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank">Bank</option></select></div>
             </div>
             <div class="mb-3"><label id="newAmountLabel" class="form-label small fw-bold text-success">Amount (₹)</label><input type="number" step="0.01" id="newAmount" class="form-control form-control-lg fw-bold" placeholder="0.00" required></div>
@@ -952,7 +952,7 @@ var cb83Storage = (function(){
             <div class="mb-3"><label class="form-label small fw-bold">Date</label><input type="date" id="editDate" class="form-control" required></div>
             <div class="mb-3"><label class="form-label small fw-bold">Description</label><input type="text" id="editDescription" class="form-control" required></div>
             <div class="row g-2 mb-3">
-              <div class="col-7"><label class="form-label small fw-bold">Category</label><input type="text" id="editCategory" list="catOptions" class="form-control" required></div>
+              <div class="col-7"><label class="form-label small fw-bold">Category</label><select id="editCategory" class="form-select" required><option value="">Select category</option></select></div>
               <div class="col-5"><label class="form-label small fw-bold">Mode</label><select id="editPaymentMode" class="form-select"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank">Bank</option></select></div>
             </div>
             <div class="row g-2 mb-3">
@@ -2666,7 +2666,7 @@ function toggleSettleUdhaar(id) {
           var catEl = document.getElementById("newCategory");
           var amtEl = document.getElementById("newAmount");
           if (descEl && last.description) descEl.value = last.description;
-          if (catEl && last.category) catEl.value = last.category;
+          if (catEl && last.category) window.v102SetCategory("newCategory", last.category);
           if (amtEl && last.amount) amtEl.value = last.amount;
         } catch (e) {}
       };
@@ -2810,7 +2810,7 @@ function toggleSettleUdhaar(id) {
 
 <script id="executive-suite-v16">
 (function() {
-  var APP_VERSION_STR = "V91.0.0";
+  var APP_VERSION_STR = "V102.0.0";
   var PROFILE_CACHE_KEY = "cb_user_profile_v16";
   var BIO_ENABLED_KEY = "cb_biometric_enabled_v15";
   var BIO_CRED_ID_KEY = "cb_biometric_cred_id_v15";
@@ -3416,7 +3416,7 @@ function toggleSettleUdhaar(id) {
       "<h3>My Cashbook Pro — Udhaar Statement (" + (party || "All Parties") + ")</h3>" +
       "<div>Owner: kaitsatnam@gmail.com | Generated: " + new Date().toLocaleString("en-IN") + "</div>" +
       "<table><thead><tr><th>#</th><th>Date & Time</th><th>Party</th><th>Note</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody>" +
-      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; APK V91.0.0</div></body></html>"
+      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V102.0.0</div></body></html>"
     );
     w.document.close();
     w.focus();
@@ -3475,7 +3475,7 @@ function toggleSettleUdhaar(id) {
       var cat = document.getElementById("newCategory");
       var desc = document.getElementById("newDescription");
       var amt = document.getElementById("newAmount");
-      if (cat && !cat.value) cat.value = item.title;
+      if (cat && !cat.value) window.v102SetCategory("newCategory", item.title);
       if (desc) desc.value = item.title + " (Monthly Recurring)";
       if (amt) amt.value = item.amount;
     }, 120);
@@ -3601,7 +3601,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CASHBOOK_BASELINE_LOCK = Object.freeze({
     version: "27.0.0",
-    label: "APK V91.0.0",
+    label: "V102.0.0",
     lockedAt: "2026-11-30",
     status: "LOCKED_BASELINE"
   });
@@ -4504,7 +4504,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CB_LOCKED_BASELINE = Object.freeze({
     baseVersion: "v38.0.0",
-    currentVersion: "V91.0.0",
+    currentVersion: "V102.0.0",
     status: "LOCKED_SAFE"
   });
 
@@ -7194,7 +7194,7 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
   window.cbV55ExportJsonBackup = function() {
     var payload = {
       app: "My Cashbook Pro",
-      version: "V91.0.0",
+      version: "V102.0.0",
       exportedAt: new Date().toISOString(),
       upiId: getUpiId58(),
       statementEntries: Array.isArray(window.allEntries) ? window.allEntries : [],
@@ -7716,7 +7716,7 @@ window.v92Receipt=function(r,size){const half=size==='A5',e=v=>String(v??'').rep
 </script>
 <script id="v93-cloud">(function(){
 let busy=false,timer;const auth=()=>window.cbGetSavedAuth?.();
-function sync(){if(busy||!auth()||!navigator.onLine)return;let owner=auth().userId;busy=true;let data;try{data=receipt70Read();}catch(e){busy=false;return;}let sent=JSON.parse(cb83Storage.getItem('v93Sent')||'[]');let pending=data.bills.filter(x=>/^R93-/.test(x.bill)&&!sent.includes(x.bill)).slice(0,50);callGasJsonp('v93Sync',{categories:readCustomCategories(),receipts:pending},r=>{busy=false;if(auth()?.userId!==owner)return;if(!r?.ok){status(r?.error||'Cloud sync failed');return;}try{let current=receipt70Read(),map=new Map(current.bills.map(x=>[x.bill,x]));r.receipts.forEach(x=>{if(!map.has(x.bill))map.set(x.bill,x)});current.bills=[...map.values()];cb83Storage.setItem(receipt70Key(),JSON.stringify(current));cb83Storage.setItem('v93Sent',JSON.stringify(r.receipts.map(x=>x.bill)));cb83Storage.setItem(CUSTOM_CATS_KEY,JSON.stringify([...new Set([...readCustomCategories(),...r.categories])]));populateCategoryDatalist();status('Cloud sync complete');if(pending.length===50)window.v93Queue();}catch(e){status('Local storage full or unavailable');}},()=>{busy=false;status('Cloud unavailable; local receipts retained');});}
+function sync(){if(busy||!auth()||!navigator.onLine)return;let owner=auth().userId;busy=true;let data;try{data=receipt70Read();}catch(e){busy=false;return;}let sent=JSON.parse(cb83Storage.getItem('v93Sent')||'[]');let pending=data.bills.filter(x=>/^R93-/.test(x.bill)&&!sent.includes(x.bill)).slice(0,50);callGasJsonp('v93Sync',{receipts:pending},r=>{busy=false;if(auth()?.userId!==owner)return;if(!r?.ok){status(r?.error||'Cloud sync failed');return;}try{let current=receipt70Read(),map=new Map(current.bills.map(x=>[x.bill,x]));r.receipts.forEach(x=>{if(!map.has(x.bill))map.set(x.bill,x)});current.bills=[...map.values()];cb83Storage.setItem(receipt70Key(),JSON.stringify(current));cb83Storage.setItem('v93Sent',JSON.stringify(r.receipts.map(x=>x.bill)));cb83Storage.setItem(CUSTOM_CATS_KEY,JSON.stringify([...new Set([...readCustomCategories(),...r.categories])]));populateCategoryDatalist();status('Cloud sync complete');if(pending.length===50)window.v93Queue();}catch(e){status('Local storage full or unavailable');}},()=>{busy=false;status('Cloud unavailable; local receipts retained');});}
 function status(t){let el=document.getElementById('v93Status');if(el)el.textContent=t;}
 window.v93Queue=()=>{clearTimeout(timer);timer=setTimeout(sync,1000);};let old=writeCustomCategories;writeCustomCategories=function(a){old(a);window.v93Queue();};
 let settings=document.querySelector('[data-cb78-panel="settings"]');let box=document.createElement('div');box.className='card p-3 mb-2';box.innerHTML='<strong>Cloud receipts & categories</strong><small id="v93Status">New V93 receipts sync automatically. Older receipts stay on this device.</small><button type="button" class="btn btn-outline-primary mt-2">Sync now</button>';box.querySelector('button').onclick=sync;settings.prepend(box);
@@ -7783,5 +7783,273 @@ function summarize(rows){const paise=v=>{const n=Number(v);return Number.isFinit
 function draw(rows){const a=summarize(rows), money=n=>'₹'+(n/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});const h=document.createElement('strong');h.textContent=($('v89Category').value||'All categories')+' — Filtered totals (all matching records in loaded period)';box.replaceChildren(h);for(const [k,v] of [['Entries',a.count],['Credit',money(a.credit)],['Debit',money(a.debit)],['Net',money(a.net)]]){const x=document.createElement('span');x.textContent=k+': '+v;box.append(x)}}
 const original=window.renderTable;window.renderTable=function(rows){const result=original.apply(this,arguments);if(Array.isArray(rows))draw(rows);return result;};draw([]);window.filterTable();
 })();</script>
+<style id="v102-platform-style">
+/* Platform-specific screen design — print layouts deliberately untouched. */
+@media screen {
+html[data-platform] {--v102-ink:#162b40;--v102-muted:#617488;--v102-line:#dbe4eb;--v102-surface:#fff;--v102-accent:#14756d;--v102-canvas:#f2f6f8}
+html[data-platform] body{background:var(--v102-canvas);color:var(--v102-ink);font-family:"Segoe UI","Nirmala UI",system-ui,sans-serif}
+html[data-platform] body.dark-mode{--v102-ink:#eaf2f8;--v102-muted:#a6b9cb;--v102-line:#34465b;--v102-surface:#142335;--v102-canvas:#0b1725;background:var(--v102-canvas);color:var(--v102-ink)}
+html[data-platform] .main-workspace{min-width:0}
+html[data-platform] .top-ribbon{background:var(--v102-surface);color:var(--v102-ink);border:1px solid var(--v102-line);box-shadow:none;gap:12px}
+html[data-platform] .brand-title-gold{font-size:1.35rem;color:var(--v102-ink);text-shadow:none;letter-spacing:-.025em}
+html[data-platform] .brand-subtitle-italic{font-style:normal;color:var(--v102-muted);font-size:.74rem;font-weight:600}
+html[data-platform] .month-badge-select,html[data-platform] .header-icon-btn{background:var(--v102-surface)!important;color:var(--v102-ink)!important;border:1px solid var(--v102-line)!important}
+html[data-platform] .header-icon-btn{border-radius:10px}
+html[data-platform] .cb67-card,html[data-platform] .cb64-tile,html[data-platform] .cb64-action{background:var(--v102-surface);border:1px solid var(--v102-line);border-radius:13px;box-shadow:none}
+html[data-platform] .cb64-action{color:var(--v102-ink);transition:background .15s,border-color .15s}
+html[data-platform] .cb64-action:hover{border-color:var(--v102-accent)}
+html[data-platform] .cb64-title{font-size:1rem;color:var(--v102-ink)}
+html[data-platform] .cb67-copy small,html[data-platform] .cb64-tile small{color:var(--v102-muted)}
+html[data-platform] .cb67-copy strong{font-variant-numeric:tabular-nums}
+html[data-platform] .ledger-card{border-radius:12px;box-shadow:none}
+html[data-platform] .ledger-top-bar{background:var(--v102-accent)}
+html[data-platform] .footer-ribbon{background:transparent;border-top:1px solid var(--v102-line);color:var(--v102-muted);border-radius:0;font-size:11px}
+html[data-platform] .v102-home-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}
+.v102-home-head h1{font-size:clamp(1.3rem,3vw,1.85rem);font-weight:750;letter-spacing:-.035em;margin:0}
+.v102-home-head p{font-size:.8rem;margin:4px 0;color:var(--v102-muted)}
+.v102-online{font-size:.75rem;font-weight:650;color:var(--v102-accent);display:inline-flex;gap:6px;align-items:center}
+.v102-online:before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}
+.v102-online[data-offline=true]{color:#b65b13}
+.v102-insights{border:1px solid var(--v102-line);background:var(--v102-surface);border-radius:13px;margin:14px 0;padding:16px;color:var(--v102-ink);min-width:0}
+.v102-insights h2{font-size:1rem;font-weight:750;margin:0}
+.v102-insights small{color:var(--v102-muted)}
+.v102-insight-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.v102-report-scroll{max-height:260px;overflow:auto;overflow-wrap:anywhere}
+.v102-report-table{width:100%;font-size:.78rem;border-collapse:collapse;line-height:1.45}
+.v102-report-table th,.v102-report-table td{padding:7px 4px;border-bottom:1px solid var(--v102-line);text-align:right;vertical-align:top}
+.v102-report-table th{color:var(--v102-muted);position:sticky;top:0;background:var(--v102-surface);font-size:.72rem}
+.v102-report-table td:first-child,.v102-report-table th:first-child{text-align:left}
+.v102-report-table td:first-child{width:38%;overflow-wrap:anywhere}
+.v102-report-table td:not(:first-child){font-variant-numeric:tabular-nums;white-space:nowrap}
+.v102-report-table button{border:0;background:none;color:inherit;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.v102-report-table .v102-in{color:#16844e}.v102-report-table .v102-out{color:#c44a45}
+.dark-mode .v102-report-table .v102-in{color:#86efac}.dark-mode .v102-report-table .v102-out{color:#fca5a5}
+.v102-cat-field{display:flex;gap:5px;align-items:stretch}
+.v102-cat-field select{min-width:0;flex:1}
+.v102-cat-field button{white-space:nowrap;font-size:.76rem;padding:5px 8px}
+.v102-cat-status{display:block;font-size:.72rem;color:var(--v102-muted,#64748b);margin-top:4px;overflow-wrap:anywhere}
+.v102-cat-status[data-error=true]{color:#b45309}
+.v102-print-safe{display:block}
+.cb-v56-privacy-blur .v102-money{filter:blur(7px);user-select:none}
+html[data-platform] #profilePageSection{max-width:none}
+html[data-platform] #profilePageSection .cb78-hero{background:var(--v102-accent);border-radius:12px!important}
+html[data-platform] #profilePageSection .cb78-tabs button[aria-pressed=true]{background:var(--v102-accent);border-color:var(--v102-accent)}
+html[data-platform] #profilePageSection .card{border-radius:12px!important}
+html[data-platform] .side-rail .v102-side-name{display:block;font-size:.85rem;font-weight:750;margin:10px 0 18px}
+html[data-platform] .v102-shortcuts{display:none}
+
+/* Desktop: permanent left navigation, dense workbench, two-column Home. */
+html[data-platform=windows]{--v102-accent:#1758a3;--v102-canvas:#edf1f6}
+html[data-platform=windows] .side-rail{display:flex;width:204px;position:sticky;top:0;height:100vh;background:#112941!important;border:0;padding:18px 12px;color:#e8f1fa;overflow:auto}
+html[data-platform=windows] .side-rail .side-wallet-logo{width:38px;height:38px;margin:0;border-radius:9px;font-size:18px;background:#2769ad;box-shadow:none}
+html[data-platform=windows] .side-nav-btn{flex-direction:row;justify-content:flex-start;text-align:left;gap:9px;font-size:12px;padding:10px;border-radius:7px;margin:4px 0;color:#dce9f7!important;background:transparent}
+html[data-platform=windows] .side-nav-btn i{background:transparent;color:#9bbbdc;padding:4px;width:24px;text-align:center}
+html[data-platform=windows] .side-nav-btn.active{background:#24578a!important;color:white!important;box-shadow:none}
+html[data-platform=windows] .side-nav-btn:hover{background:#1c4265!important}
+html[data-platform=windows] .side-rail>div:last-child{display:none}
+html[data-platform=windows] .main-workspace{padding:14px 20px 20px}
+html[data-platform=windows] .top-ribbon{border-radius:7px;padding:10px 14px}
+html[data-platform=windows] .mobile-dock{display:none!important}
+html[data-platform=windows] #cb64Home .v102-home-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start}
+html[data-platform=windows] #cb64Home .v102-actions .cb64-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+html[data-platform=windows] #cb64Home .cb64-action{min-height:44px;flex-direction:row;justify-content:flex-start;font-size:.78rem;padding:10px;gap:9px;border-radius:7px}
+html[data-platform=windows] #cb64Home .cb64-action i{font-size:16px}
+html[data-platform=windows] #cb64Home .cb67-secondary{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;gap:8px}
+html[data-platform=windows] .v102-shortcuts{display:block;white-space:pre-line;font-size:.7rem;color:#bdd0e4;line-height:1.8;margin-top:16px}
+html[data-platform=windows] .ledger-table td{font-size:12px;padding:6px}
+
+/* Website: horizontal navigation, airy centred browser dashboard. */
+html[data-platform=web] .app-shell{display:block}
+html[data-platform=web] .side-rail{width:100%;height:auto;position:sticky;top:0;z-index:90;background:var(--v102-surface)!important;padding:7px max(16px,calc((100vw - 1380px)/2));border:0;border-bottom:1px solid var(--v102-line)}
+html[data-platform=web] .side-rail>div:first-child{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+html[data-platform=web] .side-rail>div:last-child,html[data-platform=web] .side-wallet-logo,html[data-platform=web] .v102-side-name{display:none}
+html[data-platform=web] .side-nav-btn{width:auto;flex-direction:row;gap:6px;margin:0;padding:8px 10px;font-size:12px;background:transparent;white-space:nowrap}
+html[data-platform=web] .side-nav-btn.active{background:#14756d;color:white;box-shadow:none}
+html[data-platform=web] .side-nav-btn i{padding:4px}
+html[data-platform=web] #navLogoutBtn{margin-left:auto}
+html[data-platform=web] .main-workspace{max-width:1380px;margin:auto;padding:22px 28px 32px}
+html[data-platform=web] .top-ribbon{border:0;padding:0;background:transparent!important}
+html[data-platform=web] #cb64Home .v102-home-grid{display:flex;flex-direction:column;gap:10px}
+html[data-platform=web] .v102-actions,html[data-platform=web] .v102-detail{width:100%}
+html[data-platform=web] #cb64Home .v102-actions .cb64-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+html[data-platform=web] #cb64Home .v102-detail{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+html[data-platform=web] #cb64Home .v102-detail .v102-insights{margin:0}
+html[data-platform=web] #cb64Home .cb67-card{min-height:112px}
+html[data-platform=web] .mobile-dock{display:none!important}
+
+/* Android: bottom navigation, prominent balance and touch-friendly actions. */
+html[data-platform=android]{--v102-accent:#164a92;--v102-canvas:#f1f5fb}
+html[data-platform=android] .side-rail{display:none!important}
+html[data-platform=android] .main-workspace{padding:10px 12px 90px;max-width:780px;margin:auto;width:100%}
+html[data-platform=android] .top-ribbon{padding:12px;border-radius:13px}
+html[data-platform=android] .brand-title-gold{font-size:1.16rem}
+html[data-platform=android] .mobile-dock{display:flex!important;position:fixed;bottom:0;left:0;right:0;background:var(--v102-surface);border:0;border-top:1px solid var(--v102-line);border-radius:0;padding:8px 3px max(8px,env(safe-area-inset-bottom));z-index:1000;justify-content:space-around;gap:0}
+html[data-platform=android] .mobile-dock button{font-size:10px;min-width:0;color:var(--v102-ink);background:transparent;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}
+html[data-platform=android] .mobile-dock button.active{color:#1760af;font-weight:800}
+html[data-platform=android] #cb64Home .cb67-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html[data-platform=android] .cb67-summary .cb67-balance{grid-column:1/-1;grid-row:1;background:#164a92!important;color:white;padding:17px}
+html[data-platform=android] .cb67-summary .cb67-balance small,html[data-platform=android] .cb67-summary .cb67-balance strong{color:white}
+html[data-platform=android] .cb67-summary .cb67-balance strong{font-size:1.65rem}
+html[data-platform=android] #cb64Home .cb67-credit,html[data-platform=android] #cb64Home .cb67-debit{flex-direction:row;align-items:center}
+html[data-platform=android] #cb64Home .v102-actions .cb64-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html[data-platform=android] .cb64-action{min-height:78px;padding:8px;font-size:.72rem}
+html[data-platform=android] .cb64-action:nth-child(-n+2){border-color:#9cc8b0}
+html[data-platform=android] .cb64-action:nth-child(2){border-color:#e3aaa5}
+html[data-platform=android] #newEntryModal .modal-dialog,html[data-platform=android] #editModal .modal-dialog{margin:8px;max-width:none}
+html[data-platform=android] .cb-auth-shell{max-width:470px;grid-template-columns:1fr}
+html[data-platform=android] .cb-auth-brand-pane{display:none}
+html[data-platform=android] #cbLoginGateOverlay{background:#e6edf8}
+html[data-platform=web] #cbLoginGateOverlay{background:#e8f2f0}
+html[data-platform=web] .cb-auth-brand-pane{background:#14675f}
+html[data-platform=windows] #cbLoginGateOverlay{background:#112941}
+html[data-platform=windows] .cb-auth-brand-pane{background:#193c60}
+@media(max-width:1000px){html[data-platform=web] #cb64Home .v102-actions .cb64-grid{grid-template-columns:repeat(4,minmax(0,1fr))}html[data-platform=windows] #cb64Home .v102-home-grid{grid-template-columns:1fr}}
+@media(max-width:650px){html[data-platform=web] .main-workspace{padding:12px 10px 24px}html[data-platform=web] .side-rail{padding:5px 8px;position:relative}html[data-platform=web] .side-rail>div:first-child{flex-wrap:nowrap;overflow:auto}html[data-platform=web] .side-nav-btn{flex-shrink:0}html[data-platform=web] #cb64Home .v102-actions .cb64-grid{grid-template-columns:repeat(3,minmax(0,1fr))}html[data-platform=web] #cb64Home .v102-detail{display:block}html[data-platform=web] #cb64Home .v102-detail .v102-insights{margin-top:12px}html[data-platform] .v102-report-table{font-size:.73rem}}
+}
+
+</style>
+<script id="v102-platform">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), platform=document.documentElement.dataset.platform||'web';
+const owner=()=>window.cbGetSavedAuth()?.userId||'', context=()=>owner()+'|'+(window.cbGetSavedAuth()?.sessionToken||'');
+const labels={web:'Web workspace',android:'Mobile workspace',windows:'Desktop workspace'};
+const node=(tag,cls,t)=>{let x=document.createElement(tag);if(cls)x.className=cls;if(t!==undefined)x.textContent=t;return x;};
+const button=(title,fn,cls='btn btn-sm btn-outline-primary')=>{let b=node('button',cls,title);b.type='button';b.addEventListener('click',fn);return b;};
+const money=n=>fmtINR(n/100);
+function permitted(){
+  return !!owner()&&getComputedStyle($('cbLoginGateOverlay')).display==='none'&&getComputedStyle($('pinLockOverlay')).display==='none';
+}
+function validName(value){let n=String(value||'').trim().replace(/\s+/g,' ');if(!n||n.length>80||/[<>"'\x00-\x1f\x7f]/.test(n)||/^[=+\-@]/.test(n))throw Error('Use 1–80 characters; no quotes, angle brackets, control characters or formula prefixes.');return n;}
+function custom(){return readCustomCategories().filter(x=>typeof x==='string'&&x.trim());}
+function list(){return [...new Set([...DEFAULT_CATEGORIES,...custom(),...(owner()&&Array.isArray(allEntries)?allEntries.map(x=>String(x.category||'General')):[])])];}
+function fill(sel,values,placeholder,desired=sel.value){
+ let names=[...new Set(values)];
+ let old=Array.from(sel.options).map(x=>x.value);
+ let next=['',...names];
+ if(old.length!==next.length||old.some((x,i)=>x!==next[i])){
+   sel.replaceChildren(new Option(placeholder,''),...names.map(n=>new Option(n,n)));
+ }
+ sel.value=names.includes(desired)?desired:'';
+}
+function refresh(){
+ const names=list();
+ for(const id of ['newCategory','editCategory']){
+   let s=$(id);let existing=s.value;
+   // Preserve a historical category in an already-open edit form.
+   let opts=names.slice();if(id==='editCategory'&&$('editModal').classList.contains('show')&&existing&&!opts.includes(existing))opts.push(existing);
+   fill(s,opts,'Select category');
+ }
+ let f=$('v89Category');fill(f,names.slice().sort((a,b)=>a.localeCompare(b)),'All categories');
+}
+window.v102SetCategory=function(id,n){let s=$(id);if(!s||!n)return;let value=String(n);if(!Array.from(s.options).some(o=>o.value===value))s.add(new Option(value,value));s.value=value;};
+let busy=false,pending=false,timer,status='Categories will sync after sign-in.',error=false;
+function showStatus(t,failed=false){status=t;error=failed;for(let e of document.querySelectorAll('.v102-cat-status')){e.textContent=t;e.dataset.error=String(failed);}}
+function schedule(){clearTimeout(timer);timer=setTimeout(sync,500);}
+function sync(){
+ if(!owner())return;
+ if(!navigator.onLine){showStatus('Saved on this device; cloud sync pending.');return;}
+ if(busy){pending=true;return;}
+ let who=context();busy=true;pending=false;showStatus('Syncing categories…');
+ callGasJsonp('v102Categories',{categories:custom()},r=>{
+   busy=false;
+   if(context()!==who){if(owner())schedule();return;}
+   if(!r?.ok||!Array.isArray(r.categories)){showStatus(r?.error||'Category sync failed. Local categories retained.',true);return;}
+   try{let next=[...new Set([...custom(),...r.categories])];cb83Storage.setItem(CUSTOM_CATS_KEY,JSON.stringify(next));refresh();renderCustomCategoryChips();if(pending){schedule();return;}showStatus('Categories synced.');}
+   catch(e){showStatus('Unable to save categories on this device.',true);}
+ },()=>{busy=false;if(context()!==who){if(owner())schedule();return;}showStatus('Cloud unreachable. Local categories retained.',true);});
+}
+function add(input,selectedId){
+ if(!permitted())return alert('Sign in and unlock your account first.');
+ const u=context();
+ let name;try{name=validName(input);}catch(e){return alert(e.message);}
+ if(context()!==u)return;
+ const known=list().find(x=>x.toLocaleLowerCase()===name.toLocaleLowerCase());
+ const match=known||name;
+ // A historical category may be known through statements but not yet saved as a preference.
+ const old=custom(),already=DEFAULT_CATEGORIES.includes(match)||old.includes(match);
+ if(!already){
+   let next=[...old,match];if(next.length>100||JSON.stringify(next).length>3000)return alert('Custom category storage limit reached (100 categories / 3000 characters).');
+   try{cb83Storage.setItem(CUSTOM_CATS_KEY,JSON.stringify(next));}catch(e){return alert('Device storage is unavailable. Category was not saved.');}
+   showStatus('Saved on this device; cloud sync pending.');pending=true;schedule();
+ }
+ refresh();renderCustomCategoryChips();
+ if(selectedId)v102SetCategory(selectedId,match);
+ if(selectedId==='v89Category')filterTable();
+ return match;
+}
+function ask(id){let raw=prompt('New category name');if(raw!==null)add(raw,id);}
+for(const id of ['newCategory','editCategory']){
+ let x=$(id),p=x.parentElement,lab=p.querySelector('label');lab.htmlFor=id;
+ let wrap=node('div','v102-cat-field');x.before(wrap);wrap.append(x,button('+ Add',()=>ask(id)));let s=node('small','v102-cat-status',status);s.setAttribute('role','status');p.append(s);
+}
+$('v89AddCategory').onclick=()=>ask('v89Category');
+let tools=$('cbPageNewCategoryInput');window.cbAddPageCategory=function(){let n=add(tools.value);if(n){tools.value='';window.cbRenderFullToolsPage();}};
+let toolStatus=node("small","v102-cat-status",status);toolStatus.setAttribute("role","status");tools.parentElement.after(toolStatus);
+let statusWrap=node('div','no-print d-flex flex-wrap align-items-center gap-2 mb-2');
+statusWrap.append(node('small','v102-cat-status',status),button('Sync categories',sync));$('v89Category').closest('.no-print').after(statusWrap);
+// Keep the existing category chip UI safe for historical text. Cloud categories are additive.
+window.renderCustomCategoryChips=function(){let root=$('customCategoryChips');if(!root)return;root.replaceChildren(...custom().map(c=>node('span','badge bg-light text-dark border',c)));if(!root.children.length)root.textContent='No custom categories yet.';};
+let originalPopulate=window.populateCategoryDatalist;
+window.populateCategoryDatalist=function(){originalPopulate.apply(this,arguments);refresh();};
+let originalEdit=window.openEditFromButton;
+window.openEditFromButton=function(el){originalEdit.apply(this,arguments);v102SetCategory('editCategory',el.getAttribute('data-cat')||'General');};
+let originalDirect=window.cbDirectOpenEntryModal;
+window.cbDirectOpenEntryModal=function(){refresh();return originalDirect.apply(this,arguments);};
+window.addEventListener('online',sync);window.addEventListener('offline',()=>showStatus('Offline — changes stay on this device.'));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&owner())schedule();});
+setTimeout(sync,1200);
+refresh();
+// Reorganize the existing home controls without replacing any old event handlers.
+let home=$('cb64Home'),head=node('div','v102-home-head'),intro=node('div'),online=node('span','v102-online');
+intro.append(node('h1','',platform==='windows'?'Business dashboard':platform==='android'?'Overview':'Business overview'),node('p','',labels[platform]+' · Select a month to view its ledger'));
+head.append(intro,online);home.prepend(head);
+function net(){online.textContent=navigator.onLine?'Internet connected':'Offline';online.dataset.offline=String(!navigator.onLine);}
+window.addEventListener('online',net);window.addEventListener('offline',net);net();
+document.querySelector('.brand-title-gold').textContent='My Cashbook Pro';
+document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V102';
+document.querySelector('.side-wallet-logo').after(node('div','v102-side-name','My Cashbook Pro'));
+document.querySelector('.side-rail>div:first-child').append(node('div','v102-shortcuts','Alt + H  Home\nAlt + C  Credit\nAlt + D  Debit\nAlt + S  Statement\nAlt + R  Receipt'));
+let kids=Array.from(home.children),actionHeading=kids.find(e=>e.tagName==='H2'),actionGrid=actionHeading.nextElementSibling;
+let secondary=home.querySelector('.cb67-secondary'),udHeading=secondary.nextElementSibling,udGrid=udHeading.nextElementSibling;
+let layout=node('div','v102-home-grid'),actions=node('section','v102-actions'),detail=node('section','v102-detail'),balances=node('div','v102-balances');
+actions.append(actionHeading,actionGrid);balances.append(secondary,udHeading,udGrid,$('cb64UdhaarStatus'));detail.append(balances);layout.append(actions,detail);home.append(layout);
+let report=node('section','v102-insights'),rhead=node('div','v102-insight-head'),reportTitle=node('div'),reportBody=node('div','v102-report-scroll');
+reportTitle.append(node('h2','','Category cash flow'),node('small','','Loaded statement • credit less debit, not accounting profit'));
+rhead.append(reportTitle,button('Statement',()=>switchView('STATEMENT','navStatementBtn')));report.append(rhead,reportBody);detail.append(report);
+function cents(v){return Number.isFinite(Number(v))?Math.round(Number(v)*100):0;}
+function categoryTotals(rows){let groups=new Map();for(let r of rows){let k=String(r.category||'General');let g=groups.get(k)||{name:k,credit:0,debit:0,count:0};g.credit+=cents(r.credit);g.debit+=cents(r.debit);g.count++;groups.set(k,g);}return [...groups.values()].sort((a,b)=>(b.credit+b.debit)-(a.credit+a.debit)||a.name.localeCompare(b.name));}
+const ready=()=>owner()&&statementLoadedKey===statementContextKey(ensureCurrentMonthSelected());
+function draw(){
+ reportBody.replaceChildren();
+ if(!ready()){reportBody.append(node('small','','Waiting for statement data.'));return;}
+ let rows=categoryTotals(allEntries);
+ if(!rows.length){reportBody.append(node('small','','No transactions in this period.'));return;}
+ let t=node('table','v102-report-table'),thead=node('thead'),tr=node('tr');
+ for(let col of ['Category','Credit','Debit','Net'])tr.append(node('th','',col));thead.append(tr);t.append(thead);let body=node('tbody');
+ for(let g of rows){let r=node('tr'),td=node('td');td.append(button(g.name,()=>{switchView('STATEMENT','navStatementBtn');v102SetCategory('v89Category',g.name);filterTable();},''));r.append(td,node('td','v102-money v102-in',money(g.credit)),node('td','v102-money v102-out',money(g.debit)),node('td','v102-money',money(g.credit-g.debit)));body.append(r);}
+ t.append(body);reportBody.append(t);
+}
+new MutationObserver(()=>{draw();refresh();}).observe($('statementSyncStatus61'),{childList:true,subtree:true,characterData:true});
+let lastFiltered=[],filteredContext='';
+let oldRender=window.renderTable;window.renderTable=function(rows){let v=oldRender.apply(this,arguments);if(Array.isArray(rows)){lastFiltered=rows.slice();filteredContext=statementContextKey(ensureCurrentMonthSelected());if(home.style.display!=='none')draw();}return v;};
+function csvCell(v,text=true){let s=String(v??'');if(text&&/^[\s\u0000-\u001f]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function exportFiltered(){
+ if(!permitted()||!ready()||filteredContext!==statementContextKey(ensureCurrentMonthSelected()))return alert('Wait until the selected statement loads.');
+ const lines=[['Date','Category','Description','Credit','Debit','Balance'].map(x=>csvCell(x)).join(',')];
+ for(let r of lastFiltered)lines.push([csvCell(r.rawDate||r.date),csvCell(r.category||'General'),csvCell(r.description),csvCell(cents(r.credit)/100,false),csvCell(cents(r.debit)/100,false),csvCell(cents(r.balance)/100,false)].join(','));
+ let a=node('a'),url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='Cashbook-filtered-'+ensureCurrentMonthSelected()+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+statusWrap.append(button('Export filtered CSV',exportFiltered));
+let oldSwitch=window.switchView;window.switchView=function(view,id){let result=oldSwitch.apply(this,arguments);document.querySelectorAll('.mobile-dock button[onclick*="switchView"]').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick').includes("'"+view+"'")));if(view==='HOME')draw();return result;};
+if(platform==='windows')document.addEventListener('keydown',e=>{
+ if(!e.altKey||e.ctrlKey||e.metaKey||e.repeat||!permitted()||e.target.closest('input,textarea,select,[contenteditable=true]')||document.querySelector('.modal.show'))return;
+ const actions={h:()=>switchView('HOME','navHomeBtn'),c:()=>cbDirectOpenEntryModal('CREDIT'),d:()=>cbDirectOpenEntryModal('DEBIT'),s:()=>switchView('STATEMENT','navStatementBtn'),r:()=>cbV55OpenReceiptModal()};
+ let fn=actions[e.key.toLowerCase()];if(fn){e.preventDefault();fn();}
+});
+draw();
+})();
+
+</script>
 </body>
 </html>

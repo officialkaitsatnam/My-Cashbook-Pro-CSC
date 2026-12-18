@@ -8,3 +8,6 @@ assets/
 android/
 *.jks
 *.keystore
+
+desktop/dist/
+desktop/src-tauri/target/

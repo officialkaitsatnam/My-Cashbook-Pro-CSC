@@ -61,6 +61,13 @@ function parseMoney_(val) {
   return isNaN(num) ? 0 : num;
 }
 
+// Currency balances use integer paise (two decimal places).
+function cb97Money_(value) {
+  var n=Number(value);
+  if(!Number.isFinite(n)) return 0;
+  return (n<0?-1:1)*Math.round((Math.abs(n)+Number.EPSILON)*100)/100;
+}
+function v102Paise_(value){return Math.round(cb97Money_(parseMoney_(value))*100);}
 function findHeaderRow_(sh) {
   var maxScan = Math.min(sh.getLastRow(), 10);
   if (maxScan < 1) return 5;
@@ -554,11 +561,11 @@ function recalculateMonthSheet_(sh, headerRow) {
       continue;
     }
     validCount++;
-    running += (cr - dr);
-    totCr += cr;
-    totDr += dr;
+    running += v102Paise_(cr)-v102Paise_(dr);
+    totCr += v102Paise_(cr);
+    totDr += v102Paise_(dr);
     snoCol.push([validCount]);
-    balCol.push([running]);
+    balCol.push([running/100]);
   }
 
   if (numRows > 0) {
@@ -567,7 +574,7 @@ function recalculateMonthSheet_(sh, headerRow) {
   }
 
   if (headerRow === 5) {
-    sh.getRange("A3:G3").setValues([[totCr, "", totDr, "", running, "", validCount]]);
+    sh.getRange("A3:G3").setValues([[totCr/100, "", totDr/100, "", running/100, "", validCount]]);
   }
 }
 
@@ -632,16 +639,16 @@ function getDashboardDataUncached_(monthKey) {
 
       if (!desc && cr === 0 && dr === 0) continue;
 
-      runningBalance += (cr - dr);
-      totalCredit += cr;
-      totalDebit += dr;
+      runningBalance += v102Paise_(cr)-v102Paise_(dr);
+      totalCredit += v102Paise_(cr);
+      totalDebit += v102Paise_(dr);
 
       if (dr > 0) {
-        categoryTotals[cat] = (Number(categoryTotals[cat]) || 0) + dr;
+        categoryTotals[cat] = cb97Money_((Number(categoryTotals[cat]) || 0) + dr);
       }
       if (!dailyTrend[rawD]) dailyTrend[rawD] = { credit: 0, debit: 0 };
-      dailyTrend[rawD].credit += cr;
-      dailyTrend[rawD].debit += dr;
+      dailyTrend[rawD].credit = cb97Money_(dailyTrend[rawD].credit + cr);
+      dailyTrend[rawD].debit = cb97Money_(dailyTrend[rawD].debit + dr);
 
       entries.push({
         rowIndex: sheetRowNum,
@@ -651,7 +658,7 @@ function getDashboardDataUncached_(monthKey) {
         category: cat,
         credit: cr,
         debit: dr,
-        balance: runningBalance
+        balance: runningBalance/100
       });
     }
 
@@ -659,9 +666,9 @@ function getDashboardDataUncached_(monthKey) {
       ok: true,
       month: targetMonth,
       sheetName: tabName,
-      totalCredit: totalCredit,
-      totalDebit: totalDebit,
-      totalBalance: runningBalance,
+      totalCredit: totalCredit/100,
+      totalDebit: totalDebit/100,
+      totalBalance: runningBalance/100,
       categoryTotals: categoryTotals,
       dailyTrend: dailyTrend,
       entries: entries
@@ -1309,6 +1316,7 @@ function handleBridgeRequest_(e) {
       CacheService.getScriptCache().remove("CB83_SESSION_"+params.sessionToken); result={ok:true};
     } else if (action === "v97ReceiptTools") { result=v97ReceiptTools_(params);
     } else if (action === "v96Business") { result=v96Business_(params);
+    } else if (action === "v102Categories") { result=v102Categories_(params);
     } else if (action === "v93Sync") { result=v93Sync_(params);
     } else if (action === "v93AdminSet") { result=v93AdminSet_(params);
     } else if (action === "v99AdminOverview") { result=v99AdminOverview_();
@@ -1537,6 +1545,7 @@ function sendContactNoteEmail_(payload) {
 }
 
 function doPost(e) {
+  cb83Account_=null;
   var bridged = handleBridgeRequest_(e);
   if (bridged) return bridged;
   return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "No action provided." }))
@@ -1569,8 +1578,9 @@ function cbCacheBustAll_(monthKey) {
  * CacheService limits each value to about 100 KB. Store larger JSON payloads
  * as small chunks and publish the manifest only after all chunks are written.
  */
+function v102CacheKey_(key){return (cb83Account_ ? cb83Account_.id+":"+cb83Account_.book : "system")+":v102:"+key;}
 function cbCacheGetLarge_(key) {
-  key = (cb83Account_ ? cb83Account_.id : "system") + ":" + key;
+  key = v102CacheKey_(key);
   try {
     var cache = CacheService.getScriptCache();
     var manifest = cache.get(key);
@@ -1602,12 +1612,13 @@ function cbCacheGetLarge_(key) {
 }
 
 function cbCachePutLarge_(key, obj, sec) {
-  key = (cb83Account_ ? cb83Account_.id : "system") + ":" + key;
+  var rawKey=key;
+  key = v102CacheKey_(key);
   try {
     var cache = CacheService.getScriptCache();
     var serialized = JSON.stringify(obj);
     if (!serialized) return false;
-    cbCacheRemoveLarge_(key.slice(key.indexOf(":")+1));
+    cbCacheRemoveLarge_(rawKey);
 
     // 18,000 UTF-16 code units stays comfortably below CacheService's
     // per-value byte limit, including Hindi and other multi-byte text.
@@ -1644,7 +1655,7 @@ function cbCachePutLarge_(key, obj, sec) {
 }
 
 function cbCacheRemoveLarge_(key) {
-  key = (cb83Account_ ? cb83Account_.id : "system") + ":" + key;
+  key = v102CacheKey_(key);
   try {
     var cache = CacheService.getScriptCache();
     var manifest = cache.get(key);
@@ -1665,7 +1676,9 @@ function getInitialBundle_(monthKey) {
     var tz = Session.getScriptTimeZone() || "Asia/Kolkata";
     var mk = String(monthKey || Utilities.formatDate(new Date(), tz, "yyyy-MM")).trim();
     var dash = getDashboardData_(mk);
+    if(!dash||dash.ok===false)return {ok:false,error:dash&&dash.error||"Statement load failed"};
     var udh = getUdhaarEntries_(mk);
+    if(!udh||udh.ok===false)return {ok:false,error:udh&&udh.error||"Udhaar load failed"};
     return {
       ok: true,
       month: mk,
@@ -1735,6 +1748,7 @@ function cb83Session_(token) {
   if (!raw) throw new Error("Session expired. Sign in again");
   var account=JSON.parse(raw);
   if(v93Blocked_(account.id)) throw Error("Authentication required: account disabled");
+  if(PropertiesService.getScriptProperties().getProperty("CB83_BOOK_"+account.id)!==account.book) throw Error("Authentication required: account storage changed; sign in again");
   return account;
 }
 
@@ -1826,4 +1840,23 @@ function v99AdminOverview_(){
  if(audit&&audit.getLastRow()>1){var n=Math.min(50,audit.getLastRow()-1);logs=audit.getRange(audit.getLastRow()-n+1,1,n,4).getDisplayValues().reverse();}
  if(tickets&&tickets.getLastRow()>1)tickets.getRange(2,2,tickets.getLastRow()-1,1).getValues().forEach(function(r){try{var x=JSON.parse(r[0]);if(x.status==='Closed')closed++;else if(x.status==='Open')open++;}catch(e){}});
  return {ok:true,total:users.length,blocked:blocked,active:users.length-blocked,open:open,closed:closed,logs:logs,news:props.V96_NEWS||'',checked:new Date().toISOString()};
+}
+
+
+// V102: independent, additive custom category synchronization; same per-account key as V93.
+// No sheet schema changes and no category deletion from historical transactions.
+function v102Categories_(p) {
+  if (!cb83Account_ || !cb83Account_.id) throw Error("Authentication required");
+  var incoming=p.categories===undefined?[]:p.categories;
+  if(!Array.isArray(incoming)||incoming.length>100||incoming.some(function(x){return typeof x!=="string"||!x.trim()||x.length>80;})) throw Error("Invalid category list");
+  var lock=LockService.getScriptLock();lock.waitLock(10000);
+  try{
+    var props=PropertiesService.getScriptProperties(),key="V93_CAT_"+cb83Account_.id;
+    var existing=JSON.parse(props.getProperty(key)||"[]");
+    if(!Array.isArray(existing))throw Error("Invalid stored categories");
+    var merged=Array.from(new Set(existing.concat(incoming)));
+    if(merged.length>100||JSON.stringify(merged).length>3000)throw Error("Category storage limit reached; existing categories preserved");
+    if(JSON.stringify(merged)!==JSON.stringify(existing))props.setProperty(key,JSON.stringify(merged));
+    return {ok:true,categories:merged};
+  }finally{lock.releaseLock();}
 }
