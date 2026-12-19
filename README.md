@@ -1,5 +1,6 @@
-# My Cashbook Pro CSC — V106 Mobile & Receipt Reliability Edition
+# My Cashbook Pro CSC V107.0.0
+Web (GitHub Pages), Android (Capacitor), Windows (Tauri). V106 features retained.
 
-Based on V105, with the same Android app ID, Windows identifier, cloud API, account storage and sheet schema. Mobile changes include the Credit/Debit/Udhaar chooser, searchable categories, compact secondary filters, keyboard-aware entry controls and dark mode refinements. Shared changes include clearer analytics and receipt status, account-specific receipt sync and safer paid receipt posting.
+New: Bank Sync review inbox, optional foreground SMS scanning, personal scheduled Gmail importer, cross-source deduplication, and explicitly optional two-source automatic posting. Setup requires replacing and redeploying **root Code.gs** in the existing main Apps Script deployment. Gmail helper must be installed in a **separate private** Apps Script project; it is not configured by a ZIP upload alone.
 
-Start with **V106-UPDATE-GUIDE.md**. See **V106-TEST-REPORT.md** for checks and limitations. Run `npm test` to repeat the local test suite. This is a complete source package, not a compiled APK or EXE. Code.gs is byte-identical to V105.
+Read **V107-BANK-SYNC-SETUP.md** for exact steps and limitations. Never store actual credentials, personal sender data, signing keys, or import keys in this repository. Run `npm test`; Actions builds APK and EXE. No physical device or live bank-account test is included.

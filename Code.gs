@@ -689,10 +689,10 @@ function getDashboardData_(monthKey) {
   return fresh;
 }
 
-function saveTransaction_(payload) {
-  var lock = LockService.getScriptLock();
+function saveTransaction_(payload, heldLock) {
+  var lock = heldLock || LockService.getScriptLock();
   try {
-    lock.waitLock(15000);
+    if (!heldLock) lock.waitLock(15000);
     var ss = getTargetSpreadsheet_();
     var tz = Session.getScriptTimeZone() || "Asia/Kolkata";
     var rawDateStr = (payload && payload.date) ? String(payload.date).trim() : Utilities.formatDate(new Date(), tz, "yyyy-MM-dd");
@@ -749,7 +749,7 @@ function saveTransaction_(payload) {
     return { ok: true, rowIndex: savedRowIndex, monthKey: monthKey };
   } catch (err) {
     return { ok: false, error: err && err.message ? err.message : String(err) };
-  } finally { if (lock.hasLock()) lock.releaseLock(); }
+  } finally { if (!heldLock && lock.hasLock()) lock.releaseLock(); }
 }
 
 function deleteTransaction_(rowIndex, monthKey) {
@@ -1305,14 +1305,19 @@ function handleBridgeRequest_(e) {
   try {
     if (!e.postData) throw new Error("Use secure POST API");
     var publicActions = ["registerAccountOnSheet","loginAccountOnSheet","verifyGoogleLogin","sendPasswordResetOtp","resetPasswordWithOtp"];
-    if (publicActions.indexOf(action) < 0) {
+    if (action === "v107GmailIngest") {
+      // Only a body-supplied key, verified inside the Bank Sync lock, may ingest Gmail.
+      if (!parsedPost || parsedPost.action !== action || typeof parsedPost.importKey !== "string") throw Error("Invalid Bank Sync request");
+    } else if (publicActions.indexOf(action) < 0) {
       cb83Account_ = cb83Session_(params.sessionToken);
       if (action === "updateUserProfileOnSheet") {
         var pp = typeof params.profile === "string" ? JSON.parse(params.profile) : params.profile;
         if (!pp || String(pp.email).toLowerCase() !== cb83Account_.email) throw new Error("Account mismatch");
       }
     }
-    if (action === "v93Logout") {
+    if (["v107GmailIngest","v107Import","v107List","v107Review","v107Key"].indexOf(action)>=0) {
+      result=v107Bank_(params,action);
+    } else if (action === "v93Logout") {
       CacheService.getScriptCache().remove("CB83_SESSION_"+params.sessionToken); result={ok:true};
     } else if (action === "v97ReceiptTools") { result=v97ReceiptTools_(params);
     } else if (action === "v96Business") { result=v96Business_(params);
@@ -1858,5 +1863,157 @@ function v102Categories_(p) {
     if(merged.length>100||JSON.stringify(merged).length>3000)throw Error("Category storage limit reached; existing categories preserved");
     if(JSON.stringify(merged)!==JSON.stringify(existing))props.setProperty(key,JSON.stringify(merged));
     return {ok:true,categories:merged};
+  }finally{lock.releaseLock();}
+}
+
+
+// V107 Bank Sync — account-scoped inbox, never reads Gmail in shared backend.
+function v107Hash_(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(s),Utilities.Charset.UTF_8).map(function(b){return ('0'+((b+256)%256).toString(16)).slice(-2);}).join('');
+}
+function v107KeyName_(id){return 'V107_GMAIL_'+id;}
+function v107GmailAccount_(token){
+  var m=String(token||'').match(/^v107\.(USR-[A-Z0-9]+)\.([a-f0-9]{64})$/i);
+  if(!m)throw Error('Invalid Bank Sync key');
+  var id=m[1].toUpperCase(),props=PropertiesService.getScriptProperties(),raw=props.getProperty(v107KeyName_(id));
+  if(!raw||v93Blocked_(id))throw Error('Bank Sync key revoked or unavailable');
+  var k=JSON.parse(raw);
+  if(k.hash!==v107Hash_(token)||!k.book||props.getProperty('CB83_BOOK_'+id)!==k.book)throw Error('Bank Sync key revoked or unavailable');
+  return {id:id,book:k.book};
+}
+function v107Date_(s){
+  if(typeof s!=='string'||!/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s))throw Error('Invalid alert date');
+  var d=new Date(s+'T00:00:00Z');
+  if(isNaN(+d)||d.toISOString().slice(0,10)!==s||s>Utilities.formatDate(new Date(),'Asia/Kolkata','yyyy-MM-dd'))throw Error('Invalid alert date');
+  return s;
+}
+function v107Normalize_(x,source) {
+  if(!x||typeof x!=='object'||!['sms','gmail','manual'].includes(source)||x.source!==source)throw Error('Invalid alert source');
+  var bank=String(x.bank||'').trim().toUpperCase(),last4=String(x.last4||''),ref=String(x.reference||'').toUpperCase(),sid=String(x.sourceId||'');
+  if(!/^[A-Z][A-Z0-9 _-]{0,29}$/.test(bank)||!/^\d{4}$|^$/.test(last4)||!/^([A-Z0-9]{8,32})?$/.test(ref)||!/^[-A-Za-z0-9_:]{8,120}$/.test(sid)||!['CREDIT','DEBIT'].includes(x.direction)||!Number.isSafeInteger(x.paise)||x.paise<1||x.paise>10000000000)throw Error('Invalid bank alert fields');
+  var sourceHash=v107Hash_(source+'|'+sid);
+  return {id:'B107-'+sourceHash,bank:bank,date:v107Date_(x.date),direction:x.direction,paise:x.paise,last4:last4,refHash:ref?v107Hash_(ref):'',refEnd:ref.slice(-4),origins:[{type:source,hash:sourceHash}],status:'pending',created:Date.now()};
+}
+function v107Sheet_(create){
+  var ss=getTargetSpreadsheet_(),sh=ss.getSheetByName('Bank_Sync_V107');
+  if(!sh&&create){sh=ss.insertSheet('Bank_Sync_V107');sh.getRange(1,1).setValue('Bank Sync records V107');sh.hideSheet();}
+  if(sh&&sh.getRange(1,1).getValue()!=='Bank Sync records V107')throw Error('Bank Sync sheet name is occupied');
+  return sh;
+}
+function v107Records_(sh){
+  if(!sh||sh.getLastRow()<2)return [];
+  if(sh.getLastRow()>20001)throw Error('Bank Sync inbox limit reached; contact support before importing more');
+  return sh.getRange(2,1,sh.getLastRow()-1,1).getValues().map(function(r,i){
+    var x=JSON.parse(r[0]);if(!x||!Array.isArray(x.origins)||!/^B107-[a-f0-9]{64}$/.test(x.id))throw Error('Bank Sync inbox damaged; restore backup');return {row:i+2,data:x};
+  });
+}
+function v107Write_(sh,item){sh.getRange(item.row,1).setValue(JSON.stringify(item.data));}
+function v107Near_(a,b){
+  return a.bank===b.bank&&a.direction===b.direction&&a.paise===b.paise&&(!a.last4||!b.last4||a.last4===b.last4)&&Math.abs(Date.parse(a.date)-Date.parse(b.date))<=86400000;
+}
+function v107Exact_(a,b){
+  // Same reference, amount, direction, bank and compatible account suffix; same or adjacent alert dates.
+  return !!a.refHash&&a.refHash===b.refHash&&v107Near_(a,b);
+}
+function v107Import_(p,source){
+  if(!Array.isArray(p.items)||!p.items.length||p.items.length>30)throw Error('Import batches must contain 1–30 alerts');
+  var list=p.items.map(function(x){return v107Normalize_(x,source);});
+  var sh=v107Sheet_(true),records=v107Records_(sh),added=0,merged=0,repeat=0;
+  list.forEach(function(x){
+    if(records.some(function(a){return a.data.origins.some(function(o){return o.hash===x.origins[0].hash;});})){repeat++;return;}
+    var exact=records.filter(function(a){return v107Exact_(a.data,x);});
+    if(exact.length===1){
+      var a=exact[0],orig=a.data;
+      if(orig.origins.length>=20)throw Error('Too many alerts for one transaction; review inbox');
+      // Keep first record immutable after review. Two-source auto eligibility uses exact date and masked account.
+      if(orig.status==='pending'&&orig.last4&&x.last4&&orig.last4===x.last4&&orig.date===x.date&&orig.origins.some(function(o){return o.type!=='manual'&&o.type!==source;})&&source!=='manual')orig.dual=true;
+      orig.origins.push(x.origins[0]);v107Write_(sh,a);merged++;
+    }else{
+      if(records.length>=20000)throw Error('Bank Sync inbox full');
+      var item={row:records.length+2,data:x};v107Write_(sh,item);records.push(item);added++;
+    }
+  });
+  SpreadsheetApp.flush();
+  PropertiesService.getScriptProperties().setProperty('V107_LAST_'+cb83Account_.id+'_'+source,JSON.stringify({book:cb83Account_.book,time:Date.now()}));
+  return {ok:true,added:added,merged:merged,repeat:repeat};
+}
+function v107Public_(a,records){
+  var x=a.data;
+  return {id:x.id,bank:x.bank,date:x.date,direction:x.direction,paise:x.paise,last4:x.last4,refEnd:x.refEnd,sources:Array.from(new Set(x.origins.map(function(o){return o.type;}))),status:x.status,created:x.created,postedDate:x.postedDate||'',category:x.category||'',dual:x.dual===true,possibleDuplicate:records.some(function(b){return b.data.id!==x.id&&b.data.status!=='ignored'&&(v107Near_(x,b.data)||(x.refHash&&x.refHash===b.data.refHash));})};
+}
+function v107Existing_(ss,x,date){
+  var sh=ss.getSheetByName(monthKeyToTabName_(date.slice(0,7))), out={exact:false,possible:false};
+  if(!sh)return out;
+  var header=findHeaderRow_(sh),n=sh.getLastRow()-header;
+  if(n<1)return out;
+  var tz=Session.getScriptTimeZone()||'Asia/Kolkata',vals=sh.getRange(header+1,1,n,Math.min(9,sh.getMaxColumns())).getValues();
+  vals.forEach(function(row){
+    if(row[8]==='CB80-'+x.id){out.exact=true;return;}
+    var dt=row[1] instanceof Date?Utilities.formatDate(row[1],tz,'yyyy-MM-dd'):String(row[1]).slice(0,10);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(dt)&&Math.abs(Date.parse(dt)-Date.parse(date))<=86400000&&v102Paise_(row[x.direction==='CREDIT'?3:4])===x.paise&&String(row[6])!=='Opening Balance')out.possible=true;
+  });
+  return out;
+}
+function v107Review_(p,records,sh,lock){
+  var a=records.find(function(r){return r.data.id===p.id;}),x=a&&a.data;
+  if(!x)throw Error('Bank alert not found');
+  if(x.status!=='pending')return {ok:true,status:x.status};
+  // A previously attempted posting is recovered by its ledger sync ID, including lost responses.
+  var ss=getTargetSpreadsheet_(),date=x.postAttemptDate||v107Date_(p.date||x.date),old=v107Existing_(ss,x,date);
+  if(old.exact){var postedSheet=ss.getSheetByName(monthKeyToTabName_(date.slice(0,7)));recalculateMonthSheet_(postedSheet,findHeaderRow_(postedSheet));SpreadsheetApp.flush();cbCacheBustAll_(date.slice(0,7));x.status='posted';x.postedDate=date;x.category=x.postAttemptCategory||x.category||'General';v107Write_(sh,a);SpreadsheetApp.flush();return {ok:true,status:'posted'};}
+  if(p.decision==='ignore'){
+    if(x.postAttemptDate)throw Error('Posting may be incomplete. Retry with original details first.');
+    x.status='ignored';v107Write_(sh,a);return {ok:true,status:'ignored'};
+  }
+  if(p.decision!=='post')throw Error('Unknown review action');
+  var cat=String(x.postAttemptCategory||p.category||'General').trim();
+  if(!cat||cat.length>100||/^[=+\-@]|[\r\n]/.test(cat))throw Error('Invalid category');
+  var possible=v107Public_(a,records).possibleDuplicate||old.possible;
+  if(p.auto===true){
+    var today=Utilities.formatDate(new Date(),'Asia/Kolkata','yyyy-MM-dd');
+    if(!x.dual||!x.last4||!x.refHash||possible||date!==x.date||date.slice(0,7)!==today.slice(0,7)||x.postAttemptDate)return {ok:true,status:'pending',reason:'Manual review required'};
+  }else if(possible&&p.confirmDistinct!==true)return {ok:false,code:'POSSIBLE_DUPLICATE',error:'A matching bank alert or existing ledger entry was found. Verify before adding.'};
+  // Prevent silently changing a month whose closing balance has already been carried forward.
+  if(ss.getSheets().some(function(s){var name=s.getName(),m=name.match(/^([A-Za-z]+)-(20\d\d)$/);if(!m)return false;var i=MONTH_NAMES_FULL.indexOf(m[1]);return i>=0&&m[2]+'-'+String(i+1).padStart(2,'0')>date.slice(0,7);}))return {ok:false,error:'A later month already exists. Reconcile historical alert manually to preserve opening balances.'};
+  var desc='Bank alert — '+x.bank+(x.last4?' A/c •'+x.last4:'')+(x.refEnd?' Ref •'+x.refEnd:'')+' [Bank]';
+  x.postAttemptDate=date;x.postAttemptCategory=cat;v107Write_(sh,a);SpreadsheetApp.flush();
+  // Reuse V106 atomic ledger posting and its stable transaction marker with the same lock.
+  var r=saveTransaction_({date:date,description:desc,category:cat,credit:x.direction==='CREDIT'?x.paise/100:0,debit:x.direction==='DEBIT'?x.paise/100:0,cb80Id:'CB80-'+x.id},lock);
+  if(!r.ok)return r;
+  x.status='posted';x.postedDate=date;x.category=cat;v107Write_(sh,a);SpreadsheetApp.flush();
+  return {ok:true,status:'posted'};
+}
+function v107Bank_(p,action){
+  var lock=LockService.getScriptLock();lock.waitLock(20000);
+  try{
+    var props=PropertiesService.getScriptProperties();
+    if(action==='v107GmailIngest'){
+      // Re-check inside lock to make revocation race-safe; this key grants inbox write only.
+      cb83Account_=v107GmailAccount_(p.importKey);
+      return v107Import_(p,'gmail');
+    }
+    if(!cb83Account_)throw Error('Authentication required');
+    if(action==='v107Key'){
+      if(p.mode==='revoke'){props.deleteProperty(v107KeyName_(cb83Account_.id));return {ok:true,configured:false};}
+      if(p.mode!=='create')throw Error('Unknown key action');
+      var secret=(Utilities.getUuid()+Utilities.getUuid()).replace(/-/g,'');
+      var key='v107.'+cb83Account_.id+'.'+secret;
+      props.setProperty(v107KeyName_(cb83Account_.id),JSON.stringify({hash:v107Hash_(key),book:cb83Account_.book}));
+      return {ok:true,configured:true,importKey:key};
+    }
+    if(action==='v107Import'){
+      if(!['sms','manual'].includes(p.source))throw Error('Invalid source');
+      return v107Import_(p,p.source);
+    }
+    var sh=v107Sheet_(false),records=v107Records_(sh);
+    if(action==='v107Review')return v107Review_(p,records,sh,lock);
+    if(action==='v107List'){
+      var pending=records.filter(function(a){return a.data.status==='pending';}).sort(function(a,b){return b.data.created-a.data.created;});
+      var history=records.filter(function(a){return a.data.status!=='pending';}).sort(function(a,b){return b.data.created-a.data.created;});
+      var offset=Math.min(20000,Math.max(0,Math.floor(Number(p.offset)||0))),view=p.view==='history'?history:pending;
+      var last={};['sms','gmail','manual'].forEach(function(src){try{var v=JSON.parse(props.getProperty('V107_LAST_'+cb83Account_.id+'_'+src)||'null');if(v&&v.book===cb83Account_.book)last[src]=v.time;}catch(e){}});
+      return {ok:true,last:last,configured:!!props.getProperty(v107KeyName_(cb83Account_.id)),pending:pending.length,history:history.length,items:view.slice(offset,offset+40).map(function(a){return v107Public_(a,records);})};
+    }
+    throw Error('Unknown Bank Sync action');
   }finally{lock.releaseLock();}
 }
