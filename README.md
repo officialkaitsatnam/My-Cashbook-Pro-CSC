@@ -1,12 +1,7 @@
-# My Cashbook Pro CSC — V103 Professional Update
+# My Cashbook Pro CSC — V104 Mobile Professional Edition
 
-Incremental update from V102, after review of the live website and source. Existing Android/Windows/Web layouts and accounting features are retained.
+Small-screen UI update based on the user's V103 Android screenshots. Existing V103 source and data logic retained; added Android-only screen stylesheet and DOM presentation enhancement. Website and Windows layouts retain their existing styles; all platforms report version 104.0.0.
 
-**Start with V103-UPDATE-GUIDE.md.** Earlier guide files are historical. V103 uses your existing V102 Apps Script deployment unchanged.
+Start with V104-UPDATE-GUIDE.md. All original V103 files are included. No Apps Script redeploy needed for existing V102/V103 backend.
 
-- New: compact web dashboard, recent transactions, category summary search/sort/CSV export, local CSV review for Bank/UPI reconciliation.
-- Website: update root index.html and manifest.json first.
-- Android/Windows: build from the updated files and GitHub workflows after browser testing.
-- Tests: npm test (mock/static). See V103-AUDIT-TEST-REPORT.md.
-
-This is a source release candidate, not built APK/EXE. Keep the old source, Google Sheet backup and signing keys.
+Tests: npm test. See V104-MOBILE-TEST-REPORT.md. This is source code, not a compiled or physically tested APK.
