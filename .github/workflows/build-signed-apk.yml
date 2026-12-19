@@ -27,7 +27,7 @@ jobs:
       - name: Build release
         run: |
           cd android
-          sed -i -E "s/versionCode [0-9]+/versionCode $(date +%s)/; s/versionName \"[^\"]*\"/versionName \"104.0.0\"/" app/build.gradle
+          sed -i -E "s/versionCode [0-9]+/versionCode $(date +%s)/; s/versionName \"[^\"]*\"/versionName \"105.0.0\"/" app/build.gradle
           chmod +x gradlew
           ./gradlew assembleRelease
       - name: Sign with existing release key
@@ -52,5 +52,5 @@ jobs:
         run: rm -f "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/aligned.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: MyCashbook-Pro-V104-Signed-APK
+          name: MyCashbook-Pro-V105-Signed-APK
           path: app-release.apk
