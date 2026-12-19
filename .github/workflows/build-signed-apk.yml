@@ -1,7 +1,5 @@
 name: Build signed release APK
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,6 +7,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Check release signing configuration
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -eu
+          : "${KEYSTORE_BASE64:?Configure ANDROID_KEYSTORE_BASE64 repository secret}"
+          : "${STORE_PASSWORD:?Configure ANDROID_STORE_PASSWORD repository secret}"
+          : "${KEY_ALIAS:?Configure ANDROID_KEY_ALIAS repository secret}"
+          : "${KEY_PASSWORD:?Configure ANDROID_KEY_PASSWORD repository secret}"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -27,7 +37,7 @@ jobs:
       - name: Build release
         run: |
           cd android
-          sed -i -E "s/versionCode [0-9]+/versionCode $(date +%s)/; s/versionName \"[^\"]*\"/versionName \"105.0.0\"/" app/build.gradle
+          sed -i -E "s/versionCode [0-9]+/versionCode $(date +%s)/; s/versionName \"[^\"]*\"/versionName \"106.0.0\"/" app/build.gradle
           chmod +x gradlew
           ./gradlew assembleRelease
       - name: Sign with existing release key
@@ -52,5 +62,5 @@ jobs:
         run: rm -f "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/aligned.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: MyCashbook-Pro-V105-Signed-APK
+          name: MyCashbook-Pro-V106-Signed-APK
           path: app-release.apk
