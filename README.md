@@ -1,7 +1,7 @@
-# My Cashbook Pro CSC — V104 Mobile Professional Edition
+# My Cashbook Pro CSC — V105 Mobile Ledger Edition
 
-Small-screen UI update based on the user's V103 Android screenshots. Existing V103 source and data logic retained; added Android-only screen stylesheet and DOM presentation enhancement. Website and Windows layouts retain their existing styles; all platforms report version 104.0.0.
+V104-based Android UI refinement: compact Udhaar records with the original nine fields and action controls; one +/− bottom-navigation button opens Credit or Debit; compact Udhaar headers and filters; top-aligned short pages; hide internal settlement IDs in recent-transaction presentation only.
 
-Start with V104-UPDATE-GUIDE.md. All original V103 files are included. No Apps Script redeploy needed for existing V102/V103 backend.
+Existing V104 bookkeeping logic, multi-user behavior, Google Apps Script, storage, print/export paths, receipts and web/Windows layouts are retained. All platforms report 105.0.0.
 
-Tests: npm test. See V104-MOBILE-TEST-REPORT.md. This is source code, not a compiled or physically tested APK.
+Start with V105-UPDATE-GUIDE.md. Run `npm test` locally or in GitHub Actions. See V105-MOBILE-TEST-REPORT.md for scope and limitations. This is the source package, not a compiled APK or EXE.

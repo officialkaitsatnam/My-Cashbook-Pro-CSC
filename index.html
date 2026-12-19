@@ -787,7 +787,7 @@ var cb83Storage = (function(){
       <!-- FULL PAGE PROFILE SECTION (v29.0.0) -->
       <div id="profilePageSection" style="display:none;">
         <div class="cb78-hero rounded-4 p-3 mb-3">
-          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V104.0.0</span></div>
+          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V105.0.0</span></div>
         </div>
 <div class="cb78-tabs mb-3" role="group" aria-label="Profile sections"><button type="button" data-cb78-tab="account" aria-pressed="true"><i class="fa-solid fa-user"></i><span>Account</span></button><button type="button" data-cb78-tab="business" aria-pressed="false"><i class="fa-solid fa-store"></i><span>Business</span></button><button type="button" data-cb78-tab="security" aria-pressed="false"><i class="fa-solid fa-shield-halved"></i><span>Security</span></button><button type="button" data-cb78-tab="settings" aria-pressed="false"><i class="fa-solid fa-gear"></i><span>Settings</span></button></div><section data-cb78-panel="account">          <div class="col-12">
             <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100">
@@ -857,7 +857,7 @@ var cb83Storage = (function(){
               
             </div>
           </div>
-</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V104.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
+</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V105.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
 
       <!-- FULL PAGE TOOLS SECTION (v29.0.0) -->
       <div id="toolsPageSection" style="display:none;">
@@ -906,7 +906,7 @@ var cb83Storage = (function(){
         </div>
       </div>
 
-      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V104.0.0</span><span id="offlineSyncStatusPill" class="badge bg-success-subtle text-success"><i class="fa-solid fa-cloud-check me-1"></i>Synced</span></div>
+      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V105.0.0</span><span id="offlineSyncStatusPill" class="badge bg-success-subtle text-success"><i class="fa-solid fa-cloud-check me-1"></i>Synced</span></div>
     </main>
   </div>
 
@@ -2810,7 +2810,7 @@ function toggleSettleUdhaar(id) {
 
 <script id="executive-suite-v16">
 (function() {
-  var APP_VERSION_STR = "V104.0.0";
+  var APP_VERSION_STR = "V105.0.0";
   var PROFILE_CACHE_KEY = "cb_user_profile_v16";
   var BIO_ENABLED_KEY = "cb_biometric_enabled_v15";
   var BIO_CRED_ID_KEY = "cb_biometric_cred_id_v15";
@@ -3416,7 +3416,7 @@ function toggleSettleUdhaar(id) {
       "<h3>My Cashbook Pro — Udhaar Statement (" + (party || "All Parties") + ")</h3>" +
       "<div>Owner: kaitsatnam@gmail.com | Generated: " + new Date().toLocaleString("en-IN") + "</div>" +
       "<table><thead><tr><th>#</th><th>Date & Time</th><th>Party</th><th>Note</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody>" +
-      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V104.0.0</div></body></html>"
+      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V105.0.0</div></body></html>"
     );
     w.document.close();
     w.focus();
@@ -3601,7 +3601,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CASHBOOK_BASELINE_LOCK = Object.freeze({
     version: "27.0.0",
-    label: "V104.0.0",
+    label: "V105.0.0",
     lockedAt: "2026-11-30",
     status: "LOCKED_BASELINE"
   });
@@ -4504,7 +4504,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CB_LOCKED_BASELINE = Object.freeze({
     baseVersion: "v38.0.0",
-    currentVersion: "V104.0.0",
+    currentVersion: "V105.0.0",
     status: "LOCKED_SAFE"
   });
 
@@ -7194,7 +7194,7 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
   window.cbV55ExportJsonBackup = function() {
     var payload = {
       app: "My Cashbook Pro",
-      version: "V104.0.0",
+      version: "V105.0.0",
       exportedAt: new Date().toISOString(),
       upiId: getUpiId58(),
       statementEntries: Array.isArray(window.allEntries) ? window.allEntries : [],
@@ -8007,7 +8007,7 @@ head.append(intro,online);home.prepend(head);
 function net(){online.textContent=navigator.onLine?'Internet connected':'Offline';online.dataset.offline=String(!navigator.onLine);}
 window.addEventListener('online',net);window.addEventListener('offline',net);net();
 document.querySelector('.brand-title-gold').textContent='My Cashbook Pro';
-document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V104';
+document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V105';
 document.querySelector('.side-wallet-logo').after(node('div','v102-side-name','My Cashbook Pro'));
 document.querySelector('.side-rail>div:first-child').append(node('div','v102-shortcuts','Alt + H  Home\nAlt + C  Credit\nAlt + D  Debit\nAlt + S  Statement\nAlt + R  Receipt'));
 let kids=Array.from(home.children),actionHeading=kids.find(e=>e.tagName==='H2'),actionGrid=actionHeading.nextElementSibling;
@@ -8422,7 +8422,7 @@ html[data-platform=android] body.dark-mode :is(#newEntryModal,#editModal,#cbV55R
 if(document.documentElement.dataset.platform!=='android')return;
 const $=id=>document.getElementById(id);
 // Keep existing DOM nodes, inline handlers, filters, and native print path.
-const title=document.querySelector('.brand-subtitle-italic');if(title)title.textContent='V104';
+const title=document.querySelector('.brand-subtitle-italic');if(title)title.textContent='V105';
 const dock=document.querySelector('.mobile-dock');
 const plus=dock.querySelector('button[onclick*="openNewEntryModal"]');
 if(plus){plus.classList.add('v104-add-entry');plus.setAttribute('aria-label','Add credit entry');plus.title='Add credit entry';const label=document.createElement('span');label.textContent='Add';plus.append(label);}
@@ -8454,6 +8454,133 @@ const q=$('searchInput');if(q)q.placeholder='Search description / party';
 const tbody=$('tableBody');
 function labelRows(){for(const button of tbody?.querySelectorAll('button[data-row],button[onclick^="deleteRow"]')||[]){let text=button.hasAttribute('data-row')?'Edit transaction':'Delete transaction';button.setAttribute('aria-label',text);button.title=text;}}
 if(tbody){new MutationObserver(labelRows).observe(tbody,{childList:true});labelRows();}
+})();
+</script>
+<style id="v105-mobile-style">
+/* Android screen only. Keep the original nine columns, data, handlers and print layout. */
+@media screen {
+html[data-platform=android] .main-workspace{margin:0 auto!important;align-self:stretch}
+html[data-platform=android] #cb64UdhaarHome .cb64-grid{gap:6px}
+html[data-platform=android] #cb64UdhaarHome .cb64-tile{padding:9px;border-radius:10px}
+html[data-platform=android] #cb64UdhaarHome .cb64-title{font-size:15px;margin:12px 0 6px}
+html[data-platform=android] #cb64UdhaarHome .cb64-action{min-height:61px;padding:7px 4px;gap:4px;font-size:11px;line-height:1.2;border-radius:10px}
+html[data-platform=android] #cb64UdhaarHome .cb64-action i{font-size:18px}
+html[data-platform=android] #udhaarSection{min-width:0}
+html[data-platform=android] #udhaarSection .ledger-card{min-width:0;border-radius:11px;margin-bottom:8px!important}
+html[data-platform=android] #udhaarSection .ledger-top-bar{display:flex;flex-wrap:wrap;gap:5px!important;align-items:center;padding:9px 10px!important}
+html[data-platform=android] #udhaarSection .ledger-top-bar .fs-5{font-size:15px!important;line-height:1.35;flex:1 1 100%;min-width:0}
+html[data-platform=android] #udhaarSection .ledger-top-bar>div:nth-child(2){flex:1 1 auto;flex-wrap:wrap;gap:5px!important;min-width:0}
+html[data-platform=android] #udhaarSection .ledger-top-bar .btn{font-size:11px;min-height:35px;padding:5px 9px!important;white-space:normal;margin:0!important}
+html[data-platform=android] #udhaarSection .ledger-top-bar .badge,html[data-platform=android] #udhaarSection .latest-pill-badge{font-size:10px;white-space:normal}
+html[data-platform=android] #udhaarSection .ledger-card.no-print>.bg-light{font-size:10px;line-height:1.4;padding:7px 9px!important;background:var(--v102-surface)!important;color:var(--v102-muted)!important;gap:4px!important}
+html[data-platform=android] #udhaarSection .ledger-card.no-print>.bg-light .badge{font-size:9px}
+html[data-platform=android] #cbV47UdhaarToolbar{padding:8px;margin:0 0 8px;border-radius:10px;background:var(--v102-surface);border-color:var(--v102-line);color:var(--v102-ink)}
+html[data-platform=android] #cbV47UdhaarToolbar .row{--bs-gutter-x:6px;--bs-gutter-y:6px}
+html[data-platform=android] #cbV47UdhaarToolbar .form-control{min-width:0;font-size:12px;min-height:37px}
+html[data-platform=android] #cbV47UdhaarToolbar .input-group-text{font-size:12px}
+html[data-platform=android] #cbV47UdhaarToolbar .cb-v47-chip-group{display:flex;gap:4px;flex-wrap:wrap}
+html[data-platform=android] #cbV47UdhaarToolbar :is(.cb-v47-chip,.cb-v55-date-pill){font-size:10px;min-height:34px;padding:4px 7px;line-height:1.2}
+html[data-platform=android] #cbV47UdhaarToolbar #cbV47PrintUdhaarBtn{font-size:11px;min-height:34px;padding:4px 10px!important}
+html[data-platform=android] #cbV47UdhaarToolbar #cbV47FilterTotalBadge{font-size:10px}
+html[data-platform=android] #cbV55SubToolStrip{margin-top:6px;padding-top:6px;gap:5px}
+html[data-platform=android] #cbV55SubToolStrip>div{width:100%;gap:4px!important}
+html[data-platform=android] #cbV55SubToolStrip .btn{min-height:32px;font-size:10px!important;padding:4px 7px!important;white-space:normal;line-height:1.2}
+html[data-platform=android] body.dark-mode #cbV47UdhaarToolbar .cb-v47-chip:not(.active):not(.active-green):not(.active-red),html[data-platform=android] body.dark-mode #cbV47UdhaarToolbar .cb-v55-date-pill:not(.active){background:var(--v102-surface);color:var(--v102-ink);border-color:var(--v102-line)}
+html[data-platform=android] #udhaarSection .ledger-body-pad{padding:7px!important}
+html[data-platform=android] #udhaarSection .table-responsive:has(#udhaarTableBody){overflow-x:visible!important;min-width:0}
+html[data-platform=android] #udhaarSection .ledger-table:has(#udhaarTableBody){display:block;min-width:0!important;width:100%!important;table-layout:auto;border:0;background:transparent}
+html[data-platform=android] #udhaarSection .ledger-table:has(#udhaarTableBody)>thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html[data-platform=android] #udhaarTableBody{display:block;width:100%;min-width:0}
+html[data-platform=android] #udhaarTableBody>tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(82px,1.05fr);grid-template-areas:"date date serial" "party party amount" "note note note" "type status status" "settlement settlement settlement" "actions actions actions";gap:4px 7px;margin:0 0 8px;padding:9px;border:1px solid var(--v102-line);border-radius:10px;background:var(--v102-surface);align-items:start}
+html[data-platform=android] #udhaarTableBody>tr[style*="display: none"],html[data-platform=android] #udhaarTableBody>tr[hidden]{display:none!important}
+html[data-platform=android] #udhaarTableBody>tr>td{display:block;min-width:0;max-width:100%;width:auto!important;border:0!important;padding:0!important;box-shadow:none!important;background:transparent!important;color:var(--v102-ink);font-size:12px!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.35}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(1){grid-area:serial;text-align:right!important;color:var(--v102-muted);font-size:10px!important}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(1):not([colspan])::before{content:"#"}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(2){grid-area:date;color:var(--v102-muted);font-size:10px!important}
+html[data-platform=android] #udhaarTableBody .cb-v54-age-badge{display:inline-block;font-size:9px;margin-left:4px;white-space:nowrap}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(3){grid-area:party;font-size:14px!important;font-weight:750;text-align:left!important}
+html[data-platform=android] #udhaarTableBody .cb-v54-party-link{overflow-wrap:anywhere;white-space:normal;cursor:pointer}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(4){grid-area:note;font-size:12px!important;white-space:pre-wrap!important}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(5){grid-area:amount;font-size:14px!important;font-weight:800;text-align:right!important;font-variant-numeric:tabular-nums}
+html[data-platform=android] #udhaarTableBody>tr.v105-lena>td:nth-child(5){color:var(--m104-green)!important}
+html[data-platform=android] #udhaarTableBody>tr.v105-dena>td:nth-child(5){color:var(--m104-red)!important}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(6){grid-area:type;text-align:left!important}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(7){grid-area:status;text-align:left!important}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(8){grid-area:settlement;font-size:10px!important;color:var(--v102-muted)}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(8):not(.v105-empty-date)::before{content:"Settlement / recovery: ";font-weight:600}
+html[data-platform=android] #udhaarTableBody>tr>td.v105-empty-date{display:none}
+html[data-platform=android] #udhaarTableBody>tr.v105-no-date{grid-template-areas:"date date serial" "party party amount" "note note note" "type status status" "actions actions actions"}
+html[data-platform=android] #udhaarTableBody>tr>td .badge{max-width:100%;white-space:normal;font-size:10px}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(9){grid-area:actions;display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:flex-end;border-top:1px solid var(--v102-line)!important;padding-top:6px!important}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(9) button{min-width:39px;min-height:38px;padding:5px 8px!important;margin:0!important;border-radius:7px;font-size:13px!important}
+html[data-platform=android] #udhaarTableBody>tr>td:nth-child(9) button:focus-visible{outline:2px solid var(--m104-accent);outline-offset:2px}
+html[data-platform=android] #udhaarTableBody>tr>td[colspan]{grid-area:auto!important;grid-column:1/-1;text-align:center!important;padding:18px 4px!important}
+html[data-platform=android] #udhaarTableBody>tr:has(>td[colspan]){grid-template-areas:none}
+html[data-platform=android] #udhaarTableBody>tr>td[colspan]::before{content:none!important}
+html[data-platform=android] .mobile-dock .v104-add-entry .v105-sign{font-size:17px!important;font-weight:850;line-height:1;letter-spacing:-.06em}
+html[data-platform=android] #v105EntryChoice{position:fixed;inset:auto 0 0;box-sizing:border-box;width:calc(100% - 16px);max-width:420px;max-height:calc(100% - 16px);margin:0 auto max(8px,env(safe-area-inset-bottom,0px));padding:15px;border:1px solid var(--v102-line);border-radius:16px;background:var(--v102-surface);color:var(--v102-ink);box-shadow:0 -8px 40px #172b4533;overflow:auto}
+html[data-platform=android] #v105EntryChoice:not([open]){display:none}
+html[data-platform=android] #v105EntryChoice::backdrop{background:rgba(10,20,35,.52)}
+html[data-platform=android] #v105EntryChoice h2{font-size:16px;font-weight:800;margin:0 0 10px}
+html[data-platform=android] #v105EntryChoice .v105-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-platform=android] #v105EntryChoice .v105-choice{border:1px solid currentColor;border-radius:10px;min-height:66px;padding:9px 5px;display:grid;place-items:center;gap:3px;font-size:13px;font-weight:750}
+html[data-platform=android] #v105EntryChoice .v105-choice strong{font-size:23px;line-height:1}
+html[data-platform=android] #v105EntryChoice .v105-credit{color:var(--m104-green);background:#e3f7ec}
+html[data-platform=android] #v105EntryChoice .v105-debit{color:var(--m104-red);background:#fff0f0}
+html[data-platform=android] body.dark-mode #v105EntryChoice .v105-credit{background:#17392e}
+html[data-platform=android] body.dark-mode #v105EntryChoice .v105-debit{background:#44232c}
+html[data-platform=android] #v105EntryChoice .v105-cancel{margin:9px 0 0;width:100%;min-height:40px;background:var(--v102-surface);border:1px solid var(--v102-line);border-radius:8px;color:var(--v102-ink);font-weight:650;font-size:12px}
+}
+@media print{#v105EntryChoice{display:none!important}}
+</style>
+<script id="v105-mobile">
+(function(){
+'use strict';
+if(document.documentElement.dataset.platform!=='android')return;
+const $=id=>document.getElementById(id);
+const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el;};
+const blocked=()=>['cbLoginGateOverlay','pinLockOverlay'].some(id=>{const el=$(id);return el&&getComputedStyle(el).display!=='none';});
+const add=document.querySelector('.mobile-dock .v104-add-entry');
+if(add){
+ add.removeAttribute('onclick');add.onclick=null;
+ add.replaceChildren(make('span','v105-sign','+/−'),make('span','','Add'));
+ add.setAttribute('aria-label','Choose credit or debit entry');add.title='Add Credit / Debit';add.setAttribute('aria-haspopup','dialog');
+ const dialog=make('dialog','no-print');dialog.id='v105EntryChoice';dialog.setAttribute('aria-labelledby','v105ChoiceTitle');
+ const title=make('h2','','Add transaction');title.id='v105ChoiceTitle';
+ const buttons=make('div','v105-choices');
+ const close=()=>{if(dialog.open)dialog.close();};
+ function choose(type){close();if(!blocked()&&(type==='CREDIT'||type==='DEBIT'))window.openNewEntryModal(type);}
+ for(const [type,sign,caption,cls] of [['CREDIT','+','Credit (+)','v105-credit'],['DEBIT','−','Debit (−)','v105-debit']]){
+  const button=make('button','v105-choice '+cls);button.type='button';button.append(make('strong','',sign),make('span','',caption));button.addEventListener('click',()=>choose(type));buttons.append(button);
+ }
+ const cancel=make('button','v105-cancel','Cancel');cancel.type='button';cancel.setAttribute('autofocus','');cancel.addEventListener('click',close);
+ dialog.append(title,buttons,cancel);document.body.append(dialog);
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
+ add.addEventListener('click',()=>{
+  if(blocked()||dialog.open)return;
+  if(typeof dialog.showModal==='function'){try{dialog.showModal();return;}catch(e){}}
+  const answer=window.prompt('Add entry: type C for Credit or D for Debit (Cancel to close).');
+  const type=String(answer||'').trim().toUpperCase();if(type==='C')choose('CREDIT');if(type==='D')choose('DEBIT');
+ });
+ // A native top-layer dialog must never remain above the login or PIN overlay.
+ for(const id of ['cbLoginGateOverlay','pinLockOverlay']){const el=$(id);if(el)new MutationObserver(()=>{if(blocked())close();}).observe(el,{attributes:true,attributeFilter:['style','class','hidden']});}
+}
+const tbody=$('udhaarTableBody');
+function decorate(){
+ for(const row of tbody?.querySelectorAll('tr')||[]){
+  const cells=row.querySelectorAll('td');if(cells.length!==9)continue;
+  const type=cells[5].textContent.toUpperCase();
+  row.classList.toggle('v105-lena',type.includes('LENA'));row.classList.toggle('v105-dena',type.includes('DENA'));
+  const empty=/^(?:[-–—])?$/.test(cells[7].textContent.trim());row.classList.toggle('v105-no-date',empty);cells[7].classList.toggle('v105-empty-date',empty);
+  for(const button of cells[8].querySelectorAll('button')){const title=button.getAttribute('title');if(title&&!button.hasAttribute('aria-label'))button.setAttribute('aria-label',title);}
+ }
+}
+if(tbody){new MutationObserver(decorate).observe(tbody,{childList:true,subtree:true,characterData:true});decorate();}
+const recent=document.querySelector('.v103-recent-list');
+function cleanRecent(){
+ for(const title of recent?.querySelectorAll('li strong')||[]){const original=title.textContent;const clean=original.replace(/\s*\[UDH_SETTLE:[^\]]+\]/g,'').trim();if(clean!==original)title.textContent=clean;}
+}
+if(recent){new MutationObserver(cleanRecent).observe(recent,{childList:true});cleanRecent();}
 })();
 </script>
 </body>
