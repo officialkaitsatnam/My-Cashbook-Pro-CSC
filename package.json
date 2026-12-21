@@ -1,10 +1,10 @@
 {
   "name": "my-cashbook-pro",
-  "version": "108.0.0",
+  "version": "109.0.0",
   "description": "My Cashbook Pro CSC \u2014 Web, Android and Windows",
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node verify.cjs && node test-v101.cjs && node test-v102.cjs && node test-v103.cjs && node test-v104.cjs && node test-v105.cjs && node test-v106.cjs && node test-v107.cjs && node test-v108.cjs"
+    "test": "node verify.cjs && node test-v101.cjs && node test-v102.cjs && node test-v103.cjs && node test-v104.cjs && node test-v105.cjs && node test-v106.cjs && node test-v107.cjs && node test-v108.cjs && node test-v109.cjs && node test-v109-ui.cjs && node test-v109-gmail.cjs"
   },
   "dependencies": {
     "@capacitor/android": "^6.0.0",

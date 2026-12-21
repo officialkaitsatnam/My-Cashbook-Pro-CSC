@@ -1,9 +1,8 @@
-# My Cashbook Pro CSC V108.0.0
-Web (GitHub Pages), Android (Capacitor), Windows (Tauri). Bank Sync privacy update over V107.
+# My Cashbook Pro CSC V109.0.0
+Smart Banking & Performance Update — web, Android and Windows.
 
-- Direct Android SMS inbox scanner retired; manual SMS paste/parse and private scheduled Gmail imports retained.
-- Review and explicitly post detected alerts to Main Statement. V107 auto-posting UI retired.
-- APK builds check final packaged permissions before uploading artifacts.
-- Same app ID, backend Code.gs, account data and private Gmail helper as V107.
-
-Read **V108-BANK-SYNC-SETUP.md** for precise file paths, app build, backend and private Gmail setup. Do not upload credentials, import keys, bank data or signing material. Run `npm test`. No real device install, live Gmail authorization or live ledger test was performed.
+- Includes the final V108 Gmail read fix (byte arrays and Base64URL, HDFC/SBI templates).
+- Full-account bank filters, status counts, filtered alert totals and safer duplicate review (V109 main Code.gs update).
+- Older backend compatibility with clearly labeled page-only fallback; no changes to data schema, Gmail key, account mapping, trigger or app package ID.
+- Offline review guard and latest-request handling; no automatic statement posting or SMS inbox permission.
+- Read V109-UPDATE-GUIDE.md before updating. Run npm test; no production account data or native installation tested here.

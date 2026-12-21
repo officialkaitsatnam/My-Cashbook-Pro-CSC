@@ -7,9 +7,9 @@ const cfg=JSON.parse(fs.readFileSync('capacitor.config.json'));
 const forbidden=/android\.permission\.(READ_SMS|RECEIVE_SMS|SEND_SMS|RECEIVE_MMS|RECEIVE_WAP_PUSH|READ_CALL_LOG|WRITE_CALL_LOG|PROCESS_OUTGOING_CALLS)/;
 t('Same Android identity; V108 web/package manifest version',()=>{
  assert.equal(cfg.appId,'com.mycashbook.pro');
- assert.equal(require('./package.json').version,'108.0.0');
- assert.match(html,/V108\.0\.0/);
- assert.match(fs.readFileSync('manifest.json','utf8'),/108/);
+ assert.equal(require('./package.json').version,'109.0.0');
+ assert.match(html,/V109\.0\.0/);
+ assert.match(fs.readFileSync('manifest.json','utf8'),/109/);
 });
 t('Native generation has no scanner on fresh or legacy Android trees',()=>{
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'cashbook-v108-'));
@@ -37,7 +37,7 @@ t('Native generation has no scanner on fresh or legacy Android trees',()=>{
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 });
 t('Bank Sync remains manual paste plus Gmail connection and explicit approval',()=>{
- assert.match(ui,/manual\.open=true/);assert.match(ui,/source:'manual'/);assert.match(ui,/crypto\.subtle\.digest\('SHA-256'/);
+ assert.match(ui,/manual\.open=false/);assert.match(ui,/source:'manual'/);assert.match(ui,/crypto\.subtle\.digest\('SHA-256'/);
  assert.match(ui,/upload\(who,'manual',\[x\]\)/);
  assert.match(ui,/v107Key/);assert.match(ui,/v107List/);assert.match(ui,/v107Review/);assert.match(ui,/confirmDistinct:true/);
  assert.doesNotMatch(ui,/BankSms|scanSms|autoCycle|autoPost|autoScan|auto:true|requestPermissions/);

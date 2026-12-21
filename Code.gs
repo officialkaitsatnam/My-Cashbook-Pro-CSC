@@ -1941,8 +1941,8 @@ function v107Public_(a,records){
   var x=a.data;
   return {id:x.id,bank:x.bank,date:x.date,direction:x.direction,paise:x.paise,last4:x.last4,refEnd:x.refEnd,sources:Array.from(new Set(x.origins.map(function(o){return o.type;}))),status:x.status,created:x.created,postedDate:x.postedDate||'',category:x.category||'',dual:x.dual===true,possibleDuplicate:records.some(function(b){return b.data.id!==x.id&&b.data.status!=='ignored'&&(v107Near_(x,b.data)||(x.refHash&&x.refHash===b.data.refHash));})};
 }
-function v107Existing_(ss,x,date){
-  var sh=ss.getSheetByName(monthKeyToTabName_(date.slice(0,7))), out={exact:false,possible:false};
+function v107Existing_(ss,x,date,monthOverride){
+  var sh=ss.getSheetByName(monthKeyToTabName_(monthOverride||date.slice(0,7))), out={exact:false,possible:false};
   if(!sh)return out;
   var header=findHeaderRow_(sh),n=sh.getLastRow()-header;
   if(n<1)return out;
@@ -1953,6 +1953,12 @@ function v107Existing_(ss,x,date){
     if(/^\d{4}-\d{2}-\d{2}$/.test(dt)&&Math.abs(Date.parse(dt)-Date.parse(date))<=86400000&&v102Paise_(row[x.direction==='CREDIT'?3:4])===x.paise&&String(row[6])!=='Opening Balance')out.possible=true;
   });
   return out;
+}
+function v109AdjacentLedger_(ss,x,date){
+  var ms=Date.parse(date+'T00:00:00Z'),month=date.slice(0,7);
+  if(!isFinite(ms))return false;
+  var neighbours=[-1,1].map(function(d){return new Date(ms+d*86400000).toISOString().slice(0,10);}).filter(function(d){return d.slice(0,7)!==month;});
+  return neighbours.some(function(d){var a=v107Existing_(ss,x,date,d.slice(0,7));return a.exact||a.possible;});
 }
 function v107Review_(p,records,sh,lock){
   var a=records.find(function(r){return r.data.id===p.id;}),x=a&&a.data;
@@ -1968,7 +1974,7 @@ function v107Review_(p,records,sh,lock){
   if(p.decision!=='post')throw Error('Unknown review action');
   var cat=String(x.postAttemptCategory||p.category||'General').trim();
   if(!cat||cat.length>100||/^[=+\-@]|[\r\n]/.test(cat))throw Error('Invalid category');
-  var possible=v107Public_(a,records).possibleDuplicate||old.possible;
+  var possible=v107Public_(a,records).possibleDuplicate||old.possible||v109AdjacentLedger_(ss,x,date);
   if(p.auto===true){
     var today=Utilities.formatDate(new Date(),'Asia/Kolkata','yyyy-MM-dd');
     if(!x.dual||!x.last4||!x.refHash||possible||date!==x.date||date.slice(0,7)!==today.slice(0,7)||x.postAttemptDate)return {ok:true,status:'pending',reason:'Manual review required'};
@@ -1982,6 +1988,33 @@ function v107Review_(p,records,sh,lock){
   if(!r.ok)return r;
   x.status='posted';x.postedDate=date;x.category=cat;v107Write_(sh,a);SpreadsheetApp.flush();
   return {ok:true,status:'posted'};
+}
+// V109: additive server-side Bank Sync filters and summaries. Existing clients
+// keep the V107 response shape. No extra sheet or key is introduced.
+function v109BankList_(records,p){
+  var counts={pending:0,posted:0,ignored:0},bankMap=Object.create(null);
+  var status=['pending','posted','ignored','history','all'].indexOf(p.status)>=0?p.status:'pending';
+  var bank=String(p.bank||'').trim().toUpperCase().slice(0,30);
+  var dir=['CREDIT','DEBIT'].indexOf(p.direction)>=0?p.direction:'';
+  var search=String(p.search||'').trim().toUpperCase().slice(0,40);
+  var matched=[],totals={credit:0,debit:0,count:0,possibleDuplicates:0};
+  records.forEach(function(a){
+    var d=a.data;
+    if(Object.prototype.hasOwnProperty.call(counts,d.status))counts[d.status]++;
+    bankMap[d.bank]=true;
+    if(status==='history'&&d.status==='pending'||status!=='all'&&status!=='history'&&d.status!==status)return;
+    if(bank&&d.bank!==bank||dir&&d.direction!==dir)return;
+    if(search&&[d.bank,d.last4,d.refEnd,d.date].join(' ').toUpperCase().indexOf(search)<0)return;
+    matched.push(a);
+    if(d.direction==='CREDIT')totals.credit+=d.paise;
+    else if(d.direction==='DEBIT')totals.debit+=d.paise;
+  });
+  matched.sort(function(a,b){return b.data.created-a.data.created||String(b.data.id).localeCompare(String(a.data.id));});
+  var offset=Math.min(20000,Math.max(0,Math.floor(Number(p.offset)||0)));
+  var page=matched.slice(offset,offset+40).map(function(a){return v107Public_(a,records);});
+  totals.count=matched.length;
+  totals.possibleDuplicates=page.filter(function(a){return a.possibleDuplicate;}).length;
+  return {v109:true,pending:counts.pending,history:counts.posted+counts.ignored,counts:counts,banks:Object.keys(bankMap).sort(),matched:matched.length,totals:totals,items:page};
 }
 function v107Bank_(p,action){
   var lock=LockService.getScriptLock();lock.waitLock(20000);
@@ -2008,11 +2041,13 @@ function v107Bank_(p,action){
     var sh=v107Sheet_(false),records=v107Records_(sh);
     if(action==='v107Review')return v107Review_(p,records,sh,lock);
     if(action==='v107List'){
+      var last={};['sms','gmail','manual'].forEach(function(src){try{var v=JSON.parse(props.getProperty('V107_LAST_'+cb83Account_.id+'_'+src)||'null');if(v&&v.book===cb83Account_.book)last[src]=v.time;}catch(e){}});
+      var configured=!!props.getProperty(v107KeyName_(cb83Account_.id));
+      if(p.v109===true){var result=v109BankList_(records,p);result.ok=true;result.last=last;result.configured=configured;return result;}
       var pending=records.filter(function(a){return a.data.status==='pending';}).sort(function(a,b){return b.data.created-a.data.created;});
       var history=records.filter(function(a){return a.data.status!=='pending';}).sort(function(a,b){return b.data.created-a.data.created;});
       var offset=Math.min(20000,Math.max(0,Math.floor(Number(p.offset)||0))),view=p.view==='history'?history:pending;
-      var last={};['sms','gmail','manual'].forEach(function(src){try{var v=JSON.parse(props.getProperty('V107_LAST_'+cb83Account_.id+'_'+src)||'null');if(v&&v.book===cb83Account_.book)last[src]=v.time;}catch(e){}});
-      return {ok:true,last:last,configured:!!props.getProperty(v107KeyName_(cb83Account_.id)),pending:pending.length,history:history.length,items:view.slice(offset,offset+40).map(function(a){return v107Public_(a,records);})};
+      return {ok:true,last:last,configured:configured,pending:pending.length,history:history.length,items:view.slice(offset,offset+40).map(function(a){return v107Public_(a,records);})};
     }
     throw Error('Unknown Bank Sync action');
   }finally{lock.releaseLock();}
