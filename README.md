@@ -1,8 +1,10 @@
-# My Cashbook Pro CSC V109.0.0
-Smart Banking & Performance Update — web, Android and Windows.
+# My Cashbook Pro CSC V110.0.0
+Performance & Stability Update — Web, Android and Windows.
 
-- Includes the final V108 Gmail read fix (byte arrays and Base64URL, HDFC/SBI templates).
-- Full-account bank filters, status counts, filtered alert totals and safer duplicate review (V109 main Code.gs update).
-- Older backend compatibility with clearly labeled page-only fallback; no changes to data schema, Gmail key, account mapping, trigger or app package ID.
-- Offline review guard and latest-request handling; no automatic statement posting or SMS inbox permission.
-- Read V109-UPDATE-GUIDE.md before updating. Run npm test; no production account data or native installation tested here.
+Built on V109. Existing accounts, ledger data, package IDs, receipt print layouts and the working private Gmail helper are retained.
+- Faster read handling: suppress redundant navigation fetches and optimize bank inbox duplicate candidate matching.
+- Bank Sync moved upwards; bounded list refresh, stale rows read-only, explicit retry and status.
+- Compact Android Udhaar cards and keyboard-friendly entry form, genuine queue labels, account-local UPI ID saving, statement stamp display, contextual security controls.
+- Existing CSC receipt 58/80/85mm and Half-Page printing code preserved byte-for-byte; one bounded cloud receipt retry for transient network failures only.
+- Root Code.gs update recommended for backend improvements. Do not change your private Gmail Apps Script.
+- See V110-UPDATE-GUIDE.md and V110-TEST-REPORT.md. Run npm test.
