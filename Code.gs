@@ -1317,6 +1317,8 @@ function handleBridgeRequest_(e) {
     }
     if (["v107GmailIngest","v107Import","v107List","v107Review","v107Key"].indexOf(action)>=0) {
       result=v107Bank_(params,action);
+    } else if (action === "v111Accounts") {
+      result=v111Accounts_(params);
     } else if (action === "v93Logout") {
       CacheService.getScriptCache().remove("CB83_SESSION_"+params.sessionToken); result={ok:true};
     } else if (action === "v97ReceiptTools") { result=v97ReceiptTools_(params);
@@ -2068,5 +2070,76 @@ function v107Bank_(p,action){
       return {ok:true,last:last,configured:configured,pending:pending.length,history:history.length,items:view.slice(offset,offset+40).map(function(a){return v107Public_(a,records);})};
     }
     throw Error('Unknown Bank Sync action');
+  }finally{lock.releaseLock();}
+}
+
+// V111 account movement register. Separate from monthly ledger; never posts income or expenses.
+// User-configured balances are not bank-verified and are not silently inferred from past ledgers.
+function v111AccountRows_(sh){
+  if(!sh)return [];
+  if(sh.getRange(1,1).getValue()!=='Account tracking V111')throw Error('Account register sheet name already occupied');
+  var last=sh.getLastRow();
+  if(last>10001)throw Error('Account register limit reached');
+  if(last<2)return [];
+  return sh.getRange(2,1,last-1,1).getValues().map(function(r){var x=JSON.parse(r[0]);if(!x||!/^A111-[a-f0-9-]{36}$|^M111-[a-f0-9-]{36}$/i.test(x.id)||!['account','transfer','adjustment'].includes(x.type))throw Error('Account register damaged; restore backup');return x;});
+}
+function v111Text_(s,n){
+  if(typeof s!=='string'||!(s=s.trim())||s.length>n||/^[=+@-]|[\r\n\x00-\x1f]/.test(s))throw Error('Invalid account text');
+  return s;
+}
+function v111Paise_(n,allowNegative){
+  if(!Number.isSafeInteger(n)||Math.abs(n)>10000000000||(!allowNegative&&n<=0))throw Error('Invalid amount');
+  return n;
+}
+function v111Snapshot_(rows){
+  var accounts=rows.filter(function(x){return x.type==='account';}).map(function(x){return Object.assign({},x,{balance:x.opening});});
+  var map=Object.create(null);accounts.forEach(function(a){if(map[a.id])throw Error('Duplicate account id');map[a.id]=a;});
+  var moves=rows.filter(function(x){return x.type!=='account';});
+  moves.forEach(function(x){
+    if(x.type==='transfer'){if(!map[x.from]||!map[x.to]||x.from===x.to)throw Error('Invalid register transfer');map[x.from].balance-=x.paise;map[x.to].balance+=x.paise;}
+    else{if(!map[x.account])throw Error('Missing adjustment account');map[x.account].balance+=x.paise;}
+  });
+  return {ok:true,accounts:accounts,movements:moves.slice(-100).reverse(),movementCount:moves.length};
+}
+function v111Accounts_(p){
+  if(!cb83Account_)throw Error('Authentication required');
+  var lock=LockService.getScriptLock();lock.waitLock(p.op==='list'?6000:20000);
+  try{
+    var ss=getTargetSpreadsheet_(),sh=ss.getSheetByName('Accounts_V111'),rows=v111AccountRows_(sh);
+    if(p.op==='list')return v111Snapshot_(rows);
+    if(!['add','transfer','adjustment'].includes(p.op))throw Error('Unknown accounts action');
+    var prefix=p.op==='add'?'A111-':'M111-';
+    if(typeof p.id!=='string'||p.id.indexOf(prefix)!==0||!/^[AM]111-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(p.id))throw Error('Invalid movement id');
+    var date=v107Date_(p.date),x={id:p.id,type:p.op==='add'?'account':p.op,date:date},
+      accounts=rows.filter(function(r){return r.type==='account';});
+    function account(id){var a=accounts.find(function(r){return r.id===id;});if(!a||date<a.date)throw Error('Account or start date invalid');return a;}
+    if(p.op==='add'){
+      x.name=v111Text_(p.name,50);x.kind=p.kind;
+      if(!['bank','cash'].includes(x.kind))throw Error('Invalid account type');
+      x.bank=x.kind==='bank'?String(p.bank||'').trim().toUpperCase():'';
+      x.last4=x.kind==='bank'?String(p.last4||''):'';
+      if(x.kind==='bank'&&(!/^[A-Z][A-Z0-9 _-]{0,29}$/.test(x.bank)||!/^\d{4}$/.test(x.last4)))throw Error('Enter bank label and last four digits only');
+      x.opening=v111Paise_(p.opening,true);
+    }else if(p.op==='transfer'){
+      var from=account(p.from),to=account(p.to);
+      if(from.id===to.id)throw Error('Choose two different accounts');
+      x.from=from.id;x.to=to.id;x.paise=v111Paise_(p.paise,false);x.note=v111Text_(p.note||'Internal transfer',100);
+    }else{
+      x.account=account(p.account).id;x.paise=v111Paise_(p.paise,true);
+      if(!x.paise)throw Error('Adjustment cannot be zero');
+      x.note=v111Text_(p.note,100);
+    }
+    var old=rows.find(function(r){return r.id===x.id;});
+    if(old){if(JSON.stringify(old)!==JSON.stringify(x))throw Error('Request id already used for different details');return v111Snapshot_(rows);}
+    if(p.op==='add'){
+      if(accounts.length>=30)throw Error('Maximum 30 accounts');
+      if(accounts.some(function(a){return a.name.toLowerCase()===x.name.toLowerCase()||(a.kind==='bank'&&x.kind==='bank'&&a.bank===x.bank&&a.last4===x.last4);}))throw Error('Account already exists');
+    }else if(rows.some(function(r){return r.type===x.type&&r.date===x.date&&r.paise===x.paise&&r.from===x.from&&r.to===x.to&&r.account===x.account&&r.note===x.note;})&&p.confirmDistinct!==true){
+      return {ok:false,code:'POSSIBLE_DUPLICATE',error:'Identical movement already recorded. Check history.'};
+    }
+    if(rows.length>=10000)throw Error('Account register limit reached');
+    if(!sh){sh=ss.insertSheet('Accounts_V111');sh.getRange(1,1).setValue('Account tracking V111');sh.hideSheet();}
+    sh.getRange(rows.length+2,1).setValue(JSON.stringify(x));SpreadsheetApp.flush();rows.push(x);
+    return v111Snapshot_(rows);
   }finally{lock.releaseLock();}
 }

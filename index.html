@@ -787,7 +787,7 @@ var cb83Storage = (function(){
       <!-- FULL PAGE PROFILE SECTION (v29.0.0) -->
       <div id="profilePageSection" style="display:none;">
         <div class="cb78-hero rounded-4 p-3 mb-3">
-          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V110.0.0</span></div>
+          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V111.0.0</span></div>
         </div>
 <div class="cb78-tabs mb-3" role="group" aria-label="Profile sections"><button type="button" data-cb78-tab="account" aria-pressed="true"><i class="fa-solid fa-user"></i><span>Account</span></button><button type="button" data-cb78-tab="business" aria-pressed="false"><i class="fa-solid fa-store"></i><span>Business</span></button><button type="button" data-cb78-tab="security" aria-pressed="false"><i class="fa-solid fa-shield-halved"></i><span>Security</span></button><button type="button" data-cb78-tab="settings" aria-pressed="false"><i class="fa-solid fa-gear"></i><span>Settings</span></button></div><section data-cb78-panel="account">          <div class="col-12">
             <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100">
@@ -857,7 +857,7 @@ var cb83Storage = (function(){
               
             </div>
           </div>
-</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V110.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
+</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V111.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
 
       <!-- FULL PAGE TOOLS SECTION (v29.0.0) -->
       <div id="toolsPageSection" style="display:none;">
@@ -906,7 +906,7 @@ var cb83Storage = (function(){
         </div>
       </div>
 
-      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V110.0.0</span><span id="offlineSyncStatusPill" class="badge bg-secondary-subtle text-secondary">Not checked</span></div>
+      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V111.0.0</span><span id="offlineSyncStatusPill" class="badge bg-secondary-subtle text-secondary">Not checked</span></div>
     </main>
   </div>
 
@@ -2820,7 +2820,7 @@ function toggleSettleUdhaar(id) {
 
 <script id="executive-suite-v16">
 (function() {
-  var APP_VERSION_STR = "V110.0.0";
+  var APP_VERSION_STR = "V111.0.0";
   var PROFILE_CACHE_KEY = "cb_user_profile_v16";
   var BIO_ENABLED_KEY = "cb_biometric_enabled_v15";
   var BIO_CRED_ID_KEY = "cb_biometric_cred_id_v15";
@@ -3433,7 +3433,7 @@ function toggleSettleUdhaar(id) {
       "<h3>My Cashbook Pro — Udhaar Statement (" + (party || "All Parties") + ")</h3>" +
       "<div>Owner: kaitsatnam@gmail.com | Generated: " + new Date().toLocaleString("en-IN") + "</div>" +
       "<table><thead><tr><th>#</th><th>Date & Time</th><th>Party</th><th>Note</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody>" +
-      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V110.0.0</div></body></html>"
+      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V111.0.0</div></body></html>"
     );
     w.document.close();
     w.focus();
@@ -3618,7 +3618,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CASHBOOK_BASELINE_LOCK = Object.freeze({
     version: "27.0.0",
-    label: "V110.0.0",
+    label: "V111.0.0",
     lockedAt: "2026-11-30",
     status: "LOCKED_BASELINE"
   });
@@ -4528,7 +4528,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CB_LOCKED_BASELINE = Object.freeze({
     baseVersion: "v38.0.0",
-    currentVersion: "V110.0.0",
+    currentVersion: "V111.0.0",
     status: "LOCKED_SAFE"
   });
 
@@ -7228,7 +7228,7 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
   window.cbV55ExportJsonBackup = function() {
     var payload = {
       app: "My Cashbook Pro",
-      version: "V110.0.0",
+      version: "V111.0.0",
       exportedAt: new Date().toISOString(),
       upiId: getUpiId58(),
       statementEntries: Array.isArray(window.allEntries) ? window.allEntries : [],
@@ -8101,7 +8101,7 @@ head.append(intro,online);home.prepend(head);
 function net(){online.textContent=navigator.onLine?'Internet connected':'Offline';online.dataset.offline=String(!navigator.onLine);}
 window.addEventListener('online',net);window.addEventListener('offline',net);net();
 document.querySelector('.brand-title-gold').textContent='My Cashbook Pro';
-document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V110';
+document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V111';
 document.querySelector('.side-wallet-logo').after(node('div','v102-side-name','My Cashbook Pro'));
 document.querySelector('.side-rail>div:first-child').append(node('div','v102-shortcuts','Alt + H  Home\nAlt + C  Credit\nAlt + D  Debit\nAlt + S  Statement\nAlt + R  Receipt'));
 let kids=Array.from(home.children),actionHeading=kids.find(e=>e.tagName==='H2'),actionGrid=actionHeading.nextElementSibling;
@@ -8516,7 +8516,7 @@ html[data-platform=android] body.dark-mode :is(#newEntryModal,#editModal,#cbV55R
 if(document.documentElement.dataset.platform!=='android')return;
 const $=id=>document.getElementById(id);
 // Keep existing DOM nodes, inline handlers, filters, and native print path.
-const title=document.querySelector('.brand-subtitle-italic');if(title)title.textContent='V110';
+const title=document.querySelector('.brand-subtitle-italic');if(title)title.textContent='V111';
 const dock=document.querySelector('.mobile-dock');
 const plus=dock.querySelector('button[onclick*="openNewEntryModal"]');
 if(plus){plus.classList.add('v104-add-entry');plus.setAttribute('aria-label','Add credit entry');plus.title='Add credit entry';const label=document.createElement('span');label.textContent='Add';plus.append(label);}
@@ -8853,6 +8853,72 @@ function v107ParseAlert(body, meta) {
 }
 
 </script>
+<script id="v111-bank-parser">
+function v111ParseBankText(body,meta){
+  var s=String(body||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+  if(!meta||!s||s.length>6000||!/^\d{4}-\d{2}-\d{2}$/.test(meta.date||''))return null;
+  var bank=String(meta.bank||'').trim().toUpperCase();
+  var amount='(\\d+(?:,\\d+)*(?:\\.\\d{1,2})?)';
+  var money='(?:\\b(?:INR|Rs\\.?|Rupees)\\s*|₹\\s*)'+amount;
+  var date='(\\d{2}[-/]\\d{2}[-/](?:20\\d{2}|\\d{2}))';
+  var re, candidates, raw, dir, suffix, d, clause, ref='';
+  if(bank==='HDFC'){
+    // e.g. Rs.123.00 is debited from your account ending 1234 towards VPA ... on DD-MM-YY.
+    // A VPA can contain dots, so allow punctuation within that bounded field.
+    re=new RegExp(money+'\\s+is\\s+(debited|credited)\\s+(from|to)\\s+your\\s+account\\s+ending(?:\\s+in)?\\s+([X*]*[0-9]{4})(?!\\d)(?:\\s+([^!?]{1,240}?))?\\s+on\\s+'+date+'(?!\\d)','gi');
+    candidates=Array.from(s.matchAll(re));
+    if(candidates.length>1)return null;
+    if(candidates.length===1){
+      var h=candidates[0];raw=h[1];dir=h[2].toLowerCase()==='debited'?'DEBIT':'CREDIT';
+      if((dir==='DEBIT'&&h[3].toLowerCase()!=='from')||(dir==='CREDIT'&&h[3].toLowerCase()!=='to'))return null;
+      suffix=h[4].slice(-4);d=h[6];clause=h[0];
+      var refs=Array.from(s.matchAll(/\bUPI\s+transaction\s+reference\s*(?:no\.?|number)?\s*[:#=.-]*\s*([A-Z0-9]{8,32})\b/gi));
+      if(refs.length===1&&/\d/.test(refs[0][1]))ref=refs[0][1].toUpperCase();
+      if(refs.length>1)return null;
+    }
+  }else if(bank==='SBI'){
+    // e.g. Your A/C XXXXX123456 has credit for RICBC ... of Rs 123.00 on DD/MM/YY.
+    re=new RegExp('\\bYour\\s+A\\s*\\/\\s*C\\s+([X*]{2,}[0-9]{4,12})(?!\\d)\\s+has\\s+(credit|debit)\\s+for\\s+([A-Z0-9][A-Z0-9 /._:-]{0,179}?)\\s+of\\s+'+money+'\\s+on\\s+'+date+'(?!\\d)','gi');
+    candidates=Array.from(s.matchAll(re));
+    if(candidates.length>1)return null;
+    if(candidates.length===1){
+      var b=candidates[0];suffix=b[1].slice(-4);dir=b[2].toUpperCase();raw=b[4];d=b[5];clause=b[0];
+      // The unlabeled numbers in the SBI narration are NOT a verified reference.
+    }
+  }
+  if(!clause){
+    // A partial template must not fall back to a less specific date/amount guess.
+    if(bank==='HDFC'&&/\bis\s+(?:debited|credited)\s+(?:from|to)\s+your\s+account\s+ending\b/i.test(s))return null;
+    if(bank==='SBI'&&/\bYour\s+A\s*\/\s*C\s+[X*]+\d+\s+has\s+(?:credit|debit)\b/i.test(s))return null;
+    return v107ParseAlert(body,meta);
+  }
+  if(Array.from(clause.matchAll(/(?:\b(?:INR|Rs\.?|Rupees)\s*|₹\s*)\d/gi)).length!==1)return null;
+  if(Array.from(clause.matchAll(/\b(?:credit(?:ed)?|debit(?:ed)?)\b/gi)).length!==1)return null;
+  // A translated duplicate and generic security footer must not be counted as
+  // extra transactions. Validate only the completed transaction clause, not footer.
+  var match=candidates[0],prefix=s.slice(Math.max(0,match.index-80),match.index);
+  if(/\b(?:if|when|example|sample|not|never|pending|failed|declined|unsuccessful|scheduled|requested|will be|revers(?:ed|al)|otp|mandate)\b/i.test(clause))return null;
+  if(/\b(?:if|example|sample|not|never|pending|failed|declined|unsuccessful|scheduled|requested|will be)\b[^.!?]{0,35}$/i.test(prefix))return null;
+  if(!/^(?:\d+|\d{1,3}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(raw))return null;
+  var paise=Math.round(Number(raw.replace(/,/g,''))*100);
+  if(!Number.isSafeInteger(paise)||paise<1||paise>10000000000)return null;
+  // Unambiguous statement date in bank template; reject future and inconsistent dates.
+  var pieces=d.split(/[-/]/),year=pieces[2].length===2?'20'+pieces[2]:pieces[2];
+  var iso=year+'-'+pieces[1]+'-'+pieces[0],ms=Date.parse(iso+'T00:00:00Z'),received=Date.parse(meta.date+'T00:00:00Z');
+  if(!isFinite(ms)||!isFinite(received)||new Date(ms).toISOString().slice(0,10)!==iso||ms!==received)return null;
+  return {bank:bank,date:iso,direction:dir,paise:paise,last4:suffix,reference:ref,sourceId:String(meta.sourceId||''),source:String(meta.source||'')};
+}
+
+
+function v111ShareHints(raw){
+ const s=String(raw||'').replace(/\s+/g,' ').trim();
+ const h=/\bHDFC\b/i.test(s),b=/\bSBI\b|\bState Bank of India\b/i.test(s);
+ const bank=h===b?'':h?'HDFC':'SBI';
+ const dates=[...s.matchAll(/\bon\s+(\d{2})[-/](\d{2})[-/]((?:20)?\d{2})(?!\d)/gi)].map(m=>(m[3].length===2?'20'+m[3]:m[3])+'-'+m[2]+'-'+m[1]);
+ const unique=[...new Set(dates)].filter(x=>{const d=new Date(x+'T00:00:00Z');return !isNaN(+d)&&d.toISOString().slice(0,10)===x;});
+ return {bank,date:dates.length&&unique.length===1&&dates.every(x=>x===unique[0])?unique[0]:''};
+}
+</script>
 <script id="v107-bank-ui">
 (function(){
 'use strict';
@@ -8882,11 +8948,11 @@ const config=n('div',null,'v107-panel'),setup=n('details'),setupBody=n('div',nul
 const keyState=n('span','Not checked','v107-small'),keyText=n('code','','v107-secret'),keyTip=n('div','','v107-small');
 const keyCreate=b('Create / rotate private key',()=>createKey()),keyRevoke=b('Disconnect Gmail',()=>revokeKey(),'btn btn-outline-danger');
 const keyRow=n('div',null,'v107-row');const copyKey=b('Copy key',async()=>{try{if(!allowed()||!keyText.textContent)return;await navigator.clipboard.writeText(keyText.textContent);say('Private key copied. Keep it secret.');}catch(e){say('Select and copy the displayed key manually.');}},'btn btn-outline-secondary');keyRow.append(keyCreate,keyRevoke,copyKey);
-setupBody.append(keyState,n('div','Gmail runs in your own private Apps Script every 15 minutes. Follow V110-UPDATE-GUIDE.md. Do not share the key or paste it in GitHub.','v107-small'),keyRow,keyText,keyTip);
-config.append(n('h3','Import bank alerts'),setup,n('div','Privacy-first mode: Gmail imports are scheduled after setup. For SMS, copy a bank alert and paste it below. This app does not read your phone inbox. All detected entries require your review.','v107-small'));
+setupBody.append(keyState,n('div','Gmail runs in your own private Apps Script every 15 minutes. Follow V111-UPDATE-GUIDE.md. Do not share the key or paste it in GitHub.','v107-small'),keyRow,keyText,keyTip);
+config.append(n('h3','Import bank alerts'),setup,n('div','Privacy-first mode: Gmail imports are scheduled after setup. For SMS, select and Share a bank message to My Cashbook Pro where your messaging app supports sharing, or copy and paste it below. This app does not read your phone inbox. All detected entries require your review.','v107-small'));
 const manual=n('details'),manualBody=n('div',null,'v107-stack'),bankInput=n('input',null,'form-control'),dateInput=n('input',null,'form-control'),bodyInput=n('textarea',null,'form-control');
 bankInput.placeholder='Bank label (same as source settings)';bankInput.maxLength=30;bankInput.setAttribute('aria-label','Bank label');dateInput.type='date';dateInput.setAttribute('aria-label','Alert date');bodyInput.placeholder='Paste a bank debit or credit alert (no OTP)';bodyInput.setAttribute('aria-label','Bank alert text');bodyInput.maxLength=6000;
-manual.append(n('summary','Paste bank SMS / alert'),manualBody);manualBody.append(bankInput,dateInput,bodyInput,b('Detect & queue',()=>manualImport()),n('div','Copy only the transaction alert from your SMS or email app. Do not paste OTPs, PINs or passwords. The alert text is processed locally and is not saved or uploaded.','v107-small'));
+manual.append(n('summary','Share or paste bank SMS / alert'),manualBody);manualBody.append(bankInput,dateInput,bodyInput,b('Detect & queue',()=>manualImport()),n('div','Copy only the transaction alert from your SMS or email app. Do not paste OTPs, PINs or passwords. The alert text is processed locally and is not saved or uploaded.','v107-small'));
 config.append(manual);
 const controls=n('div',null,'v109-bank-filters'),view=n('select',null,'form-select'),bankSelect=n('select',null,'form-select'),bankFilter=n('input',null,'form-control'),dirFilter=n('select',null,'form-select');
 for(const [val,label] of [['pending','Pending review'],['posted','Posted'],['ignored','Ignored'],['history','All history'],['all','All alerts']]){const o=n('option',label);o.value=val;view.append(o);}
@@ -8913,7 +8979,7 @@ async function manualImport(){
   const data=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(bank+'|'+date+'|'+raw.trim()));
   const sid=Array.from(new Uint8Array(data),x=>x.toString(16).padStart(2,'0')).join('');
   if(!valid(who))return;
-  const x=v107ParseAlert(raw,{bank,date,source:'manual',sourceId:sid});
+  const x=(typeof v111ParseBankText==='function'?v111ParseBankText:v107ParseAlert)(raw,{bank,date,source:'manual',sourceId:sid});
   if(!x)throw Error('Not a clear completed INR debit/credit alert. Enter it through the regular form instead.');
   const q=await upload(who,'manual',[x]);if(!valid(who))return;bodyInput.value='';say('Import: '+q.added+' new, '+q.merged+' matched, '+q.repeat+' already seen. Review before posting.');view.value='pending';bankSelect.value='';bankFilter.value='';dirFilter.value='';offset=0;await refreshInbox(false);
  }catch(e){if(valid(who))say(e.message);}finally{syncBusy=false;}
@@ -8961,7 +9027,7 @@ async function refreshInbox(show=true){
   for(const o of view.options)o.disabled=legacy&&['posted','ignored','all'].includes(o.value);
   if(legacy&&['posted','ignored','all'].includes(view.value)){view.value=selection.view;offset=0;listQueued=true;return;}
   items=Array.isArray(r.items)?r.items:[];total=legacy?(selection.view==='history'?r.history:r.pending):r.matched;
-  pendingLabel.textContent='Pending '+r.pending;postedLabel.textContent=legacy?'Posted —':'Posted '+r.counts.posted;ignoredLabel.textContent=legacy?'Ignored —':'Ignored '+r.counts.ignored;
+  pendingLabel.textContent='Pending '+r.pending;window.v111UpdateBankBadge?.(who,r.pending);postedLabel.textContent=legacy?'Posted —':'Posted '+r.counts.posted;ignoredLabel.textContent=legacy?'Ignored —':'Ignored '+r.counts.ignored;
   historyLabel.textContent=legacy?'Upgrade main Code.gs to enable full-inbox filters and separate counts. Current filters apply to this page.':'';
   setBanks(legacy?items.map(x=>x.bank):r.banks);
   matchInfo.textContent=legacy?'Current page only':r.totals.count+' matching alerts · Credit '+asMoney(r.totals.credit)+' · Debit '+asMoney(r.totals.debit)+' (alert totals, not account balance)'+(r.totals.possibleDuplicates?' · '+r.totals.possibleDuplicates+' possible duplicates on page':'');
@@ -8996,6 +9062,16 @@ function open(){
  clearDialog();openedContext=context();dateInput.value=fmtDate();view.value='pending';dirFilter.value='';setup.open=false;manual.open=false;dialog.showModal();refreshInbox();
 }
 window.v107OpenBankSync=open;
+function sharedReady(){return allowed()&&!document.querySelector('.modal.show')&&(!dialog.open||(!bodyInput.value&&!busy&&!syncBusy))&&!document.getElementById('v111AccountsDialog')?.open;}
+window.v111BankShareReady=sharedReady;
+window.v111OfferSharedAlert=function(raw){
+ if(!sharedReady()||typeof raw!=='string'||!raw.trim()||raw.length>6000)return false;
+ // OTPs, passwords and failed transactions are never imported. Raw text is not persisted or logged.
+ if(/\b(?:otp|one[ -]time password|verification code|password|failed|declined|unsuccessful)\b/i.test(raw)){alert('Share a completed bank transaction message only, not a verification code or failed transaction.');return false;}
+ if(!dialog.open)open();if(!dialog.open||!valid(context()))return false;
+ const hint=v111ShareHints(raw);manual.open=true;bankInput.value=hint.bank;dateInput.value=hint.date;bodyInput.value=raw;
+ say('SMS shared. Confirm bank and transaction date, then Detect & queue.');return true;
+};
 dialog.addEventListener('close',clearDialog);
 function filterChanged(){offset=0;listSeq++;freshList=false;items=[];rows.replaceChildren();matchInfo.textContent='';refreshInbox();}
 view.onchange=filterChanged;bankSelect.onchange=filterChanged;dirFilter.onchange=filterChanged;bankFilter.oninput=()=>{clearTimeout(filterTimer);listSeq++;freshList=false;items=[];rows.replaceChildren();matchInfo.textContent='';filterTimer=setTimeout(filterChanged,250);};
@@ -9059,5 +9135,152 @@ stampScreen();
 })();
 </script>
 
+
+<script id="v111-share-ui">
+(function(){
+ const plugin=window.Capacitor?.Plugins?.BankShare;
+ if(!plugin||typeof plugin.takeSharedText!=='function')return;
+ let busy=false;
+ async function receive(){
+  if(busy||!window.v111BankShareReady?.())return;
+  const who=window.v106ReceiptContext?.();if(!who)return;
+  busy=true;
+  try{
+   const r=await plugin.takeSharedText();
+   if(window.v106ReceiptContext?.()===who&&window.v111BankShareReady?.()&&typeof r?.text==='string')window.v111OfferSharedAlert(r.text);
+  }catch(e){}finally{busy=false;}
+ }
+ document.addEventListener('visibilitychange',receive);
+ window.Capacitor?.Plugins?.App?.addListener?.('appStateChange',s=>{if(s.isActive)receive();});
+ setInterval(receive,2000);receive();
+})();
+</script>
+<style id="v111-screen">
+@media screen {
+#v111AccountsDialog {width:min(680px,calc(100% - 20px));max-height:calc(100dvh - 26px);padding:0;border:1px solid #c9d5e3;border-radius:16px;background:var(--bs-body-bg,#fff);color:var(--bs-body-color,#172c40);overflow:auto}
+#v111AccountsDialog::backdrop {background:#132a4580}
+#v111AccountsDialog .v111-head {position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:#174881;color:#fff}
+#v111AccountsDialog h2 {font-size:1.1rem;margin:0}
+#v111AccountsDialog h3 {font-size:.98rem;margin:0 0 8px}
+#v111AccountsDialog .v111-inner {padding:12px;display:grid;gap:12px}
+#v111AccountsDialog .v111-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+#v111AccountsDialog .v111-panel {border:1px solid #a2b6ca66;padding:12px;border-radius:12px;display:grid;gap:8px;min-width:0}
+#v111AccountsDialog .v111-card {padding:10px;border:1px solid #a2b6ca70;border-radius:10px;overflow-wrap:anywhere;display:grid;gap:4px}
+#v111AccountsDialog .v111-money {font-size:1.2rem;font-weight:800;color:var(--bs-body-color,#172c40)}
+#v111AccountsDialog label {display:grid;gap:4px;font-size:.83rem;font-weight:600;min-width:0}
+#v111AccountsDialog .v111-note {font-size:.79rem;line-height:1.4;opacity:.85;overflow-wrap:anywhere}
+#v111AccountsDialog .btn {white-space:normal;min-height:38px}
+#v111AccountsDialog .v111-history {display:grid;gap:5px;max-height:260px;overflow:auto}
+#v111BankAction .v111-badge {background:#164881;color:white;font-size:.68rem;border-radius:14px;padding:1px 6px;line-height:1.5}
+#v111BankAction .v111-badge[hidden] {display:none!important}
+}
+</style>
+<script id="v111-accounts-ui">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),node=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;};
+const btn=(txt,fn,cls='btn btn-outline-primary')=>{const b=node('button',txt,cls);b.type='button';b.onclick=fn;return b;};
+const context=()=>window.v106ReceiptContext?.()||'';
+const allowed=()=>!!context()&&!document.hidden&&!document.body.classList.contains('cb-v56-privacy-blur')&&['cbLoginGateOverlay','pinLockOverlay'].every(id=>!$(id)||getComputedStyle($(id)).display==='none');
+const fmt=p=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(p/100);
+const today=()=>{const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{});return d.year+'-'+d.month+'-'+d.day;};
+function paise(raw){if(!/^-?\d{1,9}(?:\.\d{1,2})?$/.test(raw.trim()))throw Error('Enter an amount with at most two decimal places');const v=Math.round(Number(raw)*100);if(!Number.isSafeInteger(v)||Math.abs(v)>10000000000)throw Error('Amount is too large');return v;}
+const dialog=node('dialog',null,'no-print');dialog.id='v111AccountsDialog';dialog.setAttribute('aria-labelledby','v111AccountsTitle');
+const header=node('div',null,'v111-head'),heading=node('h2','Accounts & Transfers');heading.id='v111AccountsTitle';header.append(heading,btn('Close',()=>dialog.close(),'btn btn-light btn-sm'));
+const inner=node('div',null,'v111-inner'),status=node('div','','v111-note');status.setAttribute('role','status');
+const list=node('div',null,'v111-grid'),history=node('div',null,'v111-history'),historyCount=node('h3','Recent movements');
+const section=(title,...children)=>{const x=node('div',null,'v111-panel');x.append(node('h3',title),...children);return x;};
+const makeInput=(type,placeholder='')=>{const el=node('input',null,'form-control');el.type=type;el.placeholder=placeholder;return el;};
+const name=makeInput('text','e.g. HDFC Savings'),bank=makeInput('text','HDFC or SBI'),last4=makeInput('text','Last 4 only'),opening=makeInput('text','0.00'),start=makeInput('date');name.maxLength=50;bank.maxLength=30;last4.maxLength=4;last4.inputMode='numeric';opening.inputMode='decimal';
+const select=()=>node('select',null,'form-select');
+const kind=select(),from=select(),to=select(),adjustAccount=select();
+function options(el,items){el.replaceChildren();for(const [value,label] of items){const opt=node('option',label);opt.value=value;el.append(opt);}}
+options(kind,[['bank','Bank account'],['cash','Cash / Galla']]);
+function field(label,input){const x=node('label',label);x.append(input);return x;}
+const bankField=field('Bank label (same as Bank Sync)',bank),lastField=field('Account last 4 digits',last4);
+kind.onchange=()=>{bankField.hidden=lastField.hidden=kind.value==='cash';bankField.style.display=lastField.style.display=kind.value==='cash'?'none':'';};
+const date=makeInput('date'),amount=makeInput('text','0.00'),note=makeInput('text','Optional note'),adjustPaise=makeInput('text','e.g. -50 or 100'),adjustDate=makeInput('date'),adjustNote=makeInput('text','Reason required');amount.inputMode=adjustPaise.inputMode='decimal';note.maxLength=adjustNote.maxLength=100;
+const add=btn('Save account',()=>submit({op:'add',name:name.value,kind:kind.value,bank:bank.value,last4:last4.value,opening:paise(opening.value),date:start.value}),'btn btn-primary');
+const transfer=btn('Record transfer',()=>submit({op:'transfer',from:from.value,to:to.value,date:date.value,paise:paise(amount.value),note:note.value.trim()||'Internal transfer'}),'btn btn-primary');
+const adjust=btn('Record adjustment',()=>submit({op:'adjustment',account:adjustAccount.value,date:adjustDate.value,paise:paise(adjustPaise.value),note:adjustNote.value}),'btn btn-outline-primary');
+const refresh=btn('Refresh accounts',()=>load());
+const addDetails=node('details'),addForm=node('div',null,'v111-panel');addDetails.append(node('summary','Add bank / cash account'),addForm);addForm.append(field('Display name',name),field('Type',kind),bankField,lastField,field('Opening balance (₹)',opening),field('Opening balance as of',start),add);
+const transferDetails=node('details'),transferForm=node('div',null,'v111-panel');transferDetails.append(node('summary','Internal transfer (not income or expense)'),transferForm);transferForm.append(field('From account',from),field('To account',to),field('Date',date),field('Amount (₹)',amount),field('Note',note),node('div','This records only the movement between these accounts. If matching debit and credit bank alerts arrive, verify and Ignore them in Bank Sync, not Post.','v111-note'),transfer);
+const adjustmentDetails=node('details'),adjustForm=node('div',null,'v111-panel');adjustmentDetails.append(node('summary','Record balance adjustment (+ / −)'),adjustForm);adjustForm.append(field('Account',adjustAccount),field('Date',adjustDate),field('Change in ₹ (positive or negative)',adjustPaise),field('Reason',adjustNote),node('div','Use to reconcile the tracked register with your bank or cash balance. Does not change the Main Statement.','v111-note'),adjust);
+inner.append(node('div','Tracked balances = opening balance + transfers + adjustments recorded here. These are not bank-verified balances; older entries, Main Statement and bank alerts are not automatically assigned.','v111-note'),status,refresh,list,addDetails,transferDetails,adjustmentDetails,section('Movement history',historyCount,history));dialog.append(header,inner);document.body.append(dialog);
+let owner='',busy=false,ready=false,epoch=0,attempt=null,accounts=[];
+function live(who,e){return dialog.open&&allowed()&&owner===who&&context()===who&&epoch===e;}
+function say(t){status.textContent=t;}
+function enabled(){refresh.disabled=busy;add.disabled=!ready||busy;transfer.disabled=!ready||busy||accounts.length<2;adjust.disabled=!ready||busy||!accounts.length;}
+function rpc(p){
+ const who=owner,e=epoch;return new Promise((resolve,reject)=>{
+  if(!live(who,e)||!navigator.onLine){reject(Error('Unlock and connect to internet'));return;}
+  const timeout=setTimeout(()=>reject(Error('No confirmation. Refresh history and retry with the same details.')),46000);
+  callGasJsonp('v111Accounts',p,r=>{clearTimeout(timeout);if(!live(who,e)){reject(Error('Account changed'));return;}resolve(r);},()=>{clearTimeout(timeout);reject(Error('Connection failed. Refresh before retrying.'));},45000);
+ });
+}
+function render(r){
+ if(!r?.ok||!Array.isArray(r.accounts)||!Array.isArray(r.movements))throw Error(r?.error||'Update the main Code.gs for Accounts V111.');
+ accounts=r.accounts;list.replaceChildren();history.replaceChildren();
+ for(const a of accounts){
+  const box=node('div',null,'v111-card');box.append(node('strong',a.name),node('span',a.kind==='cash'?'Cash / Galla':a.bank+' • '+a.last4,'v111-note'),node('span',fmt(a.balance),'v111-money'),node('span','Opening '+fmt(a.opening)+' · '+a.date,'v111-note'));list.append(box);
+ }
+ if(!accounts.length)list.append(node('div','No accounts yet. Add your opening balances to start.','v111-note'));
+ const choice=[['','Select account'],...accounts.map(a=>[a.id,a.name])];
+ for(const x of [from,to,adjustAccount]){const old=x.value;options(x,choice);if(choice.some(a=>a[0]===old))x.value=old;}
+ const names=new Map(accounts.map(a=>[a.id,a.name]));
+ historyCount.textContent=r.movements.length+' of '+r.movementCount+' movements';
+ for(const m of r.movements){const row=node('div',null,'v111-card');row.append(node('strong',m.type==='transfer'?names.get(m.from)+' → '+names.get(m.to):names.get(m.account)+' • Adjustment'),node('span',fmt(m.paise)),node('span',m.date+' · '+m.note,'v111-note'));history.append(row);}
+ if(!r.movements.length)history.append(node('div','No movements recorded.','v111-note'));
+}
+async function load(){if(busy||!live(owner,epoch))return;const who=owner,e=epoch;busy=true;ready=false;enabled();say('Refreshing accounts…');try{const r=await rpc({op:'list'});if(!live(who,e))return;render(r);ready=true;say('Register refreshed.');}catch(err){if(live(who,e))say(err.message);}finally{if(live(who,e)){busy=false;enabled();}}}
+async function submit(p){
+ if(!ready||busy||!live(owner,epoch))return;
+ const who=owner,e=epoch;
+ if(!p.date||p.date>today())throw Error('Choose a valid date');
+ if(p.op==='add'&&(!p.name.trim()||p.kind==='bank'&&(!p.bank.trim()||!/^\d{4}$/.test(p.last4))))throw Error('Complete account name, bank and last four digits');
+ if(p.op==='transfer'&&(!p.from||!p.to||p.from===p.to||p.paise<=0))throw Error('Select two distinct accounts and a positive amount');
+ if(p.op==='adjustment'&&(!p.account||!p.note.trim()||!p.paise))throw Error('Select account, nonzero amount and reason');
+ const fingerprint=JSON.stringify(p);
+ if(attempt&&attempt.fingerprint!==fingerprint){say('Previous save was not confirmed. Refresh and retry its original details first, or close and check history before a new movement.');return;}
+ if(!confirm(p.op==='transfer'?'Record internal transfer '+fmt(p.paise)+'? This will not post to Main Statement.':p.op==='adjustment'?'Record account-only adjustment '+fmt(p.paise)+'?':'Create this tracked account?'))return;
+ if(!attempt){if(!crypto?.randomUUID)throw Error('Update browser or Android WebView');attempt={fingerprint,id:(p.op==='add'?'A111-':'M111-')+crypto.randomUUID()};}
+ busy=true;enabled();say('Saving…');
+ try{
+  let r=await rpc({...p,id:attempt.id});
+  if(!live(who,e))return;
+  if(r?.code==='POSSIBLE_DUPLICATE'){
+   if(!confirm('An identical movement exists. Save only if this is a genuinely separate movement.')){attempt=null;say('Duplicate not saved.');return;}
+   r=await rpc({...p,id:attempt.id,confirmDistinct:true});
+  }
+  if(!r?.ok){attempt=null;throw Error(r?.error||'Save rejected');}
+  render(r);attempt=null;say('Saved in your private account register.');
+  if(p.op==='add'){name.value=bank.value=last4.value=opening.value='';addDetails.open=false;}
+  if(p.op==='transfer'){amount.value=note.value='';transferDetails.open=false;}
+  if(p.op==='adjustment'){adjustPaise.value=adjustNote.value='';adjustmentDetails.open=false;}
+ }catch(err){if(live(who,e)){say(err.message);ready=false;}}finally{if(live(who,e)){busy=false;enabled();}}
+}
+// Catch validation errors thrown before network submission without leaving the dialog.
+for(const b of [add,transfer,adjust]){const f=b.onclick;b.onclick=()=>{try{Promise.resolve(f()).catch(err=>say(err.message));}catch(err){say(err.message);}};}
+function reset(){epoch++;owner='';busy=false;ready=false;attempt=null;accounts=[];list.replaceChildren();history.replaceChildren();name.value=bank.value=last4.value=opening.value=amount.value=note.value=adjustPaise.value=adjustNote.value='';for(const x of [from,to,adjustAccount])options(x,[]);status.textContent='';}
+function open(){
+ if(!allowed())return alert('Unlock app and turn off Privacy mode first.');
+ if(dialog.open||document.querySelector('.modal.show')||$('v107BankDialog')?.open)return;
+ if(typeof dialog.showModal!=='function')return alert('Update Android System WebView.');
+ reset();owner=context();start.value=date.value=adjustDate.value=today();addDetails.open=transferDetails.open=adjustmentDetails.open=false;dialog.showModal();load();
+}
+dialog.addEventListener('close',reset);
+window.v111OpenAccounts=open;
+const grid=document.querySelector('#cb64Home .v102-actions .cb64-grid')||document.querySelector('#cb64Home .cb64-grid');
+if(grid){const action=btn('',open,'cb64-action');action.id='v111AccountsAction';action.append(node('i',null,'fa-solid fa-wallet'),node('span','Accounts / Transfer'));grid.insertBefore(action,grid.children[6]||null);}
+const tile=$('v107BankAction'),badge=node('span','','v111-badge');badge.hidden=true;tile?.append(badge);
+let badgeOwner='',badgeAt=0;window.v111UpdateBankBadge=(who,count)=>{if(allowed()&&context()===who&&Number.isSafeInteger(count)&&count>=0){badgeOwner=who;badgeAt=Date.now();badge.title='Last checked '+new Date(badgeAt).toLocaleTimeString('en-IN');badge.textContent=count+' pending';badge.hidden=count===0;}};
+function guard(){if(dialog.open&&(!allowed()||owner!==context()))dialog.close();if(!allowed()||badgeOwner!==context()||Date.now()-badgeAt>300000){badge.hidden=true;badge.textContent='';badgeOwner='';}}
+for(const id of ['cbLoginGateOverlay','pinLockOverlay'])if($(id))new MutationObserver(guard).observe($(id),{attributes:true,attributeFilter:['style','class','hidden']});
+new MutationObserver(guard).observe(document.body,{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',guard);window.addEventListener('offline',()=>{if(dialog.open){ready=false;enabled();say('Offline — reconnect and refresh before saving.');}});
+setInterval(guard,2000);
+})();
+</script>
 </body>
 </html>

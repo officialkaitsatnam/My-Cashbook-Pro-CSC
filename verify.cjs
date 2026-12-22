@@ -5,7 +5,7 @@ const html=fs.readFileSync('index.html','utf8');
 let scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(x=>! /\bsrc\s*=/.test(x[1]) && !/type\s*=\s*["'](?:application\/json|application\/ld\+json)/i.test(x[1]));
 test('Frontend syntax ('+scripts.length+' inline blocks)',()=>scripts.forEach((x,i)=>new vm.Script(x[2],{filename:'inline-'+i})));
 test('Build scripts syntax',()=>['scripts/build.cjs','scripts/native.cjs'].forEach(x=>cp.execFileSync(process.execPath,['--check',x])));
-test('Version and application identity',()=>{assert.equal(JSON.parse(fs.readFileSync('package.json')).version,'110.0.0');assert.equal(JSON.parse(fs.readFileSync('capacitor.config.json')).appId,'com.mycashbook.pro');});
+test('Version and application identity',()=>{assert.equal(JSON.parse(fs.readFileSync('package.json')).version,'111.0.0');assert.equal(JSON.parse(fs.readFileSync('capacitor.config.json')).appId,'com.mycashbook.pro');});
 test('Money rounding',()=>{assert.equal(c.cb97Money_(0.1+0.2),0.3);assert.equal(c.cb97Money_(-1.005),-1.01);});
 test('Month rollover',()=>{assert.equal(c.getPreviousMonthKey_('2027-01'),'2026-12');assert.equal(c.getNextMonthKey_('2026-12'),'2027-01');});
 test('Legacy money format',()=>assert.equal(c.parseMoney_('₹1,234.50'),1234.5));

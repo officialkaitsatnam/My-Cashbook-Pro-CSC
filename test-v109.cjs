@@ -59,9 +59,9 @@ t('UI server filters, latest-request guard and offline manual review remain expl
  assert.match(ui,/possibleDuplicate/);assert.match(ui,/confirmDistinct:true/);assert.doesNotMatch(ui,/auto:true|scanSms|autoCycle/);
 });
 t('Same app identity, current version and safe APK artifact guards',()=>{
- assert.equal(require('./package.json').version,'110.0.0');assert.equal(JSON.parse(fs.readFileSync('capacitor.config.json')).appId,'com.mycashbook.pro');
+ assert.equal(require('./package.json').version,'111.0.0');assert.equal(JSON.parse(fs.readFileSync('capacitor.config.json')).appId,'com.mycashbook.pro');
  for(const wf of ['build-test-apk.yml','build-signed-apk.yml'])assert.match(fs.readFileSync('.github/workflows/'+wf,'utf8'),/check-apk-permissions\.sh/);
- assert.match(html,/V110\.0\.0/);
+ assert.match(html,/V111\.0\.0/);
  assert.doesNotMatch(fs.readFileSync('native/BankSms.java','utf8'),/READ_SMS|Telephony|PluginMethod/);
 });
 console.log(n+' V109 test groups passed.');
