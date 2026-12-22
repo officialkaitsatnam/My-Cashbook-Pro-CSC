@@ -39,5 +39,15 @@ const response=(bank='SBI',count=1)=>({ok:true,v109:true,configured:true,last:{}
  assert.match(d.allText(),/Upgrade main Code.gs/);assert.match(d.allText(),/SBI • 1234/);
  assert.equal(d.find(x=>x.tag==='option'&&x.value==='posted').disabled,true);
  console.log('V109 PASS live UI harness: V108 backend fallback renders pending alerts');
- d.close();console.log('3 V109 UI interaction test groups passed.');
+ // A failed refresh must leave previous data read-only until a successful result.
+ const refresh=d.find(x=>x.tag==='button'&&x.textContent==='Refresh inbox');
+ refresh.onclick();assert.equal(pending.length,1);assert.equal(refresh.disabled,true);
+ refresh.onclick();assert.equal(pending.length,1);
+ pending.shift().fail(Error('Mock timeout'));await tick();
+ assert.equal(refresh.disabled,false);assert.match(d.allText(),/Refresh failed/);
+ const stale=d.find(x=>x.tag==='button'&&x.textContent==='Post entry');assert.equal(stale.disabled,true);stale.onclick();assert.equal(pending.length,0);
+ refresh.onclick();pending.shift().ok(response('HDFC'));await tick();
+ assert.equal(d.find(x=>x.tag==='button'&&x.textContent==='Post entry').disabled,false);
+ console.log('V110 PASS UI read timeout, duplicate refresh suppression, stale alerts read-only and retry');
+ d.close();console.log('4 V109/V110 UI interaction test groups passed.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

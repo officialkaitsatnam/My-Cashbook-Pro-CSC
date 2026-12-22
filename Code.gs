@@ -1901,9 +1901,10 @@ function v107Sheet_(create){
   return sh;
 }
 function v107Records_(sh){
-  if(!sh||sh.getLastRow()<2)return [];
-  if(sh.getLastRow()>20001)throw Error('Bank Sync inbox limit reached; contact support before importing more');
-  return sh.getRange(2,1,sh.getLastRow()-1,1).getValues().map(function(r,i){
+  var last=sh?sh.getLastRow():0;
+  if(last<2)return [];
+  if(last>20001)throw Error('Bank Sync inbox limit reached; contact support before importing more');
+  return sh.getRange(2,1,last-1,1).getValues().map(function(r,i){
     var x=JSON.parse(r[0]);if(!x||!Array.isArray(x.origins)||!/^B107-[a-f0-9]{64}$/.test(x.id))throw Error('Bank Sync inbox damaged; restore backup');return {row:i+2,data:x};
   });
 }
@@ -1991,6 +1992,21 @@ function v107Review_(p,records,sh,lock){
 }
 // V109: additive server-side Bank Sync filters and summaries. Existing clients
 // keep the V107 response shape. No extra sheet or key is introduced.
+// V110: build candidate buckets once per account inbox. Same V107 duplicate rules;
+// no cached or shared cross-account data, and posting still rechecks the full inbox.
+function v110BankCandidates_(records){
+  var amount=Object.create(null),ref=Object.create(null);
+  function key(x){return JSON.stringify([x.bank,x.direction,x.paise]);}
+  records.forEach(function(a){
+    var d=a.data;if(d.status==='ignored')return;
+    var k=key(d);(amount[k]||(amount[k]=[])).push(a);
+    if(d.refHash)(ref[d.refHash]||(ref[d.refHash]=[])).push(a);
+  });
+  return function(a){
+    var x=a.data,group=amount[key(x)]||[],refs=x.refHash&&ref[x.refHash]||[];
+    return group.concat(refs);
+  };
+}
 function v109BankList_(records,p){
   var counts={pending:0,posted:0,ignored:0},bankMap=Object.create(null);
   var status=['pending','posted','ignored','history','all'].indexOf(p.status)>=0?p.status:'pending';
@@ -2011,13 +2027,15 @@ function v109BankList_(records,p){
   });
   matched.sort(function(a,b){return b.data.created-a.data.created||String(b.data.id).localeCompare(String(a.data.id));});
   var offset=Math.min(20000,Math.max(0,Math.floor(Number(p.offset)||0)));
-  var page=matched.slice(offset,offset+40).map(function(a){return v107Public_(a,records);});
+  var candidates=v110BankCandidates_(records);
+  var page=matched.slice(offset,offset+40).map(function(a){return v107Public_(a,candidates(a));});
   totals.count=matched.length;
   totals.possibleDuplicates=page.filter(function(a){return a.possibleDuplicate;}).length;
   return {v109:true,pending:counts.pending,history:counts.posted+counts.ignored,counts:counts,banks:Object.keys(bankMap).sort(),matched:matched.length,totals:totals,items:page};
 }
 function v107Bank_(p,action){
-  var lock=LockService.getScriptLock();lock.waitLock(20000);
+  // A busy read should fail promptly, not block the UI behind a write. Keep write lock unchanged.
+  var lock=LockService.getScriptLock();lock.waitLock(action==='v107List'?6000:20000);
   try{
     var props=PropertiesService.getScriptProperties();
     if(action==='v107GmailIngest'){
