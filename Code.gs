@@ -1264,6 +1264,7 @@ function resetPasswordWithOtp_(email, otp, newPassword) {
       return { ok: false, error: "User record not found." };
     }
     var nowStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || "Asia/Kolkata", "dd/MM/yyyy HH:mm:ss");
+    props.setProperty(v113EpochKey_(String(sh.getRange(rowIdx,1).getValue())),Utilities.getUuid());
     sh.getRange(rowIdx, 7).setValue(hashPasswordServer_(nextPass));
     sh.getRange(rowIdx, 9).setValue(nowStr);
     SpreadsheetApp.flush();
@@ -1326,6 +1327,12 @@ function handleBridgeRequest_(e) {
     }
     if (["v107GmailIngest","v107Import","v107List","v107Review","v107Key"].indexOf(action)>=0) {
       result=v107Bank_(params,action);
+    } else if (action === "v113Desk") {
+      result=v113Desk_(params);
+    } else if (action === "v113Sync") {
+      result=v113Sync_(params);
+    } else if (action === "v113Security") {
+      result=v113Security_(params);
     } else if (action === "v112Smart") {
       result=v112Smart_(params);
     } else if (action === "v111Accounts") {
@@ -1757,7 +1764,7 @@ function cb83Issue_(user) {
     }
   } finally {lock.releaseLock();}
   var token=Utilities.getUuid()+Utilities.getUuid();
-  CacheService.getScriptCache().put("CB83_SESSION_"+token,JSON.stringify({id:id,email:email,book:book}),21600);
+  CacheService.getScriptCache().put("CB83_SESSION_"+token,JSON.stringify({id:id,email:email,book:book,v113Epoch:v113Epoch_(id)}),21600);
   return token;
 }
 function cb83Session_(token) {
@@ -1767,6 +1774,7 @@ function cb83Session_(token) {
   var account=JSON.parse(raw);
   if(v93Blocked_(account.id)) throw Error("Authentication required: account disabled");
   if(PropertiesService.getScriptProperties().getProperty("CB83_BOOK_"+account.id)!==account.book) throw Error("Authentication required: account storage changed; sign in again");
+  if((account.v113Epoch||"")!==v113Epoch_(account.id))throw Error("Session expired. Sign in again");
   return account;
 }
 
@@ -1820,11 +1828,11 @@ function v96Business_(p){
  try{
  var props=PropertiesService.getScriptProperties(),master=SpreadsheetApp.openById(SPREADSHEET_ID),book=SpreadsheetApp.openById(a.book);
  function sheet(ss,n){var sh=ss.getSheetByName(n);if(!sh){sh=ss.insertSheet(n);sh.appendRow(['ID','JSON']);}return sh;}
- function rows(sh){return sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,2).getValues().map(function(r){return JSON.parse(r[1]);}):[];}
+ function rows(sh){return sh&&sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,2).getValues().map(function(r){return JSON.parse(r[1]);}):[];}
  function save(sh,x){var f=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,1).createTextFinder(x.id).matchEntireCell(true).findNext():null;if(f)sh.getRange(f.getRow(),2).setValue(JSON.stringify(x));else sh.appendRow([x.id,JSON.stringify(x)]);}
  function str(x,n){if(typeof x!=='string'||x.length>n)throw Error('Invalid text');return x.trim();}
  function id(x){if(!/^[a-f0-9-]{36}$/i.test(x))throw Error('Invalid ID');return x;}
- var apps=sheet(book,'Applications_V96'),tickets=sheet(master,'Support_V96'),statuses=['Pending','Under Process','Completed','Rejected','Delivered'];
+ var apps=p.op==='add'?sheet(book,'Applications_V96'):book.getSheetByName('Applications_V96'),tickets=p.op==='ticket'?sheet(master,'Support_V96'):master.getSheetByName('Support_V96'),statuses=['Pending','Under Process','Completed','Rejected','Delivered'];
  if(p.op==='add'){var x={id:id(p.id),name:str(p.name,120),service:str(p.service,160),ref:str(p.ref,160),status:'Pending',date:new Date().toISOString(),mobile:p.mobile?str(p.mobile,20):'',due:p.due?v112CalendarDate_(p.due):'',govFee:p.govFee==null?0:v111Paise_(p.govFee,true),serviceFee:p.serviceFee==null?0:v111Paise_(p.serviceFee,true),note:str(p.note||'',400)};if(x.govFee<0||x.serviceFee<0||x.mobile&&!/^\d{10}$/.test(x.mobile))throw Error('Invalid fees or mobile');if(!x.name||!x.service)throw Error('Required fields');if(!rows(apps).some(function(y){return y.id===x.id;}))save(apps,x);}
  else if(p.op==='status'){var x=rows(apps).find(function(y){return y.id===p.id;});if(!x||statuses.indexOf(p.status)<0)throw Error('Invalid application');x.status=p.status;save(apps,x);}
  else if(p.op==='ticket'){var x={id:id(p.id),owner:a.id,message:str(p.message,1500),status:'Open'};if(!x.message)throw Error('Empty ticket');if(!rows(tickets).some(function(y){return y.id===x.id;}))save(tickets,x);}
@@ -2285,7 +2293,7 @@ function v112Smart_(p){
     var records=v112Records_(ss);
     if(op==='backup'){
       var mo=v112Month_(p.month),rr=getDashboardDataUncached_(mo);if(!rr.ok)return rr;var udh=getUdhaarEntries_('');if(!udh.ok)return udh;
-      return {ok:true,owner:cb83Account_.id,created:now,month:mo,entries:rr.entries,udhaar:udh.entries||[],smart:records.map(function(a){return a.data;}),accounts:v111AccountRows_(ss.getSheetByName('Accounts_V111'))};
+      return {ok:true,owner:cb83Account_.id,created:now,month:mo,entries:rr.entries,udhaar:udh.entries||[],smart:records.map(function(a){return a.data;}),accounts:v111AccountRows_(ss.getSheetByName('Accounts_V111')),cscDesk:v113Rows_(ss)};
     }
     if(op==='list'){
       var month=v112Month_(p.month),data=v112AccountData_(ss,records),bankRows=v112BankView_(ss,v107Records_(v107Sheet_(false)),records);
@@ -2427,6 +2435,173 @@ function v112Smart_(p){
   }finally{lock.releaseLock();}
 }
 
+// V113: session revocation, confirmation-only sync checks and independent CSC directory.
+// Never return raw session tokens, raw receipt records, or another account's customer data.
+function v113EpochKey_(id){return 'V113_SESSION_EPOCH_'+id;}
+function v113Epoch_(id){return PropertiesService.getScriptProperties().getProperty(v113EpochKey_(id))||'';}
+function v113Security_(p){
+  if(!cb83Account_)throw Error('Authentication required');
+  if(p.op==='status')return {ok:true,version:'113.0.0',revocation:true};
+  if(p.op!=='revokeOthers')throw Error('Unknown security action');
+  var lock=LockService.getScriptLock();lock.waitLock(10000);
+  try{
+    var a=cb83Session_(p.sessionToken);if(a.id!==cb83Account_.id||a.book!==cb83Account_.book)throw Error('Account changed');
+    var epoch=Utilities.getUuid(),props=PropertiesService.getScriptProperties();
+    props.setProperty(v113EpochKey_(a.id),epoch);a.v113Epoch=epoch;
+    // Keep only the requesting session valid; cached tokens from all other devices fail thereafter.
+    CacheService.getScriptCache().put('CB83_SESSION_'+p.sessionToken,JSON.stringify(a),21600);
+    return {ok:true};
+  }finally{lock.releaseLock();}
+}
+function v113MainPayload_(item){
+  if(!item||!/^CB80-[a-zA-Z0-9-]{10,80}$/.test(item.id)||item.kind!=='main')throw Error('Invalid pending ID');
+  var p=item.payload||{},date=v112CalendarDate_(p.date);
+  if(p.rowIndex||v112CalendarDate_(date)>Utilities.formatDate(new Date(),'Asia/Kolkata','yyyy-MM-dd'))throw Error('Only dated new entries can be retried');
+  var cr=p.credit===''?0:Number(p.credit||0),dr=p.debit===''?0:Number(p.debit||0);
+  if(!Number.isFinite(cr)||!Number.isFinite(dr)||cr<0||dr<0||(cr>0)===(dr>0)||Math.abs(cr*100-Math.round(cr*100))>1e-6||Math.abs(dr*100-Math.round(dr*100))>1e-6||Math.max(cr,dr)>100000000)throw Error('Invalid amount');
+  return {date:date,description:v111Text_(p.description,500),category:v111Text_(p.category,100),credit:cr,debit:dr,cb80Id:item.id};
+}
+function v113Sync_(p){
+  if(!cb83Account_)throw Error('Authentication required');
+  if(p.op==='check'){
+    // Original marker-only confirmation is retained for legacy/udhaar. No record is ever created by check.
+    if(!Array.isArray(p.items)||p.items.length>20)throw Error('Invalid batch');
+    return cb80Confirm_(p.items);
+  }
+  if(p.op!=='retry')throw Error('Unknown sync action');
+  var tx=v113MainPayload_(p.item),month=tx.date.slice(0,7),lock=LockService.getScriptLock();lock.waitLock(15000);
+  try{
+    // Recheck session underneath the lock so revocation cannot race a retry.
+    var a=cb83Session_(p.sessionToken);if(a.id!==cb83Account_.id||a.book!==cb83Account_.book)throw Error('Account changed');
+    var ss=getTargetSpreadsheet_(),book=v112LedgerRows_(ss,month),rows=book.rows;
+    var existing=rows.filter(function(x){return String(x.r[8]||'')===tx.cb80Id;});
+    if(existing.length>1)throw Error('Duplicate marker: inspect Sheet');
+    if(existing.length){
+      var r=existing[0].r;
+      if(normalizeRawDate_(r[1],ss.getSpreadsheetTimeZone()||'Asia/Kolkata')!==tx.date||String(r[2])!==tx.description||String(r[6])!==tx.category||v102Paise_(parseMoney_(r[3]))!==v102Paise_(tx.credit)||v102Paise_(parseMoney_(r[4]))!==v102Paise_(tx.debit))throw Error('Existing entry differs; do not replay');
+      recalculateMonthSheet_(book.sh,book.header);SpreadsheetApp.flush();cbCacheBustAll_(month);return {ok:true,status:'confirmed',id:tx.cb80Id};
+    }
+    v112ProtectMarker_(ss,tx.cb80Id);
+    if(v112LaterMonth_(ss,month))return {ok:false,code:'CLOSED_MONTH',error:'Later month exists. Review carry-forward manually.'};
+    var direction=tx.credit?'CREDIT':'DEBIT',amount=v102Paise_(tx.credit||tx.debit);
+    var possible=v107Existing_(ss,{id:tx.cb80Id,direction:direction,paise:amount},tx.date);
+    if((possible.possible||v109AdjacentLedger_(ss,{id:tx.cb80Id,direction:direction,paise:amount},tx.date))&&p.confirmDistinct!==true)return {ok:false,code:'POSSIBLE_DUPLICATE',error:'Similar transaction already exists. Verify Statement before replay.'};
+    var out=saveTransaction_(tx,lock);if(!out.ok)return out;
+    return {ok:true,status:'confirmed',id:tx.cb80Id,month:month};
+  }finally{lock.releaseLock();}
+}
+function v113Today_(){return Utilities.formatDate(new Date(),'Asia/Kolkata','yyyy-MM-dd');}
+function v113Id_(x){if(typeof x!=='string'||!/^D113-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(x))throw Error('Invalid request ID');return x;}
+function v113Text_(x,n,optional){
+  if(x==null&&optional)return '';if(typeof x!=='string'||x.length>n||/[\x00-\x1f\x7f]/.test(x))throw Error('Invalid text');
+  x=x.trim();if(!optional&&!x)throw Error('Required field');return x;
+}
+function v113Fee_(v){if(!Number.isSafeInteger(v)||v<0||v>10000000000)throw Error('Invalid fee');return v;}
+function v113Rows_(ss){
+  var sh=ss.getSheetByName('CSC_V113');if(!sh)return [];
+  if(sh.getRange(1,1).getValue()!=='CSC desk journal V113')throw Error('CSC sheet name occupied');
+  var n=sh.getLastRow()-1;if(n>5000)throw Error('CSC journal limit reached; export and contact support');
+  return n<=0?[]:sh.getRange(2,1,n,1).getValues().map(function(r){var x=JSON.parse(r[0]);if(!x||typeof x.id!=='string'||typeof x.type!=='string')throw Error('CSC journal damaged');return x;});
+}
+function v113Append_(ss,rows,event){
+  if(rows.length>=5000)throw Error('CSC journal full; export and contact support');
+  var sh=ss.getSheetByName('CSC_V113');if(!sh){sh=ss.insertSheet('CSC_V113');sh.getRange(1,1).setValue('CSC desk journal V113');sh.hideSheet();}
+  var j=JSON.stringify(event);if(j.length>10000)throw Error('CSC record too large');
+  sh.getRange(sh.getLastRow()+1,1).setValue(j);SpreadsheetApp.flush();
+}
+function v113State_(rows){
+  var s={customers:Object.create(null),appointments:Object.create(null),tokens:Object.create(null),deadlines:Object.create(null),links:Object.create(null),costs:Object.create(null)};
+  rows.forEach(function(r){
+    if(r.type==='customer')s.customers[r.key]=r;
+    if(r.type==='appointment')s.appointments[r.key]=r;
+    if(r.type==='token')s.tokens[r.key]=r;
+    if(r.type==='deadline')s.deadlines[r.key]=r;
+    if(r.type==='link')s.links[r.kind+'|'+r.ref]=r;
+    if(r.type==='unlink')delete s.links[r.kind+'|'+r.ref];
+    if(r.type==='cost')s.costs[r.ref]=r;
+  });return s;
+}
+function v113JsonRows_(ss,name){
+  var sh=ss.getSheetByName(name);if(!sh||sh.getLastRow()<2)return [];
+  if(sh.getLastRow()>10001)throw Error('Source record limit exceeded');
+  return sh.getRange(2,1,sh.getLastRow()-1,2).getValues().map(function(r){var x=JSON.parse(r[1]);if(!x||typeof x!=='object')throw Error('Source record damaged');return x;});
+}
+function v113Sources_(ss,kind){
+  if(kind==='work')return v113JsonRows_(ss,'Applications_V96').map(function(x){return {ref:String(x.id),name:String(x.name||''),mobile:String(x.mobile||''),label:String(x.service||''),date:String(x.date||'').slice(0,10),status:String(x.status||''),govFee:Number(x.govFee)||0,serviceFee:Number(x.serviceFee)||0};});
+  if(kind==='receipt')return v113JsonRows_(ss,'Receipt_Cloud_V93').filter(function(x){return x.bill&&x.fields;}).map(function(x){return {ref:String(x.bill),name:String(x.fields.cbV55RecCust||''),mobile:String(x.fields.cbV63Mobile||''),label:'CSC receipt',date:String(x.date||'').slice(0,25),status:'Saved receipt'};});
+  if(kind==='udhaar'){
+    var sh=ss.getSheetByName(UDHAAR_SHEET_NAME);if(!sh||sh.getLastRow()<6)return [];
+    if(sh.getLastRow()>10005)throw Error('Udhaar source limit exceeded');
+    return sh.getRange(6,1,sh.getLastRow()-5,9).getValues().filter(function(r){return !!r[8];}).map(function(r){return {ref:String(r[8]),name:String(r[2]||''),mobile:'',label:parseMoney_(r[4])>0?'Lena':'Dena',date:normalizeRawDate_(r[1],ss.getSpreadsheetTimeZone()||'Asia/Kolkata'),status:String(r[6]||''),remaining:v102Paise_(parseMoney_(r[4])+parseMoney_(r[5]))};});
+  }
+  throw Error('Invalid source');
+}
+function v113Page_(items,offset){
+  var start=Math.max(0,Math.min(10000,Number.isInteger(offset)?offset:0));return {items:items.slice(start,start+40),total:items.length,offset:start};
+}
+function v113Desk_(p){
+  if(!cb83Account_)throw Error('Authentication required');
+  var lock=LockService.getScriptLock();lock.waitLock(['list','detail','sources'].includes(p.op)?6000:15000);
+  try{
+    var ss=getTargetSpreadsheet_(),rows=v113Rows_(ss),s=v113State_(rows),today=v113Today_(),op=p.op;
+    var vals=function(x){return Object.keys(x).map(function(k){return x[k];});};
+    var customer=function(id){var c=s.customers[id];if(!c)throw Error('Customer not found');return c;};
+    if(op==='list'){
+      var q=v113Text_(p.q||'',100,true).toLowerCase(),kind=p.kind||'customers';
+      if(!['customers','appointments','tokens','deadlines'].includes(kind))throw Error('Invalid list');
+      var list=vals(s[kind]).filter(function(x){return !q||[x.name,x.mobile,x.label,x.note,x.date,x.number,s.customers[x.customer]?.name].join(' ').toLowerCase().includes(q);});
+      list.sort(function(a,b){return kind==='customers'?a.name.localeCompare(b.name):String(a.date).localeCompare(String(b.date))||(a.number||0)-(b.number||0)||(a.time||'').localeCompare(b.time||'');});
+      return Object.assign({ok:true,today:today,counts:{customers:vals(s.customers).filter(function(x){return !x.archived;}).length,appointments:vals(s.appointments).filter(function(x){return x.status==='Scheduled'&&x.date<=today;}).length,tokens:vals(s.tokens).filter(function(x){return x.date===today&&['Waiting','Serving'].includes(x.status);}).length,deadlines:vals(s.deadlines).filter(function(x){return x.status==='Open'&&x.date<=today;}).length}},v113Page_(list.map(function(x){return x.customer?Object.assign({},x,{customerName:s.customers[x.customer]?.name||'Customer'}):x;}),p.offset));
+    }
+    if(op==='sources'){
+      customer(p.customer);var q1=v113Text_(p.q||'',100,true).toLowerCase();
+      var data=v113Sources_(ss,p.kind).filter(function(x){return (!s.links[p.kind+'|'+x.ref]||s.links[p.kind+'|'+x.ref].customer===p.customer)&&(!q1||[x.ref,x.name,x.mobile,x.label].join(' ').toLowerCase().includes(q1));});
+      return Object.assign({ok:true},v113Page_(data,p.offset));
+    }
+    if(op==='detail'){
+      var c=customer(p.customer),links=vals(s.links).filter(function(x){return x.customer===c.key;}),source={};
+      var details=links.slice(-100).reverse().map(function(l){if(!source[l.kind])source[l.kind]=v113Sources_(ss,l.kind);var x=source[l.kind].find(function(x){return x.ref===l.ref;});return {kind:l.kind,ref:l.ref,data:x||null,cost:s.costs[l.ref]&&l.kind==='work'?s.costs[l.ref]:null};});
+      return {ok:true,customer:c,links:details,linkCount:links.length,appointments:vals(s.appointments).filter(function(x){return x.customer===c.key;}).slice(-40),tokens:vals(s.tokens).filter(function(x){return x.customer===c.key;}).slice(-40)};
+    }
+    var id=v113Id_(p.id),prior=rows.find(function(x){return x.id===id;}),signature=JSON.stringify(['key','rev','name','mobile','note','archived','customer','date','time','label','status','kind','ref','collected','govPaid','directCost'].map(function(k){return p[k]===undefined?null:p[k];}));
+    if(prior){if(prior.type!==op||prior.signature!==signature)throw Error('Request ID conflict');return {ok:true,repeat:true,key:prior.key,number:prior.number};}
+    var e={id:id,type:op,signature:signature,at:Date.now()};
+    function revision(map){var original=p.key&&map[p.key];if(p.key&&(!original||original.id!==p.rev))throw Error('Record changed; refresh before saving');e.key=original?original.key:id;return original;}
+    if(op==='customer'){
+      var old=revision(s.customers);e.name=v113Text_(p.name,120);e.mobile=v113Text_(p.mobile||'',10,true);e.note=v113Text_(p.note||'',500,true);e.archived=p.archived===true;
+      if(e.mobile&&!/^\d{10}$/.test(e.mobile))throw Error('Enter 10-digit mobile');
+      if(e.mobile&&vals(s.customers).some(function(x){return x.key!==e.key&&!x.archived&&x.mobile===e.mobile;})&&!e.archived)throw Error('Mobile already belongs to an active customer');
+      if(!old&&vals(s.customers).length>=1000)throw Error('Customer limit reached');
+    }else if(['appointment','token','deadline'].includes(op)){
+      var map=op==='appointment'?s.appointments:op==='token'?s.tokens:s.deadlines,old1=revision(map);
+      e.date=v112CalendarDate_(p.date);e.label=v113Text_(p.label,160);e.note=v113Text_(p.note||'',300,true);
+      var statuses=op==='appointment'?['Scheduled','Completed','Cancelled']:op==='token'?['Waiting','Serving','Completed','Cancelled']:['Open','Done','Cancelled'];
+      e.status=p.status||statuses[0];if(!statuses.includes(e.status))throw Error('Invalid status');
+      if(op!=='deadline'){var c1=customer(p.customer);if(c1.archived&&!old1)throw Error('Customer archived');e.customer=c1.key;}
+      if(op==='appointment'){e.time=v113Text_(p.time,5);if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time))throw Error('Invalid appointment time (IST)');if(e.status==='Scheduled'&&vals(map).some(function(x){return x.key!==e.key&&x.date===e.date&&x.time===e.time&&x.status==='Scheduled';}))throw Error('Appointment slot already booked');}
+      if(op==='token'){
+        if(old1){if(old1.date!==e.date||old1.customer!==e.customer)throw Error('Token identity cannot change');e.number=old1.number;}
+        else{if(e.date!==today||e.status!=='Waiting')throw Error('New token must be today and waiting');e.number=1+vals(map).filter(function(x){return x.date===today;}).reduce(function(n,x){return Math.max(n,x.number);},0);}
+      }
+    }else if(op==='link'||op==='unlink'){
+      var c2=customer(p.customer);if(c2.archived&&op==='link')throw Error('Customer archived');
+      e.customer=c2.key;e.kind=p.kind;e.ref=v113Text_(p.ref,160);
+      if(!['work','receipt','udhaar'].includes(e.kind))throw Error('Invalid source');
+      var current=s.links[e.kind+'|'+e.ref];if(op==='link'){
+        if(current)throw Error('Already linked; unlink first');
+        if(vals(s.links).filter(function(x){return x.customer===c2.key;}).length>=100)throw Error('Customer link limit is 100');
+        if(v113Sources_(ss,e.kind).filter(function(x){return x.ref===e.ref;}).length!==1)throw Error('Source missing or ambiguous');
+      }else if(!current||current.customer!==c2.key)throw Error('Link missing');
+    }else if(op==='cost'){
+      e.ref=v113Text_(p.ref,160);var link=s.links['work|'+e.ref];if(!link||link.customer!==p.customer)throw Error('Link work to customer first');
+      if(s.costs[e.ref]&&s.costs[e.ref].id!==p.rev)throw Error('Fee details changed; refresh');
+      if(!v113Sources_(ss,'work').some(function(x){return x.ref===e.ref;}))throw Error('Work missing');
+      e.collected=v113Fee_(p.collected);e.govPaid=v113Fee_(p.govPaid);e.directCost=v113Fee_(p.directCost);
+    }else throw Error('Unknown CSC action');
+    v113Append_(ss,rows,e);return {ok:true,key:e.key,number:e.number};
+  }finally{lock.releaseLock();}
+}
+
 // V111 account movement register. Separate from monthly ledger; never posts income or expenses.
 // User-configured balances are not bank-verified and are not silently inferred from past ledgers.
 function v111AccountRows_(sh){
@@ -2497,3 +2672,4 @@ function v111Accounts_(p){
     return v111Snapshot_(rows);
   }finally{lock.releaseLock();}
 }
+

@@ -1,12 +1,11 @@
-# My Cashbook Pro CSC V112.0.0
-Smart Business & Accounting — Web, Android and Windows.
+# My Cashbook Pro CSC V113.0.0
+CSC Desk, Sync Center and Security — Web, Android and Windows.
 
-Built on V111. Existing login/user workbook mapping, app identifiers, Gmail importer, monthly ledger columns, receipt designs and previous tools remain compatible.
+Built on the delivered V112 source. Home shows Total Credit, Total Debit and Closing Balance for the selected accounting month, using existing confirmed Statement values. Pending entries are shown separately.
 
-- Smart Tools: advanced ledger search, budgets, business/personal cash-flow, bank/cash account links, transfer alert matching, partial Udhaar/due dates, recurring review drafts, CSC customer work, day-end/daily/weekly/annual reports, Recycle Bin/edit audit, reminders, backup and system status.
-- Android bill photo OCR (Latin text, bundled ML Kit, API 23+) and explicit device speech input open reviewed normal entry drafts. Windows/web use manually entered/pasted text or keyboard dictation.
-- Gmail importer stays automatic on its existing schedule. Bank SMS remains explicit Share/copy-paste and review, NOT automatic direct SMS reading. Pending exact-matched transfers are excluded from new income/expense posting.
-- Android reminder scheduling is optional and approximate; generic notification text. Weekly private workbook backup is optional and requires owner setup.
-- Existing 80/85mm, Half Page and statement print layouts retained. V112 blocks bulk clearing and changes to closed/carry-forward months from the new audit path.
-- Update root Code.gs in your existing main deployment; leave private Gmail project unchanged. See V112-UPDATE-GUIDE.md and V112-TEST-REPORT.md.
-- Run npm test. Android/Windows source build preparation tested; physical device, Apps Script live data and actual native installer builds still need verification.
+- CSC Desk: customer profile, explicit links to existing Work Tracker, cloud-saved Receipt and Udhaar records, scheduled appointments, per-day customer token numbering, manually managed scheme deadlines, job cost/collection tracking and reviewed WhatsApp messages. Does not create any accounting entries.
+- Sync Center: check existing pending IDs in batches, retry new main entries with original ID, optional auto-retry of new intentionally offline-queued entries when app is open, online, authenticated and unlocked. Similar/closed-month entries are held for review; Udhaar remains confirmation-only. Old pending journal preserved.
+- Performance: ordinary duplicated in-flight statement loads coalesced, stale login responses rejected, no new Desk read or financial polling on Home. CSC lists paginated to 40. Existing V96 list avoids creating missing sheets just for viewing.
+- Security: invalidate other account sessions explicitly from Profile → Security; OTP-based password reset invalidates earlier sessions. Private per-account journal. No new sensitive Android permissions.
+- V112 Smart Tools and prior receipts/statement print layouts, existing user workbooks, package IDs, and private Gmail helper retained. Code.gs update required; do not change the working Gmail script.
+- Source ZIP, not compiled APK/EXE. See V113-UPDATE-GUIDE.md and V113-TEST-REPORT.md. Run npm test. Live Apps Script, actual device/installer build testing pending.
