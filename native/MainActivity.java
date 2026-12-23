@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
     @Override public void onCreate(Bundle state) {
         registerPlugin(DeviceTools.class);
         registerPlugin(BankShare.class);
+        registerPlugin(SmartCapture.class);
         BankShare.accept(getIntent());
         super.onCreate(state);
     }
