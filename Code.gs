@@ -618,7 +618,7 @@ function getDashboardDataUncached_(monthKey) {
       };
     }
 
-    var numCols = 7; // Dashboard reads only columns A:G.
+    var numCols = Math.min(9,sh.getMaxColumns()); // Include stable sync marker for Smart review.
     var values = sh.getRange(dataStart, 1, lastRow - dataStart + 1, numCols).getValues();
     var runningBalance = 0;
     var totalCredit = 0;
@@ -652,6 +652,7 @@ function getDashboardDataUncached_(monthKey) {
 
       entries.push({
         rowIndex: sheetRowNum,
+        v112Key: v112RowKey_(r),
         date: formatDisplayDate_(dateCell, tz),
         rawDate: rawD,
         description: desc,
@@ -682,7 +683,7 @@ function getDashboardData_(monthKey) {
   var mk = String(monthKey || Utilities.formatDate(new Date(), tz, "yyyy-MM")).trim();
   var cacheKey = "cb_dash_v17_" + mk;
   var cached = cbCacheGetLarge_(cacheKey);
-  if (cached && cached.ok) return cached;
+  if (cached && cached.ok && (!cached.entries || !cached.entries.length || typeof cached.entries[0].v112Key==="string")) return cached;
 
   var fresh = getDashboardDataUncached_(mk);
   if (fresh && fresh.ok) cbCachePutLarge_(cacheKey, fresh, 45);
@@ -716,6 +717,7 @@ function saveTransaction_(payload, heldLock) {
     var requestId = String(payload && payload.cb80Id || "");
     if (rowIndex && (!Number.isInteger(rowIndex) || rowIndex <= headerRow || rowIndex > sh.getLastRow())) throw Error("Entry no longer exists. Refresh before editing.");
     if (requestId && !rowIndex) {
+      v112ProtectMarker_(ss,requestId);
       if (!/^CB80-[a-zA-Z0-9-]{10,80}$/.test(requestId)) throw Error("Invalid request ID");
       if (sh.getMaxColumns() < 9) sh.insertColumnsAfter(sh.getMaxColumns(), 9-sh.getMaxColumns());
       var marker = sh.getRange(headerRow,9);
@@ -850,10 +852,13 @@ function getUdhaarEntries_(monthKey) {
 }
 
 function saveUdhaarEntry_(item) {
+  var lock=LockService.getScriptLock();
   try {
+    lock.waitLock(15000);
     var ss = getTargetSpreadsheet_();
     var sh = ensureUdhaarSheet_(ss);
     var targetId = String((item && item.id) || "").trim();
+    if(targetId)v112UdhaarGuard_(ss,targetId,"edit");
     var isDena = (item && item.type === "DENA");
     var amtNum = Number(item && item.amount) || 0;
     var lenaVal = isDena ? 0 : amtNum;
@@ -890,7 +895,7 @@ function saveUdhaarEntry_(item) {
     return { ok: true, updated: updated, dateTime: dtInfo.displayStr, dateTimeInput: dtInfo.isoLocal };
   } catch (err) {
     return { ok: false, error: err && err.message ? err.message : String(err) };
-  }
+  } finally { if(lock.hasLock())lock.releaseLock(); }
 }
 
 function settleUdhaarEntry_(id, settledBool, settledDateStr) {
@@ -898,6 +903,7 @@ function settleUdhaarEntry_(id, settledBool, settledDateStr) {
   try {
     lock.waitLock(15000);
     var ss = getTargetSpreadsheet_();
+    v112UdhaarGuard_(ss,id,"settle");
     var sh = ensureUdhaarSheet_(ss);
     var tz = ss.getSpreadsheetTimeZone() || "Asia/Kolkata";
     var nowDt = new Date();
@@ -945,9 +951,12 @@ function settleUdhaarEntry_(id, settledBool, settledDateStr) {
 }
 
 function deleteUdhaarEntryOnSheet_(id) {
+  var lock=LockService.getScriptLock();
   try {
+    lock.waitLock(15000);
     var ss = getTargetSpreadsheet_();
     var sh = ensureUdhaarSheet_(ss);
+    v112UdhaarGuard_(ss,id,"delete");
     if (sh.getLastRow() >= 6) {
       var rows = sh.getRange(6, 1, sh.getLastRow() - 5, 9).getValues();
       for (var i = rows.length - 1; i >= 0; i--) {
@@ -963,7 +972,7 @@ function deleteUdhaarEntryOnSheet_(id) {
     return { ok: true };
   } catch (err) {
     return { ok: false, error: err && err.message ? err.message : String(err) };
-  }
+  } finally { if(lock.hasLock())lock.releaseLock(); }
 }
 
 function getExcelExportInfo_(monthKey) {
@@ -1317,6 +1326,8 @@ function handleBridgeRequest_(e) {
     }
     if (["v107GmailIngest","v107Import","v107List","v107Review","v107Key"].indexOf(action)>=0) {
       result=v107Bank_(params,action);
+    } else if (action === "v112Smart") {
+      result=v112Smart_(params);
     } else if (action === "v111Accounts") {
       result=v111Accounts_(params);
     } else if (action === "v93Logout") {
@@ -1354,7 +1365,7 @@ function handleBridgeRequest_(e) {
           debit: params.debit || ""
         };
       }
-      result = saveTransaction_(txPayload);
+      result = txPayload.rowIndex && txPayload.v112Key ? v112Smart_({op:"edit",id:txPayload.v112RequestId,month:txPayload.date.slice(0,7),key:txPayload.v112Key,rowIndex:txPayload.rowIndex,payload:txPayload}) : saveTransaction_(txPayload);
     } else if (action === "deleteTransaction") {
       result = deleteTransaction_(params.rowIndex, params.monthKey || params.month || "");
     } else if (action === "clearMonthEntries") {
@@ -1813,8 +1824,8 @@ function v96Business_(p){
  function save(sh,x){var f=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,1).createTextFinder(x.id).matchEntireCell(true).findNext():null;if(f)sh.getRange(f.getRow(),2).setValue(JSON.stringify(x));else sh.appendRow([x.id,JSON.stringify(x)]);}
  function str(x,n){if(typeof x!=='string'||x.length>n)throw Error('Invalid text');return x.trim();}
  function id(x){if(!/^[a-f0-9-]{36}$/i.test(x))throw Error('Invalid ID');return x;}
- var apps=sheet(book,'Applications_V96'),tickets=sheet(master,'Support_V96'),statuses=['Pending','Under Process','Completed','Rejected'];
- if(p.op==='add'){var x={id:id(p.id),name:str(p.name,120),service:str(p.service,160),ref:str(p.ref,160),status:'Pending',date:new Date().toISOString()};if(!x.name||!x.service)throw Error('Required fields');if(!rows(apps).some(function(y){return y.id===x.id;}))save(apps,x);}
+ var apps=sheet(book,'Applications_V96'),tickets=sheet(master,'Support_V96'),statuses=['Pending','Under Process','Completed','Rejected','Delivered'];
+ if(p.op==='add'){var x={id:id(p.id),name:str(p.name,120),service:str(p.service,160),ref:str(p.ref,160),status:'Pending',date:new Date().toISOString(),mobile:p.mobile?str(p.mobile,20):'',due:p.due?v112CalendarDate_(p.due):'',govFee:p.govFee==null?0:v111Paise_(p.govFee,true),serviceFee:p.serviceFee==null?0:v111Paise_(p.serviceFee,true),note:str(p.note||'',400)};if(x.govFee<0||x.serviceFee<0||x.mobile&&!/^\d{10}$/.test(x.mobile))throw Error('Invalid fees or mobile');if(!x.name||!x.service)throw Error('Required fields');if(!rows(apps).some(function(y){return y.id===x.id;}))save(apps,x);}
  else if(p.op==='status'){var x=rows(apps).find(function(y){return y.id===p.id;});if(!x||statuses.indexOf(p.status)<0)throw Error('Invalid application');x.status=p.status;save(apps,x);}
  else if(p.op==='ticket'){var x={id:id(p.id),owner:a.id,message:str(p.message,1500),status:'Open'};if(!x.message)throw Error('Empty ticket');if(!rows(tickets).some(function(y){return y.id===x.id;}))save(tickets,x);}
  else if(p.op==='news'){if(!admin)throw Error('Admin required');props.setProperty('V96_NEWS',str(p.news,1500));}
@@ -1846,7 +1857,9 @@ function v99AdminOverview_(){
  var audit=ss.getSheetByName('Admin_Audit'), logs=[], tickets=ss.getSheetByName('Support_V96'), open=0,closed=0;
  if(audit&&audit.getLastRow()>1){var n=Math.min(50,audit.getLastRow()-1);logs=audit.getRange(audit.getLastRow()-n+1,1,n,4).getDisplayValues().reverse();}
  if(tickets&&tickets.getLastRow()>1)tickets.getRange(2,2,tickets.getLastRow()-1,1).getValues().forEach(function(r){try{var x=JSON.parse(r[0]);if(x.status==='Closed')closed++;else if(x.status==='Open')open++;}catch(e){}});
- return {ok:true,total:users.length,blocked:blocked,active:users.length-blocked,open:open,closed:closed,logs:logs,news:props.V96_NEWS||'',checked:new Date().toISOString()};
+ var storage=users.filter(function(r){return !!props['CB83_BOOK_'+r[0]];}).length,backupEnabled=0,backupErrors=0,bankRecent=0;
+ users.forEach(function(r){try{var a=JSON.parse(props['V112_BACKUP_'+r[0]]||'null');if(a&&a.book===props['CB83_BOOK_'+r[0]]&&a.enabled){backupEnabled++;if(a.error)backupErrors++;}var b=JSON.parse(props['V107_LAST_'+r[0]+'_gmail']||'null');if(b&&b.book===props['CB83_BOOK_'+r[0]]&&Date.now()-Date.parse(b.time)<86400000)bankRecent++;}catch(e){}});
+ return {ok:true,total:users.length,blocked:blocked,active:users.length-blocked,open:open,closed:closed,logs:logs,news:props.V96_NEWS||'',checked:new Date().toISOString(),storageMapped:storage,backupEnabled:backupEnabled,backupErrors:backupErrors,bankRecent:bankRecent};
 }
 
 
@@ -2059,6 +2072,7 @@ function v107Bank_(p,action){
       return v107Import_(p,p.source);
     }
     var sh=v107Sheet_(false),records=v107Records_(sh);
+    records=v112BankView_(getTargetSpreadsheet_(),records);
     if(action==='v107Review')return v107Review_(p,records,sh,lock);
     if(action==='v107List'){
       var last={};['sms','gmail','manual'].forEach(function(src){try{var v=JSON.parse(props.getProperty('V107_LAST_'+cb83Account_.id+'_'+src)||'null');if(v&&v.book===cb83Account_.book)last[src]=v.time;}catch(e){}});
@@ -2070,6 +2084,346 @@ function v107Bank_(p,action){
       return {ok:true,last:last,configured:configured,pending:pending.length,history:history.length,items:view.slice(offset,offset+40).map(function(a){return v107Public_(a,records);})};
     }
     throw Error('Unknown Bank Sync action');
+  }finally{lock.releaseLock();}
+}
+
+// V112: additive per-user event journal; never accepts a workbook ID from the client.
+function v112Journal_(ss,create){
+  var sh=ss.getSheetByName('Smart_V112');
+  if(!sh&&create){sh=ss.insertSheet('Smart_V112');sh.getRange(1,1).setValue('Smart accounting V112');sh.hideSheet();}
+  if(sh&&sh.getRange(1,1).getValue()!=='Smart accounting V112')throw Error('Smart sheet name occupied');
+  return sh;
+}
+function v112Records_(ss){
+  var sh=v112Journal_(ss,false),last=sh?sh.getLastRow():0;
+  if(last>8001)throw Error('Smart journal limit reached; export and contact support.');
+  if(last<2)return [];
+  return sh.getRange(2,1,last-1,1).getValues().map(function(r,i){
+    var x=JSON.parse(r[0]);if(!x||typeof x.id!=='string'||typeof x.type!=='string')throw Error('Invalid smart record; restore backup.');
+    return {row:i+2,data:x};
+  });
+}
+function v112Put_(ss,records,x,existing){
+  if(!existing&&records.length>=8000)throw Error('Smart journal full');
+  var sh=v112Journal_(ss,true),r=existing?existing.row:sh.getLastRow()+1,s=JSON.stringify(x);
+  if(s.length>45000)throw Error('Smart record too large');
+  sh.getRange(r,1).setValue(s);SpreadsheetApp.flush();
+  if(existing)existing.data=x;else records.push({row:r,data:x});
+}
+function v112Id_(id){
+  if(typeof id!=='string'||!/^S112-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id))throw Error('Invalid request ID');
+  return id;
+}
+function v112Month_(m){if(typeof m!=='string'||!/^20\d{2}-(0[1-9]|1[0-2])$/.test(m))throw Error('Invalid month');return m;}
+function v112CalendarDate_(s){
+  if(typeof s!=='string'||!/^20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s))throw Error('Invalid date');
+  var d=new Date(s+'T00:00:00Z');if(isNaN(+d)||d.toISOString().slice(0,10)!==s)throw Error('Invalid date');return s;
+}
+function v112LaterMonth_(ss,month){
+  return ss.getSheets().some(function(s){var m=s.getName().match(/^([A-Za-z]+)-(20\d\d)$/);if(!m)return false;var i=MONTH_NAMES_FULL.indexOf(m[1]);return i>=0&&m[2]+'-'+String(i+1).padStart(2,'0')>month;});
+}
+function v112RowKey_(r){
+  // Includes original timestamp and immutable sync marker, not the changing serial/balance.
+  return JSON.stringify([r[1] instanceof Date?r[1].toISOString():String(r[1]||''),String(r[2]||''),v102Paise_(parseMoney_(r[3])),v102Paise_(parseMoney_(r[4])),String(r[6]||'General'),String(r[8]||'')]);
+}
+function v112LedgerRows_(ss,month){
+  var sh=ss.getSheetByName(monthKeyToTabName_(v112Month_(month)));if(!sh)return {sh:null,header:0,rows:[]};
+  var h=findHeaderRow_(sh),n=sh.getLastRow()-h;if(n>10000)throw Error('Month exceeds 10,000 entries');
+  var count=Math.min(9,sh.getMaxColumns());
+  return {sh:sh,header:h,rows:n>0?sh.getRange(h+1,1,n,count).getValues().map(function(r,i){return {r:r,row:h+1+i,key:v112RowKey_(r)};}).filter(function(a){return String(a.r[2]||'').trim()||parseMoney_(a.r[3])||parseMoney_(a.r[4]);}):[]};
+}
+function v112Pick_(book,idx,key){
+  var r=book.rows.find(function(x){return x.row===Number(idx)&&x.key===key;});
+  if(!r)throw Error('Entry changed or moved. Refresh before continuing.');
+  return r;
+}
+function v112SystemRow_(r){
+  return /opening balance|udhaar settlement/i.test(String(r[6]||''))||/\[UDH_SETTLE:/.test(String(r[2]||''))||/^CB80-(?:B107|S112|R93)-/.test(String(r[8]||''));
+}
+function v112ActiveLinks_(records){
+  var map=Object.create(null);
+  records.forEach(function(a){var x=a.data;if(x.type==='link')map[x.month+'|'+x.key]=x;else if(x.type==='unlink')delete map[x.month+'|'+x.key];});
+  return Object.keys(map).map(function(k){return map[k];});
+}
+function v112MatchedAlertMap_(records){
+  var out=Object.create(null);records.forEach(function(a){var x=a.data;if(x.type==='transferMatch')x.alerts.forEach(function(id){out[id]=x.transfer;});});return out;
+}
+function v112BankView_(ss,records,journal){
+  var map=v112MatchedAlertMap_(journal||v112Records_(ss));
+  return records.map(function(a){if(a.data.status==='pending'&&map[a.data.id])return {row:a.row,data:Object.assign({},a.data,{status:'ignored',category:'Internal transfer (matched)',transferId:map[a.data.id]})};return a;});
+}
+function v112ProtectMarker_(ss,id){
+  if(!id)return;
+  if(v112Records_(ss).some(function(a){return a.data.type==='delete'&&a.data.status!=='restored'&&a.data.marker===id;}))throw Error('Entry is in Recycle Bin; use Restore instead of resubmitting.');
+}
+function v112UdhaarGuard_(ss,id,kind){
+  var p=v112Records_(ss).filter(function(a){return a.data.type==='partial'&&a.data.udhaarId===String(id||'');});
+  if(p.some(function(a){return a.data.status!=='done';}))throw Error('Partial payment awaiting confirmation. Retry it in Smart Tools.');
+  if(p.length&&kind!=='settle')throw Error('This Udhaar has partial payment history. Edit/delete blocked to protect accounting.');
+}
+function v112AccountData_(ss,records){
+  var ar=v111AccountRows_(ss.getSheetByName('Accounts_V111')),snap=v111Snapshot_(ar),links=v112ActiveLinks_(records),map=Object.create(null),cache=Object.create(null);
+  snap.accounts.forEach(function(a){a.linkedNet=0;a.linkedCount=0;map[a.id]=a;});
+  var review=[];
+  links.forEach(function(l){var a=map[l.account];if(!a){review.push({id:l.id,reason:'Account missing'});return;}
+    var book=cache[l.month]||(cache[l.month]=v112LedgerRows_(ss,l.month)),r=book.rows.filter(function(z){return z.key===l.key;});
+    if(r.length!==1){review.push({id:l.id,month:l.month,reason:'Entry edited, missing or ambiguous'});return;}
+    var row=r[0].r,d=normalizeRawDate_(row[1],ss.getSpreadsheetTimeZone()||'Asia/Kolkata');
+    if(d<a.date){review.push({id:l.id,reason:'Before opening date'});return;}
+    a.linkedNet+=v102Paise_(parseMoney_(row[3]))-v102Paise_(parseMoney_(row[4]));a.linkedCount++;
+  });
+  snap.accounts.forEach(function(a){a.combinedTracked=a.balance+a.linkedNet;});
+  return {accounts:snap.accounts,transfers:ar.filter(function(x){return x.type==='transfer';}).slice(-100).reverse(),links:links,linkReview:review};
+}
+function v112Summary_(entries){
+  var credit=0,debit=0,opening=0,cats=Object.create(null),days=Object.create(null),personal={credit:0,debit:0},business={credit:0,debit:0},unclassified={credit:0,debit:0};
+  entries.forEach(function(x){
+    var cr=v102Paise_(x.credit),dr=v102Paise_(x.debit),cat=String(x.category||'General');
+    if(/opening balance/i.test(cat)||/opening balance/i.test(String(x.description||''))){opening+=cr-dr;return;}
+    credit+=cr;debit+=dr;var g=cats[cat]||(cats[cat]={credit:0,debit:0,count:0});g.credit+=cr;g.debit+=dr;g.count++;
+    var d=days[x.rawDate]||(days[x.rawDate]={credit:0,debit:0,cashCredit:0,cashDebit:0});d.credit+=cr;d.debit+=dr;
+    if(/\[Cash\]\s*$/i.test(x.description||'')){d.cashCredit+=cr;d.cashDebit+=dr;}
+    var k=/^Personal\s*[—:-]/i.test(cat)?personal:/^Business\s*[—:-]/i.test(cat)?business:unclassified;k.credit+=cr;k.debit+=dr;
+  });
+  return {credit:credit,debit:debit,opening:opening,net:credit-debit,categories:cats,days:days,personal:personal,business:business,unclassified:unclassified};
+}
+function v112RuleDate_(month,day){
+  var y=Number(month.slice(0,4)),m=Number(month.slice(5,7)),max=new Date(Date.UTC(y,m,0)).getUTCDate();
+  return month+'-'+String(Math.min(day,max)).padStart(2,'0');
+}
+function v112RecurringDrafts_(records,month,now){
+  var paused=new Set(records.filter(function(a){return a.data.type==='pause';}).map(function(a){return a.data.rule;}));
+  return records.filter(function(a){return a.data.type==='rule'&&!paused.has(a.data.id);}).map(function(a){var r=a.data,date=v112RuleDate_(month,r.day);return {id:r.id,name:r.name,category:r.category,direction:r.direction,paise:r.paise,date:date,mode:r.mode,start:r.start,due:date>=r.start&&date<=now,posted:records.some(function(b){return b.data.type==='recurringPost'&&b.data.rule===r.id&&b.data.month===month&&b.data.status==='done';})};});
+}
+function v112Partial_(ss,records,p,lock){
+  var id=v112Id_(p.id),old=records.find(function(a){return a.data.id===id;}),date=v107Date_(p.date),paise=v111Paise_(p.paise,false),udhId=String(p.udhaarId||'');
+  if(!udhId||udhId.length>120)throw Error('Invalid Udhaar');
+  if(old&&(old.data.type!=='partial'||old.data.udhaarId!==udhId||old.data.paise!==paise||old.data.date!==date))throw Error('Request ID conflict');
+  if(old&&old.data.status==='done')return {ok:true,status:'done',remaining:old.data.remaining};
+  if(records.some(function(a){return a.data.type==='partial'&&a.data.udhaarId===udhId&&a.data.status!=='done'&&a.data.id!==id;}))throw Error('Retry the earlier unconfirmed payment first');
+  if(v112LaterMonth_(ss,date.slice(0,7)))throw Error('Use an open accounting month; later month already exists');
+  var sh=ss.getSheetByName(UDHAAR_SHEET_NAME);if(!sh||sh.getLastRow()<6)throw Error('Udhaar not found');
+  var rs=sh.getRange(6,1,sh.getLastRow()-5,9).getValues(),idx=rs.findIndex(function(r){return String(r[8])===udhId;});if(idx<0)throw Error('Udhaar not found');
+  var r=rs[idx],dena=parseMoney_(r[5])>0&&parseMoney_(r[4])===0,amount=v102Paise_(parseMoney_(r[dena?5:4]));
+  if(String(r[6]).toLowerCase().indexOf('settled')>=0)throw Error('Already settled');
+  var x=old?old.data:{id:id,type:'partial',status:'pending',udhaarId:udhId,party:v111Text_(String(r[2]),180),direction:dena?'DEBIT':'CREDIT',date:date,paise:paise,before:amount,remaining:amount-paise,at:Date.now()};
+  if(!old){if(records.some(function(a){var q=a.data;return q.type==='partial'&&q.status==='done'&&q.udhaarId===udhId&&q.date===date&&q.paise===paise;})&&p.confirmDistinct!==true)return {ok:false,code:'POSSIBLE_DUPLICATE',error:'Identical partial payment already recorded. Verify before submitting another.'};if(paise>=amount)throw Error('Partial amount must be less than the balance; use Settle for final payment');v112Put_(ss,records,x,null);old=records[records.length-1];}
+  if(x.direction!==(dena?'DEBIT':'CREDIT')||String(r[2])!==x.party||[x.before,x.remaining].indexOf(amount)<0)throw Error('Udhaar changed; reconcile before retry');
+  var desc='Partial Udhaar '+(dena?'payment':'receipt')+' — '+x.party;
+  var tx=saveTransaction_({date:date,description:desc,category:'Udhaar Settlement',credit:dena?0:paise/100,debit:dena?paise/100:0,cb80Id:'CB80-'+id},lock);
+  if(!tx.ok)return tx;
+  if(amount===x.before){sh.getRange(idx+6,dena?6:5).setValue(x.remaining/100);SpreadsheetApp.flush();}
+  x.status='done';v112Put_(ss,records,x,old);cbCacheBustAll_(date.slice(0,7));return {ok:true,status:'done',remaining:x.remaining};
+}
+// Optional owner-managed weekly complete workbook copies. No copy is made by installing V112.
+function v112BackupKey_(id){return 'V112_BACKUP_'+id;}
+function v112BackupStatus_(a){
+  var props=PropertiesService.getScriptProperties(),v=JSON.parse(props.getProperty(v112BackupKey_(a.id))||'null');
+  if(!v||v.book!==a.book)v={book:a.book,enabled:false};
+  return {ok:true,enabled:v.enabled===true,last:v.last||'',lastAttempt:v.lastAttempt||'',error:v.error||'',scheduleConfigured:!!props.getProperty('V112_BACKUP_TRIGGER_AT')};
+}
+function v112BackupPreference_(a,p){
+  if(typeof p.enabled!=='boolean')throw Error('Choose enabled or disabled');
+  var props=PropertiesService.getScriptProperties(),k=v112BackupKey_(a.id),v=JSON.parse(props.getProperty(k)||'null');
+  if(!v||v.book!==a.book)v={book:a.book};
+  v.enabled=p.enabled;props.setProperty(k,JSON.stringify(v));return v112BackupStatus_(a);
+}
+function v112MakeBackup_(id,book,force){
+  var props=PropertiesService.getScriptProperties(),k=v112BackupKey_(id),v=JSON.parse(props.getProperty(k)||'null');
+  if(props.getProperty('CB83_BOOK_'+id)!==book||props.getProperty('V93_BLOCK_'+id)==='1')throw Error('Account storage changed or disabled');
+  if(!v||v.book!==book)v={book:book,enabled:false};
+  if(!force&&!v.enabled)return;
+  var now=Date.now();
+  if(!force&&((v.last&&now-Date.parse(v.last)<7*86400000)||(v.lastAttempt&&now-Date.parse(v.lastAttempt)<86400000)))return;
+  if(force&&v.lastAttempt&&now-Date.parse(v.lastAttempt)<15*60000)throw Error('Recent backup attempt; check status before retrying in 15 minutes');
+  v.lastAttempt=new Date().toISOString();v.error='Backup not confirmed';props.setProperty(k,JSON.stringify(v));
+  try{
+    // The new spreadsheet stays private to the executing Google account. Never share it automatically.
+    var copy=SpreadsheetApp.openById(book).copy('Cashbook Private Backup - '+id+' - '+Utilities.formatDate(new Date(),'Asia/Kolkata','yyyy-MM-dd HHmm'));
+    v.last=v.lastAttempt;v.copyId=copy.getId();v.error='';props.setProperty(k,JSON.stringify(v));
+  }catch(e){v.error='Backup not confirmed; owner should check Drive and Apps Script executions';props.setProperty(k,JSON.stringify(v));throw Error(v.error);}
+}
+function v112RequireOwner_(){
+  var active=String(Session.getActiveUser().getEmail()||'').toLowerCase(),effective=String(Session.getEffectiveUser().getEmail()||'').toLowerCase();
+  if(!active||active!==effective)throw Error('Run this setup only as the Apps Script owner.');
+}
+function enableSmartAutoBackup(){
+  v112RequireOwner_();
+  // Run manually in the main Apps Script editor as its owner; never via public bridge.
+  disableSmartAutoBackup();
+  ScriptApp.newTrigger('v112WeeklyBackupTick_').timeBased().everyDays(1).atHour(3).create();
+  PropertiesService.getScriptProperties().setProperty('V112_BACKUP_TRIGGER_AT',new Date().toISOString());
+}
+function disableSmartAutoBackup(){
+  v112RequireOwner_();
+  ScriptApp.getProjectTriggers().filter(function(t){return ['v112WeeklyBackupTick','v112WeeklyBackupTick_'].includes(t.getHandlerFunction());}).forEach(function(t){ScriptApp.deleteTrigger(t);});
+  PropertiesService.getScriptProperties().deleteProperty('V112_BACKUP_TRIGGER_AT');
+}
+function v112WeeklyBackupTick_(){
+  var props=PropertiesService.getScriptProperties().getProperties(),now=Date.now();
+  var due=Object.keys(props).filter(function(k){return /^V112_BACKUP_USR-[A-Z0-9]+$/.test(k);}).map(function(k){try{return {id:k.slice('V112_BACKUP_'.length),v:JSON.parse(props[k])};}catch(e){return null;}}).filter(function(x){return x&&x.v.enabled&&props['CB83_BOOK_'+x.id]===x.v.book&&props['V93_BLOCK_'+x.id]!=='1'&&(!x.v.last||now-Date.parse(x.v.last)>=7*86400000)&&(!x.v.lastAttempt||now-Date.parse(x.v.lastAttempt)>=86400000);});
+  due.sort(function(a,b){return (Date.parse(a.v.last||'')||0)-(Date.parse(b.v.last||'')||0);});
+  due.slice(0,3).forEach(function(x){var lock=LockService.getScriptLock();if(!lock.tryLock(1000))return;try{v112MakeBackup_(x.id,x.v.book,false);}catch(e){/* status recorded without sensitive details */}finally{lock.releaseLock();}});
+}
+
+function v112Smart_(p){
+  if(!cb83Account_)throw Error('Authentication required');
+  var lock=LockService.getScriptLock();lock.waitLock(p.op==='list'||p.op==='report'||p.op==='yearReport'||p.op==='backup'?6000:20000);
+  try{
+    if(p.op==='backupStatus')return v112BackupStatus_(cb83Account_);
+    if(p.op==='backupPreference')return v112BackupPreference_(cb83Account_,p);
+    if(p.op==='backupNow'){v112MakeBackup_(cb83Account_.id,cb83Account_.book,true);return v112BackupStatus_(cb83Account_);}
+    var ss=getTargetSpreadsheet_(),op=p.op,now=Utilities.formatDate(new Date(),'Asia/Kolkata','yyyy-MM-dd');
+    if(op==='report'){
+      var m=v112Month_(p.month),r=getDashboardDataUncached_(m);if(!r.ok)return r;
+      return {ok:true,month:m,report:v112Summary_(r.entries),entries:r.entries};
+    }
+    if(op==='yearReport'){
+      var y=String(p.year||'');if(!/^20\d{2}$/.test(y))throw Error('Invalid year');var months=[];
+      for(var i=1;i<=12;i++){var mk=y+'-'+String(i).padStart(2,'0'),res=getDashboardDataUncached_(mk);if(!res.ok)return res;months.push({month:mk,report:v112Summary_(res.entries)});}return {ok:true,months:months};
+    }
+    var records=v112Records_(ss);
+    if(op==='backup'){
+      var mo=v112Month_(p.month),rr=getDashboardDataUncached_(mo);if(!rr.ok)return rr;var udh=getUdhaarEntries_('');if(!udh.ok)return udh;
+      return {ok:true,owner:cb83Account_.id,created:now,month:mo,entries:rr.entries,udhaar:udh.entries||[],smart:records.map(function(a){return a.data;}),accounts:v111AccountRows_(ss.getSheetByName('Accounts_V111'))};
+    }
+    if(op==='list'){
+      var month=v112Month_(p.month),data=v112AccountData_(ss,records),bankRows=v112BankView_(ss,v107Records_(v107Sheet_(false)),records);
+      var items=records.map(function(a){return a.data;});
+      var settings=Object.create(null);items.filter(function(x){return x.type==='budget'||x.type==='due';}).forEach(function(x){settings[x.type+'|'+(x.type==='due'?x.udhaarId:x.month+'|'+x.category)]=x;});
+      return {ok:true,accounts:data.accounts,transfers:data.transfers,links:data.links,linkReview:data.linkReview,
+       alerts:bankRows.filter(function(a){return a.data.status==='pending'&&!a.data.postAttemptDate;}).slice(-200).map(function(a){var x=a.data;return {id:x.id,bank:x.bank,last4:x.last4,date:x.date,direction:x.direction,paise:x.paise,refEnd:x.refEnd};}),
+       matchedTransfers:v112MatchedAlertMap_(records),budgets:Object.keys(settings).filter(function(k){return k.indexOf('budget|')===0&&settings[k].month===month;}).map(function(k){return settings[k];}),
+       due:Object.keys(settings).filter(function(k){return k.indexOf('due|')===0;}).map(function(k){return settings[k];}),rules:v112RecurringDrafts_(records,month,now),
+       partials:items.filter(function(x){return x.type==='partial';}).slice(-100).reverse(),
+       history:items.filter(function(x){return ['delete','edit','dayend','recurringPost'].includes(x.type);}).slice(-100).reverse(),
+       reminders:items.filter(function(x){return x.type==='reminder'&&!items.some(function(z){return z.type==='doneReminder'&&z.reminder===x.id;});}).slice(-150).reverse()};
+    }
+    if(op==='partial')return v112Partial_(ss,records,p,lock);
+    var id=v112Id_(p.id),prior=records.find(function(a){return a.data.id===id;});
+    var signature=JSON.stringify(['month','key','rowIndex','account','transfer','alerts','name','category','direction','mode','paise','day','start','rule','udhaarId','date','reminder','opening','counted','archive'].map(function(k){return p[k]===undefined?null:p[k];}).concat(p.payload?[p.payload.date,p.payload.description,p.payload.category,p.payload.credit,p.payload.debit]:[]));
+    var x={id:id,type:op,at:Date.now(),signature:signature};
+    if(prior&&(prior.data.type!==op||prior.data.signature&&prior.data.signature!==signature))throw Error('Request ID conflict');
+    if(op==='delete'||op==='edit'){
+      var month=v112Month_(p.month),book=v112LedgerRows_(ss,month);
+      if(v112LaterMonth_(ss,month))throw Error('Later month exists. Review carry-forward manually before changing this month.');
+      if(prior){
+        if(prior.data.month!==month||prior.data.key!==p.key)throw Error('Request ID conflict');
+        if(prior.data.status==='done'||prior.data.status==='restored')return {ok:true,status:prior.data.status};
+        x=prior.data;
+      }else{
+        var a=v112Pick_(book,p.rowIndex,p.key),r=a.r;
+        if(v112SystemRow_(r))throw Error('Use the original Bank Sync, receipt or Udhaar workflow for this protected entry.');
+        if(v112ActiveLinks_(records).some(function(l){return l.month===month&&l.key===a.key;}))throw Error('Unlink this account entry first.');
+        x.month=month;x.key=a.key;x.rowIndex=a.row;x.values=r.map(function(v){return v instanceof Date?{date:v.toISOString()}:v;});x.marker=String(r[8]||'');x.status='pending';
+        if(op==='edit'){
+          var tx=p.payload||{},dt=v107Date_(tx.date);if(dt.slice(0,7)!==month)throw Error('Editing across months is not supported');
+          x.change={date:dt,description:v111Text_(tx.description,500),category:v111Text_(tx.category,100),credit:v111Paise_(v102Paise_(tx.credit),true),debit:v111Paise_(v102Paise_(tx.debit),true)};
+          if(x.change.credit<0||x.change.debit<0||(x.change.credit>0)===(x.change.debit>0))throw Error('Exactly one positive credit/debit required');
+        }
+        v112Put_(ss,records,x,null);prior=records[records.length-1];
+      }
+      var row=book.rows.find(function(z){return z.row===x.rowIndex;});
+      if(op==='delete'){
+        if(row&&row.key!==x.key||!row&&book.rows.some(function(a){return a.key===x.key;}))throw Error('Entry moved after archive; inspect history before retry.');
+        if(row)book.sh.getRange(x.rowIndex,1,1,Math.min(9,book.sh.getMaxColumns())).clearContent();
+        recalculateMonthSheet_(book.sh,book.header);SpreadsheetApp.flush();cbCacheBustAll_(month);
+      }else{
+        if(!row)throw Error('Entry missing; review audit.');
+        if(row.key!==x.key){
+          var c=x.change,dt2=normalizeRawDate_(row.r[1],ss.getSpreadsheetTimeZone()||'Asia/Kolkata');
+          if(dt2!==c.date||String(row.r[2])!==c.description||v102Paise_(parseMoney_(row.r[3]))!==c.credit||v102Paise_(parseMoney_(row.r[4]))!==c.debit||String(row.r[6])!==c.category)throw Error('Entry changed after audit; review manually.');
+        }else{
+          var ch=x.change,ans=saveTransaction_({rowIndex:x.rowIndex,date:ch.date,description:ch.description,category:ch.category,credit:ch.credit/100,debit:ch.debit/100},lock);
+          if(!ans.ok)return ans;
+        }
+      }
+      x.status='done';v112Put_(ss,records,x,prior);return {ok:true,status:'done'};
+    }
+    if(op==='restore'){
+      var del=records.find(function(a){return a.data.type==='delete'&&a.data.id===p.archive;});
+      if(!del||!['done','restoring','restored'].includes(del.data.status))throw Error('Delete not confirmed');
+      var d=del.data;if(d.status==='restored')return {ok:true};
+      if(v112LaterMonth_(ss,d.month))throw Error('Later month exists; restoring would change carried balance');
+      var b=v112LedgerRows_(ss,d.month);if(!b.sh)throw Error('Original month missing');
+      var marker=d.marker||'CB80-'+d.id;
+      if(b.rows.some(function(a){return a.key===d.key;})&&d.status!=='restoring')throw Error('Original already exists; do not restore twice');
+      if(d.status!=='restoring'){d.status='restoring';v112Put_(ss,records,d,del);}
+      var found=b.rows.filter(function(a){return String(a.r[8]||'')===marker;});
+      if(found.length>1)throw Error('Ambiguous restore marker');
+      if(!found.length&&b.rows.some(function(a){return a.key===d.key;}))throw Error('Original already exists; do not restore twice');
+      if(found.length===1){
+        var fv=found[0].r,ov=d.values;if(String(fv[2])!==String(ov[2])||v102Paise_(parseMoney_(fv[3]))!==v102Paise_(parseMoney_(ov[3]))||v102Paise_(parseMoney_(fv[4]))!==v102Paise_(parseMoney_(ov[4]))||String(fv[6])!==String(ov[6])||(fv[1] instanceof Date?fv[1].toISOString():String(fv[1]||''))!==(ov[1]&&typeof ov[1]==='object'&&ov[1].date?ov[1].date:String(ov[1]||'')))throw Error('Restore marker conflict');
+      }else{
+        if(b.sh.getMaxColumns()<9)b.sh.insertColumnsAfter(b.sh.getMaxColumns(),9-b.sh.getMaxColumns());
+        var mh=b.sh.getRange(b.header,9);if(mh.getValue()!=='CB Sync ID'){if(b.sh.getLastColumn()>=9)throw Error('Sync marker column occupied');mh.setValue('CB Sync ID');}
+        var vals=d.values.map(function(v){return v&&typeof v==='object'&&v.date?new Date(v.date):v;});
+        if(/^[=+@-]/.test(String(vals[2]||''))||/^[=+@-]/.test(String(vals[6]||'')))throw Error('Unsafe legacy cell; restore from backup manually');
+        while(vals.length<9)vals.push('');vals[8]=marker;vals[5]=0;
+        b.sh.getRange(Math.max(b.header+1,b.sh.getLastRow()+1),1,1,9).setValues([vals]);SpreadsheetApp.flush();
+      }
+      recalculateMonthSheet_(b.sh,b.header);SpreadsheetApp.flush();cbCacheBustAll_(d.month);d.status='restored';v112Put_(ss,records,d,del);return {ok:true};
+    }
+    if(op==='recurringPost'){
+      var rule=records.find(function(a){return a.data.type==='rule'&&a.data.id===p.rule;}),mo=v112Month_(p.month);
+      if(!rule)throw Error('Rule missing');
+      var draft=v112RecurringDrafts_(records,mo,now).find(function(z){return z.id===p.rule;});
+      var existing=records.find(function(a){return a.data.type==='recurringPost'&&a.data.rule===p.rule&&a.data.month===mo;});
+      if(existing&&existing.data.status==='done')return {ok:true};
+      if(!draft||!draft.due||v112LaterMonth_(ss,mo))throw Error('Draft is not due in an open month');
+      x=existing?existing.data:{id:id,type:op,rule:p.rule,month:mo,date:draft.date,at:Date.now(),status:'pending'};
+      if(!existing){
+        var near=v107Existing_(ss,{id:x.id,direction:draft.direction,paise:draft.paise},draft.date);
+        if(near.possible&&p.confirmDistinct!==true)return {ok:false,code:'POSSIBLE_DUPLICATE',error:'Similar existing statement entry. Review before posting.'};
+        v112Put_(ss,records,x,null);existing=records[records.length-1];
+      }
+      var rr=saveTransaction_({date:draft.date,description:draft.name+' ['+draft.mode+']',category:draft.category,credit:draft.direction==='CREDIT'?draft.paise/100:0,debit:draft.direction==='DEBIT'?draft.paise/100:0,cb80Id:'CB80-'+x.id},lock);
+      if(!rr.ok)return rr;x.status='done';v112Put_(ss,records,x,existing);return {ok:true};
+    }
+    if(prior)return {ok:true,repeat:true};
+    if(op==='link'||op==='unlink'){
+      x.month=v112Month_(p.month);x.key=String(p.key||'');if(!x.key||x.key.length>3000)throw Error('Invalid ledger key');
+      var active=v112ActiveLinks_(records).find(function(a){return a.month===x.month&&a.key===x.key;});
+      if(op==='unlink'){if(!active)throw Error('Link missing');}
+      else{
+        if(active)throw Error('Entry already assigned');
+        if(v112ActiveLinks_(records).length>=1000)throw Error('Maximum 1,000 active links');
+        var bk=v112LedgerRows_(ss,x.month),entry=v112Pick_(bk,p.rowIndex,x.key),aa=v111AccountRows_(ss.getSheetByName('Accounts_V111')).find(function(a){return a.type==='account'&&a.id===p.account;});
+        if(!aa||bk.rows.filter(function(a){return a.key===x.key;}).length!==1||/opening balance/i.test(String(entry.r[6])))throw Error('Account or uniquely identifiable ledger row required');
+        if(normalizeRawDate_(entry.r[1],ss.getSpreadsheetTimeZone()||'Asia/Kolkata')<aa.date)throw Error('Before account opening date');
+        x.account=aa.id;x.description=String(entry.r[2]).slice(0,180);
+      }
+    }else if(op==='transferMatch'){
+      var ar=v111AccountRows_(ss.getSheetByName('Accounts_V111')),tr=ar.find(function(a){return a.type==='transfer'&&a.id===p.transfer;});
+      if(!tr||!Array.isArray(p.alerts)||!p.alerts.length||p.alerts.length>2||new Set(p.alerts).size!==p.alerts.length)throw Error('Select a transfer and one or two bank alerts');
+      var used=v112MatchedAlertMap_(records),br=v107Records_(v107Sheet_(false)),directions=new Set();
+      records.filter(function(a){return a.data.type==='transferMatch'&&a.data.transfer===tr.id;}).forEach(function(a){a.data.alerts.forEach(function(i){var rec=br.find(function(z){return z.data.id===i;});if(rec)directions.add(rec.data.direction);});});
+      p.alerts.forEach(function(i){var rec=br.find(function(a){return a.data.id===i;}),a=rec&&rec.data;
+        if(!a||a.status!=='pending'||a.postAttemptDate||used[i]||directions.has(a.direction)||a.date!==tr.date||a.paise!==tr.paise)throw Error('Alert is posted, matched, ambiguous or does not match transfer');
+        var acc=ar.find(function(z){return z.id===(a.direction==='CREDIT'?tr.to:tr.from);});
+        if(!acc||acc.kind!=='bank'||!a.last4||a.bank!==acc.bank||a.last4!==acc.last4)throw Error('Bank account suffix does not match transfer');
+        directions.add(a.direction);
+      });x.transfer=tr.id;x.alerts=p.alerts.slice();
+    }else if(op==='rule'){
+      x.name=v111Text_(p.name,120);x.category=v111Text_(p.category,80);x.direction=p.direction;x.mode=p.mode;x.paise=v111Paise_(p.paise,false);x.day=Number(p.day);x.start=v112CalendarDate_(p.start);
+      if(!['CREDIT','DEBIT'].includes(x.direction)||!['Cash','Bank','UPI'].includes(x.mode)||!Number.isInteger(x.day)||x.day<1||x.day>31)throw Error('Invalid recurring rule');
+    }else if(op==='pause'){
+      if(!records.some(function(a){return a.data.type==='rule'&&a.data.id===p.rule;}))throw Error('Rule missing');if(records.some(function(a){return a.data.type==='recurringPost'&&a.data.rule===p.rule&&a.data.status==='pending';}))throw Error('Finish the unconfirmed recurring payment first');x.rule=p.rule;
+    }else if(op==='budget'){
+      x.month=v112Month_(p.month);x.category=v111Text_(p.category,80);x.paise=v111Paise_(p.paise,false);
+    }else if(op==='due'){
+      x.udhaarId=String(p.udhaarId||'');x.date=v112CalendarDate_(p.date);
+      if(!(getUdhaarEntries_('').entries||[]).some(function(a){return a.id===x.udhaarId&&!a.settled;}))throw Error('Pending Udhaar not found');
+    }else if(op==='reminder'){
+      x.name=v111Text_(p.name,160);x.date=v112CalendarDate_(p.date);
+    }else if(op==='doneReminder'){
+      if(!records.some(function(a){return a.data.type==='reminder'&&a.data.id===p.reminder;}))throw Error('Reminder missing');x.reminder=p.reminder;
+    }else if(op==='dayend'){
+      x.date=v107Date_(p.date);x.opening=v111Paise_(p.opening,true);x.counted=v111Paise_(p.counted,true);
+      var rpt=getDashboardDataUncached_(x.date.slice(0,7));if(!rpt.ok)return rpt;
+      var day=v112Summary_(rpt.entries).days[x.date]||{cashCredit:0,cashDebit:0};x.expected=x.opening+day.cashCredit-day.cashDebit;x.difference=x.counted-x.expected;
+    }else throw Error('Unknown Smart action');
+    v112Put_(ss,records,x,null);return {ok:true};
   }finally{lock.releaseLock();}
 }
 

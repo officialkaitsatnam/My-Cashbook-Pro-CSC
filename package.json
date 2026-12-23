@@ -1,10 +1,10 @@
 {
   "name": "my-cashbook-pro",
-  "version": "111.0.0",
+  "version": "112.0.0",
   "description": "My Cashbook Pro CSC — Web, Android and Windows",
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node verify.cjs && node test-v101.cjs && node test-v102.cjs && node test-v103.cjs && node test-v104.cjs && node test-v105.cjs && node test-v106.cjs && node test-v107.cjs && node test-v108.cjs && node test-v109.cjs && node test-v109-ui.cjs && node test-v109-gmail.cjs && node test-v110.cjs && node test-v111.cjs && node test-v111-ui.cjs"
+    "test": "node verify.cjs && node test-v101.cjs && node test-v102.cjs && node test-v103.cjs && node test-v104.cjs && node test-v105.cjs && node test-v106.cjs && node test-v107.cjs && node test-v108.cjs && node test-v109.cjs && node test-v109-ui.cjs && node test-v109-gmail.cjs && node test-v110.cjs && node test-v111.cjs && node test-v111-ui.cjs && node test-v112.cjs && node test-v112-ui.cjs"
   },
   "dependencies": {
     "@capacitor/android": "^6.0.0",
@@ -15,7 +15,8 @@
     "@capacitor/filesystem": "^6.0.0",
     "bootstrap": "5.3.0",
     "@fortawesome/fontawesome-free": "6.4.0",
-    "chart.js": "4.4.9"
+    "chart.js": "4.4.9",
+    "@capacitor/local-notifications": "^6.0.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5"

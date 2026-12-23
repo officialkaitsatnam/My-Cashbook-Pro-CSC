@@ -787,7 +787,7 @@ var cb83Storage = (function(){
       <!-- FULL PAGE PROFILE SECTION (v29.0.0) -->
       <div id="profilePageSection" style="display:none;">
         <div class="cb78-hero rounded-4 p-3 mb-3">
-          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V111.0.0</span></div>
+          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V112.0.0</span></div>
         </div>
 <div class="cb78-tabs mb-3" role="group" aria-label="Profile sections"><button type="button" data-cb78-tab="account" aria-pressed="true"><i class="fa-solid fa-user"></i><span>Account</span></button><button type="button" data-cb78-tab="business" aria-pressed="false"><i class="fa-solid fa-store"></i><span>Business</span></button><button type="button" data-cb78-tab="security" aria-pressed="false"><i class="fa-solid fa-shield-halved"></i><span>Security</span></button><button type="button" data-cb78-tab="settings" aria-pressed="false"><i class="fa-solid fa-gear"></i><span>Settings</span></button></div><section data-cb78-panel="account">          <div class="col-12">
             <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100">
@@ -857,7 +857,7 @@ var cb83Storage = (function(){
               
             </div>
           </div>
-</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V111.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
+</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V112.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
 
       <!-- FULL PAGE TOOLS SECTION (v29.0.0) -->
       <div id="toolsPageSection" style="display:none;">
@@ -906,7 +906,7 @@ var cb83Storage = (function(){
         </div>
       </div>
 
-      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V111.0.0</span><span id="offlineSyncStatusPill" class="badge bg-secondary-subtle text-secondary">Not checked</span></div>
+      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V112.0.0</span><span id="offlineSyncStatusPill" class="badge bg-secondary-subtle text-secondary">Not checked</span></div>
     </main>
   </div>
 
@@ -2820,7 +2820,7 @@ function toggleSettleUdhaar(id) {
 
 <script id="executive-suite-v16">
 (function() {
-  var APP_VERSION_STR = "V111.0.0";
+  var APP_VERSION_STR = "V112.0.0";
   var PROFILE_CACHE_KEY = "cb_user_profile_v16";
   var BIO_ENABLED_KEY = "cb_biometric_enabled_v15";
   var BIO_CRED_ID_KEY = "cb_biometric_cred_id_v15";
@@ -3433,7 +3433,7 @@ function toggleSettleUdhaar(id) {
       "<h3>My Cashbook Pro — Udhaar Statement (" + (party || "All Parties") + ")</h3>" +
       "<div>Owner: kaitsatnam@gmail.com | Generated: " + new Date().toLocaleString("en-IN") + "</div>" +
       "<table><thead><tr><th>#</th><th>Date & Time</th><th>Party</th><th>Note</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody>" +
-      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V111.0.0</div></body></html>"
+      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V112.0.0</div></body></html>"
     );
     w.document.close();
     w.focus();
@@ -3618,7 +3618,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CASHBOOK_BASELINE_LOCK = Object.freeze({
     version: "27.0.0",
-    label: "V111.0.0",
+    label: "V112.0.0",
     lockedAt: "2026-11-30",
     status: "LOCKED_BASELINE"
   });
@@ -4528,7 +4528,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CB_LOCKED_BASELINE = Object.freeze({
     baseVersion: "v38.0.0",
-    currentVersion: "V111.0.0",
+    currentVersion: "V112.0.0",
     status: "LOCKED_SAFE"
   });
 
@@ -7228,7 +7228,7 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
   window.cbV55ExportJsonBackup = function() {
     var payload = {
       app: "My Cashbook Pro",
-      version: "V111.0.0",
+      version: "V112.0.0",
       exportedAt: new Date().toISOString(),
       upiId: getUpiId58(),
       statementEntries: Array.isArray(window.allEntries) ? window.allEntries : [],
@@ -7806,7 +7806,7 @@ const $=id=>document.getElementById(id), auth=()=>cbGetSavedAuth()?.userId, esc=
 const panel=document.createElement('section');panel.className='card p-3 my-2';panel.innerHTML='<h5>Smart Business</h5><div id="v96Summary" class="small"></div><input id="v96Search" class="form-control my-2" placeholder="Search receipt, customer, mobile, date"><div id="v96Results" style="max-height:280px;overflow:auto"></div><hr><h6>CSC Application Tracker</h6><div class="d-flex gap-2"><button id="v96Add" class="btn btn-outline-primary">New application</button><button id="v96Refresh" class="btn btn-outline-secondary">Refresh</button></div><div id="v96Apps"></div><hr><h6>Announcements & Support</h6><div id="v96News"></div><button id="v96Ticket" class="btn btn-outline-primary">Create support ticket</button><div id="v96Tickets"></div><hr><button id="v96Backup" class="btn btn-outline-primary">Export receipt backup</button><small id="v96Status"></small>';document.querySelector('[data-cb78-panel="settings"]').prepend(panel);
 function api(op,data,cb){const owner=auth();if(!owner)return;callGasJsonp('v96Business',{op,...data},r=>{if(auth()!==owner)return;if(r?.ok)cb(r);else $('v96Status').textContent=r?.error||'Request failed';},()=>{if(auth()===owner)$('v96Status').textContent='Offline: existing receipt storage retained. Try again online.';});}
 function draw(){if(!auth())return;let bills=receipt70Read().bills, q=$('v96Search').value.toLowerCase().trim(), customers=new Set(bills.map(x=>x.fields.cbV63Mobile||x.fields.cbV55RecCust).filter(Boolean));let total=bills.reduce((a,x)=>a+(Number(x.fields.cbV55RecAmt)||0)+(Number(x.fields.cbV63Fee)||0)-(Number(x.fields.cb70Discount)||0),0);$('v96Summary').textContent=`Receipt history: ${bills.length} · Customers (estimated): ${customers.size} · Receipt value: ${money(total)} (not profit)`;let root=$('v96Results');root.replaceChildren();bills.slice().reverse().filter(x=>[x.bill,v94BillLabel(x.bill),x.date,...Object.values(x.fields)].join(' ').toLowerCase().includes(q)).slice(0,50).forEach(x=>{let b=document.createElement('button');b.className='btn btn-sm btn-outline-secondary d-block w-100 text-start my-1';b.textContent=v94BillLabel(x.bill)+' · '+x.fields.cbV55RecCust+' · '+(x.fields.cbV63Mobile||'')+' · '+(x.fields.v92Address||'');b.onclick=()=>{cbV55OpenReceiptModal();cb70Restore(x.bill);};root.append(b);});}
-function refresh(){draw();api('list',{},r=>{ $('v96Status').textContent='Business records loaded';$('v96News').textContent=r.news||'No announcements';$('v96Apps').replaceChildren();r.apps.forEach(x=>{let row=document.createElement('div');row.className='border rounded p-2 my-1';let t=document.createElement('div');t.textContent=x.name+' · '+x.service+' · '+x.ref;let s=document.createElement('select');s.className='form-select form-select-sm';['Pending','Under Process','Completed','Rejected'].forEach(v=>s.add(new Option(v,v)));s.value=x.status;s.onchange=()=>api('status',{id:x.id,status:s.value},refresh);row.append(t,s);$('v96Apps').append(row);});$('v96Tickets').textContent=r.tickets.map(x=>x.message+' — '+x.status).join('\n');});}
+function refresh(){draw();api('list',{},r=>{ $('v96Status').textContent='Business records loaded';$('v96News').textContent=r.news||'No announcements';$('v96Apps').replaceChildren();r.apps.forEach(x=>{let row=document.createElement('div');row.className='border rounded p-2 my-1';let t=document.createElement('div');t.textContent=x.name+' · '+x.service+' · '+x.ref;let s=document.createElement('select');s.className='form-select form-select-sm';['Pending','Under Process','Completed','Rejected','Delivered'].forEach(v=>s.add(new Option(v,v)));s.value=x.status;s.onchange=()=>api('status',{id:x.id,status:s.value},refresh);row.append(t,s);$('v96Apps').append(row);});$('v96Tickets').textContent=r.tickets.map(x=>x.message+' — '+x.status).join('\n');});}
 $('v96Search').oninput=draw;$('v96Refresh').onclick=refresh;$('v96Add').onclick=()=>{let name=prompt('Customer name');if(!name)return;let service=prompt('Service name');if(!service)return;let ref=prompt('Application reference (optional)');if(ref===null)return;api('add',{name,service,ref,id:crypto.randomUUID()},refresh);};$('v96Ticket').onclick=()=>{let message=prompt('Describe your issue');if(message)api('ticket',{message,id:crypto.randomUUID()},refresh);};$('v96Backup').onclick=()=>cb70Backup();let old=window.cbRenderFullProfilePage;window.cbRenderFullProfilePage=function(){old.apply(this,arguments);draw();};let admin=window.v89AdminRender;window.v89AdminRender=function(p,r){admin(p,r);let b=document.createElement('button');b.className='btn btn-outline-primary my-2';b.textContent='Publish announcement';b.onclick=()=>{let news=prompt('Announcement for all users');if(news!==null&&confirm('Publish announcement?'))api('news',{news},refresh);};p.append(b);let t=document.createElement('button');t.className='btn btn-outline-primary my-2';t.textContent='Support inbox';t.onclick=()=>api('inbox',{},r=>{let box=document.createElement('div');r.tickets.forEach(x=>{let row=document.createElement('div');row.textContent=x.owner+' · '+x.message+' · '+x.status;let b=document.createElement('button');b.textContent='Close ticket';b.onclick=()=>api('close',{id:x.id},()=>{b.disabled=true;row.append(' · Closed');});row.append(b);box.append(row);});p.append(box);});p.append(t);};
 })();
 </script><script id="v97-tools">(function(){
@@ -8101,7 +8101,7 @@ head.append(intro,online);home.prepend(head);
 function net(){online.textContent=navigator.onLine?'Internet connected':'Offline';online.dataset.offline=String(!navigator.onLine);}
 window.addEventListener('online',net);window.addEventListener('offline',net);net();
 document.querySelector('.brand-title-gold').textContent='My Cashbook Pro';
-document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V111';
+document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V112';
 document.querySelector('.side-wallet-logo').after(node('div','v102-side-name','My Cashbook Pro'));
 document.querySelector('.side-rail>div:first-child').append(node('div','v102-shortcuts','Alt + H  Home\nAlt + C  Credit\nAlt + D  Debit\nAlt + S  Statement\nAlt + R  Receipt'));
 let kids=Array.from(home.children),actionHeading=kids.find(e=>e.tagName==='H2'),actionGrid=actionHeading.nextElementSibling;
@@ -8516,7 +8516,7 @@ html[data-platform=android] body.dark-mode :is(#newEntryModal,#editModal,#cbV55R
 if(document.documentElement.dataset.platform!=='android')return;
 const $=id=>document.getElementById(id);
 // Keep existing DOM nodes, inline handlers, filters, and native print path.
-const title=document.querySelector('.brand-subtitle-italic');if(title)title.textContent='V111';
+const title=document.querySelector('.brand-subtitle-italic');if(title)title.textContent='V112';
 const dock=document.querySelector('.mobile-dock');
 const plus=dock.querySelector('button[onclick*="openNewEntryModal"]');
 if(plus){plus.classList.add('v104-add-entry');plus.setAttribute('aria-label','Add credit entry');plus.title='Add credit entry';const label=document.createElement('span');label.textContent='Add';plus.append(label);}
@@ -8948,7 +8948,7 @@ const config=n('div',null,'v107-panel'),setup=n('details'),setupBody=n('div',nul
 const keyState=n('span','Not checked','v107-small'),keyText=n('code','','v107-secret'),keyTip=n('div','','v107-small');
 const keyCreate=b('Create / rotate private key',()=>createKey()),keyRevoke=b('Disconnect Gmail',()=>revokeKey(),'btn btn-outline-danger');
 const keyRow=n('div',null,'v107-row');const copyKey=b('Copy key',async()=>{try{if(!allowed()||!keyText.textContent)return;await navigator.clipboard.writeText(keyText.textContent);say('Private key copied. Keep it secret.');}catch(e){say('Select and copy the displayed key manually.');}},'btn btn-outline-secondary');keyRow.append(keyCreate,keyRevoke,copyKey);
-setupBody.append(keyState,n('div','Gmail runs in your own private Apps Script every 15 minutes. Follow V111-UPDATE-GUIDE.md. Do not share the key or paste it in GitHub.','v107-small'),keyRow,keyText,keyTip);
+setupBody.append(keyState,n('div','Gmail runs in your own private Apps Script every 15 minutes. Follow V112-UPDATE-GUIDE.md. Do not share the key or paste it in GitHub.','v107-small'),keyRow,keyText,keyTip);
 config.append(n('h3','Import bank alerts'),setup,n('div','Privacy-first mode: Gmail imports are scheduled after setup. For SMS, select and Share a bank message to My Cashbook Pro where your messaging app supports sharing, or copy and paste it below. This app does not read your phone inbox. All detected entries require your review.','v107-small'));
 const manual=n('details'),manualBody=n('div',null,'v107-stack'),bankInput=n('input',null,'form-control'),dateInput=n('input',null,'form-control'),bodyInput=n('textarea',null,'form-control');
 bankInput.placeholder='Bank label (same as source settings)';bankInput.maxLength=30;bankInput.setAttribute('aria-label','Bank label');dateInput.type='date';dateInput.setAttribute('aria-label','Alert date');bodyInput.placeholder='Paste a bank debit or credit alert (no OTP)';bodyInput.setAttribute('aria-label','Bank alert text');bodyInput.maxLength=6000;
@@ -9062,7 +9062,7 @@ function open(){
  clearDialog();openedContext=context();dateInput.value=fmtDate();view.value='pending';dirFilter.value='';setup.open=false;manual.open=false;dialog.showModal();refreshInbox();
 }
 window.v107OpenBankSync=open;
-function sharedReady(){return allowed()&&!document.querySelector('.modal.show')&&(!dialog.open||(!bodyInput.value&&!busy&&!syncBusy))&&!document.getElementById('v111AccountsDialog')?.open;}
+function sharedReady(){return allowed()&&!document.querySelector('.modal.show')&&(!dialog.open||(!bodyInput.value&&!busy&&!syncBusy))&&!document.getElementById('v111AccountsDialog')?.open&&!document.getElementById('v112Dialog')?.open;}
 window.v111BankShareReady=sharedReady;
 window.v111OfferSharedAlert=function(raw){
  if(!sharedReady()||typeof raw!=='string'||!raw.trim()||raw.length>6000)return false;
@@ -9280,6 +9280,307 @@ for(const id of ['cbLoginGateOverlay','pinLockOverlay'])if($(id))new MutationObs
 new MutationObserver(guard).observe(document.body,{attributes:true,attributeFilter:['class']});
 document.addEventListener('visibilitychange',guard);window.addEventListener('offline',()=>{if(dialog.open){ready=false;enabled();say('Offline — reconnect and refresh before saving.');}});
 setInterval(guard,2000);
+})();
+</script>
+<style id="v112-screen">
+@media screen {
+ #v112Dialog {width:min(820px,calc(100% - 18px));max-height:calc(100dvh - 26px);border:1px solid var(--v102-line,#cbd5e1);border-radius:16px;padding:0;background:var(--v102-surface,#fff);color:var(--v102-ink,#19314a);overflow:auto}
+ #v112Dialog::backdrop {background:#142b477b}
+ #v112Dialog .v112-header {position:sticky;top:0;background:#174b82;color:white;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:11px;gap:8px}
+ #v112Dialog h2 {font-size:1.12rem;margin:0}
+ #v112Dialog h3 {font-size:1rem;margin:0 0 6px}
+ #v112Dialog .v112-body {padding:12px;display:grid;gap:10px}
+ #v112Dialog .v112-box {border:1px solid var(--v102-line,#dce5ef);border-radius:12px;padding:11px;display:grid;gap:8px;min-width:0}
+ #v112Dialog .v112-row {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ #v112Dialog .v112-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+ #v112Dialog label {display:grid;gap:4px;font-size:.82rem;font-weight:600;min-width:0}
+ #v112Dialog .v112-item {border:1px solid var(--v102-line,#dce5ef);border-radius:8px;padding:8px;display:grid;gap:4px;overflow-wrap:anywhere}
+ #v112Dialog .v112-small {font-size:.78rem;color:var(--v102-muted,#62768a);overflow-wrap:anywhere}
+ #v112Dialog .v112-value {font-size:1.2rem;font-weight:800}
+ #v112Dialog .v112-list {display:grid;gap:6px;max-height:360px;overflow:auto}
+ #v112Dialog .btn {white-space:normal;min-height:36px}
+ #v112Dialog textarea {min-height:90px}
+ .v112-more {margin:8px 0}.v112-more>summary{font-weight:700;padding:8px;cursor:pointer;color:var(--v102-accent,#174b82)}
+ .v112-more .cb64-grid {padding-top:6px}
+ #dockLogoutBtn {display:none!important}
+ html[data-platform=android] .mobile-dock {grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+</style>
+<script id="v112-capture-core">
+function v112MoneyText(raw){
+ const s=String(raw||'').trim().replace(/[०-९]/g,c=>String('०१२३४५६७८९'.indexOf(c)));
+ if(!/^-?\d{1,9}(?:\.\d{1,2})?$/.test(s))throw Error('Enter a rupee amount with up to two decimals');
+ const p=Math.round(Number(s)*100);if(!Number.isSafeInteger(p)||Math.abs(p)>10000000000)throw Error('Amount out of range');return p;
+}
+function v112CaptureSuggestion(raw,kind){
+ let s=String(raw||'').replace(/[०-९]/g,c=>String('०१२३४५६७८९'.indexOf(c))).slice(0,12000);
+ // For a bill require one explicit grand/amount/NET total. Never take tax, date, account or item price by guessing.
+ let matches=kind==='bill'?[...s.matchAll(/(?:^|\n)\s*(?:grand\s+total|net\s+(?:amount|total)|amount\s+(?:payable|due)|total\s+amount|total\s+payable|total)\s*[:=]?\s*(?:₹|Rs\.?|INR)?\s*(\d+(?:,\d+)*(?:\.\d{1,2})?)\s*(?:₹|Rs\.?|INR)?\s*$/gim)]:[...s.matchAll(/(?:₹\s*|\b(?:Rs\.?|INR)\s*)(\d+(?:,\d+)*(?:\.\d{1,2})?)|\b(\d+(?:,\d+)*(?:\.\d{1,2})?)\s*(?:rupees?|rupaye|rs\.?|रुपये|रुपए|रुपया)(?=\s|$|[.!?,])/gi)];
+ let amounts=matches.map(m=>m[1]||m[2]||'');let values=amounts.filter(x=>/^(?:\d+|\d{1,3}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(x)).map(x=>x.replace(/,/g,''));
+ let amount='';if(values.length&&values.length===amounts.length&&new Set(values).size===1){try{if(v112MoneyText(values[0])>0)amount=values[0];}catch(e){}}
+ let credit=/\b(?:received|credit(?:ed)?|income|salary|aaye|mile)\b|(?:मिले|जमा|आय|आए|प्राप्त)/i.test(s),debit=/\b(?:paid|spent|expense|debit(?:ed)?|kharch|diye)\b|(?:खर्च|दिए|भुगतान|डेबिट)/i.test(s);
+ return {amount,direction:kind==='bill'?'DEBIT':credit===debit?'':credit?'CREDIT':'DEBIT'};
+}
+</script>
+<script id="v112-smart-ui">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),n=(tag,t,c)=>{let e=document.createElement(tag);if(t!=null)e.textContent=t;if(c)e.className=c;return e;};
+const btn=(t,fn,c='btn btn-outline-primary')=>{let b=n('button',t,c);b.type='button';b.onclick=()=>Promise.resolve().then(fn).catch(e=>say(e.message));return b;};
+const identity=()=>window.v106ReceiptContext?.()||'';
+const allowed=()=>!!identity()&&!document.hidden&&!document.body.classList.contains('cb-v56-privacy-blur')&&['cbLoginGateOverlay','pinLockOverlay'].every(id=>!$(id)||getComputedStyle($(id)).display==='none');
+const money=p=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(Number(p||0)/100);
+const today=()=>{const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{});return d.year+'-'+d.month+'-'+d.day;};
+const dialog=n('dialog',null,'no-print');dialog.id='v112Dialog';dialog.setAttribute('aria-label','Smart Business & Accounting');
+const head=n('div',null,'v112-header'),title=n('h2','Smart Business & Accounting');head.append(title,btn('Close',()=>dialog.close(),'btn btn-light btn-sm'));
+const body=n('div',null,'v112-body'),status=n('div','','v112-small'),nav=n('select',null,'form-select'),month=n('input',null,'form-control'),content=n('div');month.type='month';status.setAttribute('role','status');
+const tabs=[['overview','Overview & budgets'],['accounts','Account links & transfers'],['udhaar','Partial Udhaar & due dates'],['recurring','Recurring entries'],['customers','CSC customers & work'],['dayend','Day-End & reports'],['capture','Bill scan / voice'],['history','Recycle Bin & audit'],['reminders','Smart reminders'],['backup','Backup & recovery'],['admin','System status']];
+function options(el,arr){el.replaceChildren();for(const [v,t] of arr){const o=n('option',t);o.value=v;el.append(o);}}
+options(nav,tabs);nav.setAttribute('aria-label','Smart feature');month.setAttribute('aria-label','Accounting month');
+const refresh=btn('Refresh',()=>refreshTab());body.append(nav,month,status,refresh,content);dialog.append(head,body);document.body.append(dialog);
+const field=(label,el)=>{let x=n('label',label);x.append(el);return x;};
+const input=(type='text',ph='')=>{let x=n('input',null,'form-control');x.type=type;x.placeholder=ph;return x;};
+const select=arr=>{let x=n('select',null,'form-select');options(x,arr);return x;};
+const box=(label,...children)=>{let e=n('div',null,'v112-box');e.append(n('h3',label),...children);return e;};
+const row=(...children)=>{let e=n('div',null,'v112-row');e.append(...children);return e;};
+const list=()=>n('div',null,'v112-list'),small=t=>n('div',t,'v112-small');
+const line=(...children)=>{let e=n('div',null,'v112-item');e.append(...children);return e;};
+const dateField=()=>{let x=input('date');x.value=today();return x;};
+const amountField=(ph='0.00')=>{let x=input('text',ph);x.inputMode='decimal';return x;};
+let owner='',epoch=0,busy=false,seq=0,data=null,report=null,attempts=new Map(),captureToken=0;
+function live(who,e){return dialog.open&&identity()===who&&owner===who&&epoch===e&&allowed();}
+function say(t){if(dialog.open)status.textContent=String(t||'');}
+function rpc(action,p,timeout=45000){
+ const who=owner,e=epoch;return new Promise((resolve,reject)=>{
+  if(!live(who,e)||!navigator.onLine){reject(Error('Unlock and connect to internet'));return;}
+  const t=setTimeout(()=>reject(Error('Request timed out. Refresh and retry; do not submit another entry.')),timeout+1000);
+  callGasJsonp(action,p,r=>{clearTimeout(t);if(!live(who,e))return reject(Error('Account or view changed'));resolve(r);},()=>{clearTimeout(t);reject(Error('Connection failed. Refresh before retrying.'));},timeout);
+ });
+}
+function ok(r){if(!r?.ok)throw Error(r?.error||'Update the main Code.gs to V112');return r;}
+const smart=p=>rpc('v112Smart',p);
+function setBusy(v){busy=v;nav.disabled=month.disabled=refresh.disabled=v;content.querySelectorAll('button').forEach(b=>b.disabled=v);}
+async function mutate(p,question,after){
+ if(busy||!live(owner,epoch))return;if(!confirm(question))return;
+ const who=owner,e=epoch,k=JSON.stringify(p);let id=p.id||attempts.get(k);if(!id){if(!crypto?.randomUUID)throw Error('Update browser/WebView');id='S112-'+crypto.randomUUID();attempts.set(k,id);}
+ setBusy(true);say('Saving…');
+ try{
+  let r=await smart({...p,id});
+  if(r?.code==='POSSIBLE_DUPLICATE'){if(!confirm('Possible duplicate. Continue only for a distinct payment.')){say('Not saved.');return;}r=await smart({...p,id,confirmDistinct:true});}
+  ok(r);if(!live(who,e))return;attempts.delete(k);say('Confirmed.');
+  if(after)await after(r);else await refreshTab(true);
+ }catch(err){if(live(who,e))say('Not confirmed — refresh and retry original details. '+err.message);}
+ finally{if(live(who,e))setBusy(false);}
+}
+async function refreshTab(internal=false){
+ if((busy&&!internal)||!live(owner,epoch))return;
+ const who=owner,e=epoch,job=++seq,tab=nav.value,m=month.value;
+ if(!/^20\d{2}-\d{2}$/.test(m)){say('Choose an accounting month');return;}
+ if(!internal)setBusy(true);captureToken++;content.replaceChildren();say('Loading '+tabs.find(x=>x[0]===tab)?.[1]+'…');
+ try{
+  // Capture and system status do not read the financial register.
+  if(!['capture','admin','customers'].includes(tab))data=ok(await smart({op:'list',month:m}));
+  if(['overview','accounts','dayend'].includes(tab))report=ok(await smart({op:'report',month:m}));
+  if(!live(who,e)||job!==seq)return;
+  if(tab==='overview')overview();
+  if(tab==='accounts')accounts();
+  if(tab==='udhaar')await udhaar(who,e,job);
+  if(tab==='recurring')recurring();
+  if(tab==='customers')await customers(who,e,job);
+  if(tab==='dayend')dayend();
+  if(tab==='capture')capture();
+  if(tab==='history')history();
+  if(tab==='reminders')reminders();
+  if(tab==='backup')backup();
+  if(tab==='admin')systemStatus();
+  if(live(who,e)&&job===seq)say('Ready');
+ }catch(err){if(live(who,e)&&job===seq){content.replaceChildren(small('Unable to load. Refresh or update the main backend.'));say(err.message);}}
+ finally{if(live(who,e)&&job===seq&&!internal)setBusy(false);}
+}
+function valueCard(label,val,extra){return line(small(label),n('strong',val,'v112-value'),extra?small(extra):n('span',''));}
+function overview(){
+ const r=report.report,grid=n('div',null,'v112-grid');grid.append(valueCard('Income excluding opening',money(r.credit)),valueCard('Expenses',money(r.debit)),valueCard('Net cash flow',money(r.net)),valueCard('Opening',money(r.opening)));
+ const scopes=n('div',null,'v112-grid');for(const [label,k] of [['Business','business'],['Personal','personal'],['Unclassified','unclassified']])scopes.append(valueCard(label,money(r[k].credit-r[k].debit),'Credit '+money(r[k].credit)+' / Debit '+money(r[k].debit)));
+ const cat=input('text','Category name exactly as in Statement'),limit=amountField(),budgets=list();
+ for(const b of data.budgets){let spent=r.categories[b.category]?.debit||0,remaining=b.paise-spent;budgets.append(line(n('strong',b.category),small(money(spent)+' spent of '+money(b.paise)),n('span',remaining<0?'Over budget by '+money(-remaining):money(remaining)+' left',remaining<0?'text-danger':'text-success')));}
+ if(!data.budgets.length)budgets.append(small('No category limits set for this month.'));
+ const cats=list();Object.entries(r.categories).sort((a,b)=>b[1].credit-a[1].credit).slice(0,30).forEach(([k,x])=>cats.append(line(n('strong',k),small('Credit '+money(x.credit)+' · Debit '+money(x.debit)+' · '+x.count+' entries'))));
+ const search=input('search','Description, category, amount or date'),dir=select([['all','All'],['CREDIT','Credit'],['DEBIT','Debit']]),min=amountField('Minimum (optional)'),from=input('date'),to=input('date'),results=list();
+ function draw(){results.replaceChildren();const q=search.value.toLowerCase().trim();let lower=0;try{if(min.value)lower=v112MoneyText(min.value);}catch(e){results.append(small(e.message));return;}
+ const rows=report.entries.filter(x=>(!q||[x.description,x.category,x.date,x.credit,x.debit].join(' ').toLowerCase().includes(q))&&(!from.value||x.rawDate>=from.value)&&(!to.value||x.rawDate<=to.value)&&(dir.value==='all'||(dir.value==='CREDIT'?x.credit>0:x.debit>0))&&Math.max(x.credit,x.debit)*100>=lower);
+ results.append(small(rows.length+' matches · showing up to 100'));rows.slice(0,100).forEach(x=>results.append(line(n('strong',x.description),small(x.rawDate+' · '+x.category),n('span',x.credit?'+'+money(x.credit*100):'−'+money(x.debit*100)))));}
+ for(const x of [search,dir,min,from,to])x.oninput=draw;draw();
+ content.append(box('Selected month',grid,small('Cash flow, not accounting profit.')),box('Personal / Business summary',scopes,small('Use categories beginning “Personal - ” or “Business - ” to classify entries; existing categories remain unclassified.')),box('Budget limits',budgets,field('Category',cat),field('Monthly limit ₹',limit),btn('Save budget',()=>mutate({op:'budget',month:month.value,category:cat.value,paise:v112MoneyText(limit.value)},'Save category budget?'))),box('Category activity',cats),box('Advanced ledger search',search,row(dir,min),row(field('From',from),field('To',to)),results));
+}
+function accounts(){
+ const ac=data.accounts,grid=n('div',null,'v112-grid');for(const a of ac)grid.append(valueCard(a.name,money(a.combinedTracked),'Register '+money(a.balance)+' + linked net '+money(a.linkedNet)+' · '+a.linkedCount+' entries'));
+ if(!ac.length)grid.append(small('Create opening balances in Accounts / Transfer first.'));
+ const aSel=select([['','Select account'],...ac.map(a=>[a.id,a.name])]),eligible=report.entries.filter(e=>e.v112Key&&!/opening balance/i.test(e.category)&&!data.links.some(l=>l.month===month.value&&l.key===e.v112Key)),entry=select([['','Select ledger entry'],...eligible.slice(0,500).map((e,i)=>[String(i),e.rawDate+' · '+e.description+' · '+money((e.credit-e.debit)*100)])]);
+ const linkList=list();data.links.filter(l=>l.month===month.value).slice(0,100).forEach(l=>linkList.append(line(n('strong',l.description||l.month),small(ac.find(a=>a.id===l.account)?.name||'Missing account'),btn('Unlink',()=>mutate({op:'unlink',month:l.month,key:l.key},'Remove account assignment? Main Statement is unchanged.')))));
+ const warnings=data.linkReview.length?small(data.linkReview.length+' link(s) need review: edited or missing entry. Excluded from tracked balance.'):small('All assigned entries found.');
+ const transfers=select([['','Select transfer'],...data.transfers.map(t=>[t.id,t.date+' · '+(ac.find(a=>a.id===t.from)?.name||'?')+' → '+(ac.find(a=>a.id===t.to)?.name||'?')+' · '+money(t.paise)])]),choices=list();let picks=[];
+ function suggestions(){choices.replaceChildren();picks=[];let t=data.transfers.find(z=>z.id===transfers.value);if(!t)return;
+  const matches=data.alerts.filter(a=>{let a1=ac.find(x=>x.id===(a.direction==='CREDIT'?t.to:t.from));return a1&&a1.kind==='bank'&&a1.bank===a.bank&&a1.last4===a.last4&&a.date===t.date&&a.paise===t.paise;});
+  if(!matches.length)choices.append(small('No exact pending alert candidates. Refresh after Gmail import.'));
+  for(const a of matches){let cb=n('input');cb.type='checkbox';cb.onchange=()=>{picks=cb.checked?[...picks,a.id]:picks.filter(i=>i!==a.id);};choices.append(row(cb,n('span',a.bank+' •'+a.last4+' '+a.direction+' '+money(a.paise)+(a.refEnd?' · Ref '+a.refEnd:''))));}
+ }
+ transfers.onchange=suggestions;
+ content.append(box('Tracked accounts',grid,small('Opening + V111 register movements + explicitly assigned ledger entries. Not a live bank balance. Avoid linking transactions already included in your opening or adjustments.')),box('Assign Main Statement entry',field('Account',aSel),field('Unassigned selected-month entry',entry),btn('Link to account',()=>{const e=eligible[Number(entry.value)];if(!aSel.value||!entry.value||!e)throw Error('Choose an account and entry');return mutate({op:'link',month:month.value,key:e.v112Key,rowIndex:e.rowIndex,account:aSel.value},'Assign this entry to the tracked account? Confirm it is not already in your register.');}),warnings,linkList),box('Match internal transfer alerts',small('Only exact date, amount, bank label and masked account matches. Select only verified alerts for your own transfer. No new income or expense will be posted.'),transfers,choices,btn('Mark selected alerts as transfer',()=>{if(!transfers.value||!picks.length)throw Error('Select transfer and matching alerts');return mutate({op:'transferMatch',transfer:transfers.value,alerts:picks},'Confirm these alerts are this internal transfer? They will not post to Main Statement.');})),box('CSV reconciliation',small('The existing reconciliation tool compares Bank/UPI CSV files with the current Statement, flags ambiguous and missing entries, and never silently imports.'),btn('Open CSV reconciliation',()=>{dialog.close();switchView('TOOLS','navToolsBtn');setTimeout(()=>$('v103Reconcile')?.scrollIntoView({behavior:'smooth'}),100);})));
+}
+async function udhaar(who,e,job){
+ const r=ok(await rpc('getUdhaarEntries',{monthKey:''}));if(!live(who,e)||job!==seq)return;
+ const entries=r.entries.filter(x=>!x.settled),sel=select([['','Choose pending Udhaar'],...entries.map(x=>[x.id,x.party+' · '+x.type+' '+money(Math.round(x.amount*100))])]),amt=amountField(),dt=dateField(),due=dateField(),hist=list(),dues=list();
+ for(const d of data.due){const x=entries.find(a=>a.id===d.udhaarId);if(x)dues.append(line(n('strong',x.party+' · '+money(x.amount*100)),small('Due '+d.date+(d.date<today()?' · Overdue':''))));}
+ for(const p of data.partials){const el=line(n('strong',p.party+' · '+money(p.paise)),small(p.date+' · '+p.direction+' · '+p.status+' · remaining after payment '+money(p.remaining)));if(p.status!=='done')el.append(btn('Retry unconfirmed payment',()=>mutate({op:'partial',id:p.id,date:p.date,paise:p.paise,udhaarId:p.udhaarId},'Retry the same payment request?')));hist.append(el);}
+ content.append(box('Record partial payment',small('For a part payment, only the paid amount enters Main Statement. Remaining Udhaar stays pending. Use the existing Settle action for the final remaining balance. Edit/delete of a partially paid record is protected.'),field('Udhaar entry',sel),field('Payment date',dt),field('Amount paid ₹',amt),btn('Record partial payment',()=>{if(!sel.value)throw Error('Choose Udhaar');return mutate({op:'partial',udhaarId:sel.value,date:dt.value,paise:v112MoneyText(amt.value)},'Record actual partial payment? Check it was not already entered.',()=>{loadData(true);syncUdhaarFromCloud(true);return refreshTab(true);});})),box('Due dates',field('Due date for selected Udhaar',due),btn('Save due date',()=>{if(!sel.value)throw Error('Choose Udhaar above');return mutate({op:'due',udhaarId:sel.value,date:due.value},'Save reminder date?');}),dues),box('Partial payment history',hist));
+}
+function recurring(){
+ const name=input('text','e.g. Shop rent'),cat=input('text','Category'),dir=select([['DEBIT','Expense'],['CREDIT','Income']]),mode=select([['Cash','Cash'],['Bank','Bank'],['UPI','UPI']]),amt=amountField(),day=input('number','1–31'),start=dateField(),items=list();day.min=1;day.max=31;day.value='1';
+ for(const d of data.rules){const el=line(n('strong',d.name+' · '+money(d.paise)),small(d.date+' · '+d.direction+' · '+(d.posted?'Posted':d.due?'Due draft':'Not yet due')));
+ if(d.due&&!d.posted)el.append(btn('Review & post draft',()=>mutate({op:'recurringPost',rule:d.id,month:month.value},'Confirm this actual monthly transaction has occurred and is not already in Statement?',()=>{loadData(true);return refreshTab(true);})));
+ el.append(btn('Pause future drafts',()=>mutate({op:'pause',rule:d.id},'Pause this recurring rule? Existing entries remain.')));items.append(el);}
+ content.append(box('Monthly schedules',small('Due dates generate drafts automatically when reviewing the selected month. No unverified scheduled payments are posted in the background.'),items,field('Description',name),field('Category',cat),row(dir,mode),field('Amount ₹',amt),field('Day of month',day),field('Start date',start),btn('Create recurring rule',()=>mutate({op:'rule',name:name.value,category:cat.value,direction:dir.value,mode:mode.value,paise:v112MoneyText(amt.value),day:Number(day.value),start:start.value},'Save monthly entry rule?'))));
+}
+async function customers(who,e,job){
+ const r=ok(await rpc('v96Business',{op:'list'}));if(!live(who,e)||job!==seq)return;
+ const search=input('search','Filter by customer, mobile, service or reference'),statusFilter=select([['','All statuses'],['Pending','Pending'],['Under Process','In Progress'],['Completed','Completed'],['Delivered','Delivered'],['Rejected','Rejected']]),work=list(),name=input('text','Customer name'),mobile=input('tel','10 digit mobile (optional)'),service=input('text','Service'),ref=input('text','Reference (optional)'),due=dateField(),gov=amountField(),fee=amountField(),note=input('text','Note');
+ let active=false;
+ async function workAction(op,p){if(busy||active||!live(who,e))return;active=true;setBusy(true);try{ok(await rpc('v96Business',{op,...p}));await refreshTab(true);}finally{active=false;if(live(who,e))setBusy(false);}}
+ function draw(){work.replaceChildren();const q=search.value.toLowerCase().trim();
+ let apps=r.apps.filter(x=>(!q||[x.name,x.service,x.mobile,x.ref].join(' ').toLowerCase().includes(q))&&(!statusFilter.value||x.status===statusFilter.value));
+ let g=apps.reduce((a,x)=>a+Number(x.govFee||0),0),f=apps.reduce((a,x)=>a+Number(x.serviceFee||0),0);work.append(small(apps.length+' jobs · recorded govt fees '+money(g)+' · quoted service fees '+money(f)+' (not payment or profit)'));
+ for(const x of apps.slice().reverse().slice(0,100)){let st=select([['Pending','Pending'],['Under Process','In Progress'],['Completed','Completed'],['Delivered','Delivered'],['Rejected','Rejected']]);st.value=x.status;let el=line(n('strong',x.name+' · '+x.service),small([x.mobile,x.ref,x.due?'Due '+x.due:'',x.note].filter(Boolean).join(' · ')),small('Govt fee '+money(x.govFee||0)+' · service '+money(x.serviceFee||0)),st,btn('Update status',()=>{if(confirm('Change work status to '+st.value+'?'))return workAction('status',{id:x.id,status:st.value});}));work.append(el);}
+ }
+ search.oninput=statusFilter.onchange=draw;draw();
+ let pendingId=null,pendingFingerprint='';
+ const save=btn('Save CSC work',()=>{const p={name:name.value,service:service.value,ref:ref.value,mobile:mobile.value,due:due.value,govFee:v112MoneyText(gov.value||'0'),serviceFee:v112MoneyText(fee.value||'0'),note:note.value};if(!p.name.trim()||!p.service.trim())throw Error('Name and service required');let fp=JSON.stringify(p);if(pendingId&&pendingFingerprint!==fp)throw Error('Retry the previous work details first');if(!pendingId){pendingId=crypto.randomUUID();pendingFingerprint=fp;}if(confirm('Save work details? This does not record a payment.'))return workAction('add',{...p,id:pendingId});});
+ content.append(box('Existing CSC application tracker',search,statusFilter,work),box('New CSC work',field('Customer',name),field('Mobile',mobile),field('Service',service),field('Reference',ref),field('Delivery / due date',due),field('Government fee ₹',gov),field('Service fee ₹',fee),field('Note',note),save),box('Customer receipts',small('Use existing customer history to find old receipts by mobile number. Original receipt print templates are unchanged.'),btn('Open customer receipt history',()=>{dialog.close();window.cb71Open('customers');}),btn('Open receipt reports',()=>{dialog.close();window.cb71Open('reports');})));
+}
+function dayend(){
+ const r=report.report,dt=dateField(),opening=amountField('Opening cash'),counted=amountField('Cash counted'),calc=n('div','','v112-small');
+ function draw(){const d=r.days[dt.value]||{cashCredit:0,cashDebit:0};try{let exp=v112MoneyText(opening.value||'0')+d.cashCredit-d.cashDebit;calc.textContent='Tagged cash in '+money(d.cashCredit)+' · cash out '+money(d.cashDebit)+' · expected '+money(exp)+' · difference '+money(v112MoneyText(counted.value||'0')-exp);}catch(e){calc.textContent=e.message;}}
+ dt.value=month.value===today().slice(0,7)?today():month.value+'-01';dt.oninput=opening.oninput=counted.oninput=draw;draw();
+ const dayRows=list(),weeks=new Map();for(const [d,x] of Object.entries(r.days).sort((a,b)=>a[0].localeCompare(b[0]))){dayRows.append(line(n('strong',d),small('Credit '+money(x.credit)+' · Debit '+money(x.debit)+' · Cash '+money(x.cashCredit-x.cashDebit))));const week=Math.floor((Number(d.slice(-2))-1)/7)+1,k=weeks.get(week)||{credit:0,debit:0};k.credit+=x.credit;k.debit+=x.debit;weeks.set(week,k);}
+ const weekly=list();for(const [w,x] of weeks)weekly.append(line(n('strong','Days '+((w-1)*7+1)+'–'+Math.min(w*7,new Date(Number(month.value.slice(0,4)),Number(month.value.slice(5)),0).getDate())),small('Credit '+money(x.credit)+' / Debit '+money(x.debit))));
+ const yearly=list();
+ content.append(box('Day-End cash reconciliation',small('Counts explicit [Cash] entries only. Opening cash is entered by you. Missing tags, cash transfers and partial settlements may need manual reconciliation.'),field('Date',dt),field('Opening cash ₹',opening),field('Physical cash count ₹',counted),calc,btn('Save cash check',()=>{if(dt.value.slice(0,7)!==month.value)throw Error('Select the same month');if(!opening.value||!counted.value)throw Error('Enter opening and counted cash');return mutate({op:'dayend',date:dt.value,opening:v112MoneyText(opening.value),counted:v112MoneyText(counted.value)},'Save Day-End comparison? No ledger adjustment is created.');})),box('Daily report',dayRows),box('Weekly report (within month)',weekly),box('Annual cash flow',btn('Load '+month.value.slice(0,4)+' report',async()=>{if(busy)return;setBusy(true);try{let x=ok(await smart({op:'yearReport',year:month.value.slice(0,4)}));yearly.replaceChildren();let c=0,d=0;for(const a of x.months){c+=a.report.credit;d+=a.report.debit;yearly.append(line(n('strong',a.month),small(money(a.report.credit)+' credit / '+money(a.report.debit)+' debit')));}yearly.prepend(n('strong','Yearly net '+money(c-d)));}finally{if(dialog.open)setBusy(false);}}),yearly));
+}
+function history(){
+ const rows=list();
+ for(const x of data.history){
+  const title=x.type==='delete'?'Deleted entry':x.type==='edit'?'Edit history':x.type==='dayend'?'Day-End cash check':'Recurring posting';
+  const el=line(n('strong',title+' · '+(x.month||x.date||'')),small(x.type==='dayend'?'Expected '+money(x.expected)+' · counted '+money(x.counted)+' · difference '+money(x.difference):x.values?String(x.values[2]||'')+' · '+money((Number(x.values[3]||0)-Number(x.values[4]||0))*100):String(x.status||'')),small(new Date(x.at).toLocaleString('en-IN')+' · '+(x.status||'saved')));
+  if(x.type==='edit'&&x.change)el.append(small('After: '+x.change.description+' · '+money(x.change.credit-x.change.debit)));
+  if(x.type==='delete'&&['done','restoring'].includes(x.status))el.append(btn('Restore entry',()=>mutate({op:'restore',archive:x.id},'Restore this entry only once? Its original monthly balance will be recalculated.',()=>{loadData(true);return refreshTab(true);})));
+  if(x.type==='delete'&&x.status==='pending')el.append(btn('Retry deletion',()=>mutate({op:'delete',id:x.id,month:x.month,key:x.key,rowIndex:x.rowIndex},'Retry original archived deletion?')));
+  if(x.type==='edit'&&x.status==='pending')el.append(small('Unconfirmed edit. Check Statement before attempting another change.'));
+  rows.append(el);
+ }
+ if(!data.history.length)rows.append(small('No V112 archived changes yet.'));
+ content.append(box('Recoverable changes',small('V112 deletions and edits only. Protected settled, bank and receipt entries must be handled in their original workflows. Historical months with later carry-forward are protected.'),rows));
+}
+
+const notifications=()=>window.Capacitor?.Plugins?.LocalNotifications;
+async function clearSmartNotices(ref){
+ const p=notifications();if(!p?.getPending)return;
+ try{const r=await p.getPending(),found=(r.notifications||[]).filter(x=>x.extra?.tag==='cashbook-v112'&&(!ref||x.extra.ref===ref));if(found.length)await p.cancel({notifications:found.map(x=>({id:x.id}))});}catch(e){}
+}
+async function scheduleNotices(items){
+ const p=notifications();if(!p?.schedule)throw Error('Device notifications require Android V112');
+ const who=identity(),e=epoch;if(!confirm('Allow generic Cashbook reminders on this phone? No customer names or amounts are shown on the lock screen. Delivery time may vary.'))return;
+ let permission=await p.checkPermissions();if(permission.display!=='granted')permission=await p.requestPermissions();if(permission.display!=='granted')throw Error('Notification permission not granted');
+ if(!live(who,e))return;await clearSmartNotices();if(!live(who,e))return;
+ const used=new Set(),now=new Date(),arr=[];
+ for(const x of items.slice(0,50)){
+  const when=new Date(x.date+'T09:00:00+05:30');if(isNaN(+when)||when<=now)continue;
+  let id=1000000000+(Array.from(x.id).reduce((v,c)=>((v*31+c.charCodeAt(0))>>>0),0)%1000000000);while(used.has(id))id++;used.add(id);
+  arr.push({id,title:'My Cashbook Pro',body:'A reminder is due. Unlock Cashbook to review.',schedule:{at:when,allowWhileIdle:false},extra:{tag:'cashbook-v112',ref:x.id}});
+ }
+ if(arr.length)await p.schedule({notifications:arr});
+ if(identity()!==who){await clearSmartNotices();return;}
+ if(live(who,e))say(arr.length+' upcoming reminders scheduled on this phone (approx. 9 AM IST). Due/overdue items remain visible in app.');
+}
+let noticeOwner=window.cbGetSavedAuth?.()?.userId||'';
+setInterval(()=>{const u=window.cbGetSavedAuth?.()?.userId||'';if(u!==noticeOwner){noticeOwner=u;clearSmartNotices();}},3000);
+if(!noticeOwner)clearSmartNotices();
+function reminders(){
+ const name=input('text','Rent, customer delivery, EMI…'),date=dateField(),rows=list();
+ for(const x of data.reminders){rows.append(line(n('strong',x.name),small(x.date+(x.date<=today()?' · Due':' · Upcoming')),btn('Mark done',()=>mutate({op:'doneReminder',reminder:x.id},'Complete this reminder?',async()=>{await clearSmartNotices(x.id);return refreshTab(true);}))));}
+ const dueCount=data.reminders.filter(x=>x.date<=today()).length;
+ content.append(box('In-app reminders',small(dueCount+' due. Upcoming Android reminders may be scheduled on this phone; timing is approximate. No automatic payments.'),btn('Schedule upcoming phone reminders',()=>scheduleNotices(data.reminders)),btn('Cancel phone reminders',async()=>{await clearSmartNotices();say('Scheduled Cashbook reminders cancelled on this device.');}),rows,field('Reminder',name),field('Date',date),btn('Save reminder',()=>mutate({op:'reminder',name:name.value,date:date.value},'Save reminder?'))));
+}
+function download(name,obj){let a=n('a'),url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.download=name;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+function backup(){
+ const state=n('div','Check optional private Google Drive backup status','v112-small');
+ const statusCheck=async()=>{const r=ok(await smart({op:'backupStatus'}));state.textContent=(r.enabled?'Weekly backup enabled':'Weekly backup disabled')+' · '+(r.scheduleConfigured?'Owner schedule configured (not verified live)':'Owner needs to run enableSmartAutoBackup in Apps Script')+' · last confirmed: '+(r.last||'Never')+(r.error?' · '+r.error:'');};
+ const setPref=async enabled=>{if(!confirm(enabled?'Enable weekly private workbook backups in the Apps Script owner’s Google Drive? Copies use Drive storage. They are never shared automatically.':'Disable future weekly copies? Existing backups stay in Drive.'))return;ok(await smart({op:'backupPreference',enabled}));await statusCheck();};
+ content.append(box('Automatic private workbook backup',state,btn('Check backup status',statusCheck),row(btn('Enable weekly backup',()=>setPref(true)),btn('Disable weekly backup',()=>setPref(false))),btn('Copy full workbook now',async()=>{if(!confirm('Create a private copy of the complete user workbook in the Apps Script owner’s Drive?'))return;ok(await smart({op:'backupNow'}));await statusCheck();}),small('Automatic schedule requires the owner to run enableSmartAutoBackup once. Copies are private and are for owner-assisted recovery, not automatic overwrite.')));
+ content.append(box('Private backup',small('Download a selected-month ledger, Udhaar and Smart journal snapshot. Recycle Bin stores original values before V112 edits/deletions. Keep exported records private. This JSON is not a full app restore file.'),btn('Export selected month snapshot',async()=>{if(busy)return;if(!confirm('Download a private snapshot of this account?'))return;setBusy(true);try{const r=ok(await smart({op:'backup',month:month.value}));download('cashbook-v112-'+month.value+'.json',r);say('Snapshot exported.');}finally{if(dialog.open)setBusy(false);}}),btn('Existing Backup & Restore',()=>{dialog.close();window.cb72Open('backup');}),btn('Open Recycle Bin',()=>{nav.value='history';refreshTab();})));
+}
+function systemStatus(){
+ const a=window.cbGetSavedAuth?.(),sync=$('statementSyncStatus61')?.textContent||'Not loaded',udh=$('offlineSyncStatusPill')?.textContent||'Not checked';
+ content.append(box('Device & sync status',line(n('strong',navigator.onLine?'Internet connected':'Offline'),small('Statement: '+sync),small('Sync indicator: '+udh)),small('V112 loads Smart data only when requested. Account and bank imports remain separately scoped.'),btn('Refresh statement and Udhaar',()=>{dialog.close();loadData(true);syncUdhaarFromCloud(true);}),btn('Profile / admin tools',()=>{dialog.close();switchView('PROFILE','navProfileBtn');})));
+ if(a?.userId==='USR-923B8656'){const details=list();content.append(box('Admin diagnostics',btn('Load aggregate status',async()=>{const r=ok(await rpc('v99AdminOverview',{}));details.replaceChildren(line(n('strong',r.total+' registered · '+r.active+' active · '+r.blocked+' blocked'),small('Mapped user books: '+(r.storageMapped??'—')+' · recent Gmail users: '+(r.bankRecent??'—')+' · weekly backups: '+(r.backupEnabled??'—')+' · backup errors: '+(r.backupErrors??'—')),small('Support: '+r.open+' open / '+r.closed+' closed. No user financial entries shown.')));}),details));}
+}
+async function imageData(f){
+ if(!f||!/^image\//.test(f.type)||f.size>12000000)throw Error('Choose an image under 12 MB');
+ const u=URL.createObjectURL(f);try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(Error('Cannot read image'));img.src=u;});const ratio=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));let c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*ratio));c.height=Math.max(1,Math.round(img.naturalHeight*ratio));c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78).split(',')[1];}finally{URL.revokeObjectURL(u);}
+}
+function capture(){
+ const file=input('file');file.accept='image/*';file.setAttribute('capture','environment');const raw=n('textarea',null,'form-control');raw.placeholder='Recognized or manually pasted text — no OTP / account credentials';raw.maxLength=12000;
+ const desc=input('text','Review description'),amount=amountField(),direction=select([['','Select type'],['CREDIT','Credit'],['DEBIT','Debit']]),date=dateField(),language=select([['hi-IN','Hindi'],['en-IN','English']]),preview=n('div','','v112-small');
+ const plugin=window.Capacitor?.Plugins?.SmartCapture;let kind='bill';function suggest(){const r=v112CaptureSuggestion(raw.value,kind);amount.value=r.amount;direction.value=r.direction;preview.textContent=r.amount?'Suggested amount: ₹'+r.amount+' — verify against original.':'No unambiguous amount found. Enter manually.';}
+ async function scan(){if(busy)return;const who=owner,e=epoch,j=++captureToken,f=file.files[0];if(!f)throw Error('Choose bill photo');if(!plugin?.scanBill){say('On-device OCR is available in Android V112. On web/Windows paste or type bill text manually.');return;}
+  setBusy(true);try{const img=await imageData(f);if(!live(who,e)||j!==captureToken)return;const r=await plugin.scanBill({image:img});if(!live(who,e)||j!==captureToken)return;kind='bill';raw.value=String(r.text||'').slice(0,12000);desc.value='';suggest();say('Bill text recognized locally. Review and confirm.');}finally{file.value='';if(dialog.open&&owner===who&&epoch===e&&j===captureToken)setBusy(false);}}
+ async function speech(){if(busy)return;if(!plugin?.dictate){say('Use your keyboard microphone or paste spoken text here. System voice input requires Android V112.');return;}
+  if(!confirm('Open your device speech service? It may process audio online depending on your device settings. No audio is recorded by Cashbook.'))return;
+  const who=owner,e=epoch,j=++captureToken;setBusy(true);try{let r=await plugin.dictate({language:language.value});for(let i=0;i<20&&document.hidden&&identity()===who;i++)await new Promise(res=>setTimeout(res,100));if(!live(who,e)||j!==captureToken)return;kind='voice';raw.value=String(r.text||'').slice(0,4000);desc.value=raw.value.slice(0,200);suggest();say('Voice text received. Confirm amount and type.');}finally{if(dialog.open&&owner===who&&epoch===e&&j===captureToken)setBusy(false);}}
+ content.append(box('Bill photo & voice entry',small('Android uses bundled on-device Latin-script OCR. Voice opens your device’s speech service only on request. Raw texts/images are not saved or sent to the Cashbook server.'),file,btn('Read bill photo',scan),row(language,btn('Speak transaction',speech)),raw,row(btn('Detect bill total',()=>{kind='bill';suggest();}),btn('Detect spoken amount',()=>{kind='voice';suggest();})),preview,field('Description (edit)',desc),field('Type',direction),field('Date',date),field('Amount ₹',amount),btn('Continue to normal entry form',()=>{const p=v112MoneyText(amount.value),d=desc.value.trim(),type=direction.value,dt=date.value;if(!d||!type||!dt||p<=0||dt>today())throw Error('Review description, date, direction and positive amount');if(!confirm('Open normal entry form with these draft details? Nothing is saved yet.'))return;dialog.close();openNewEntryModal(type);$('newDate').value=dt;$('newDescription').value=d;$('newAmount').value=(p/100).toFixed(2);},'btn btn-primary')));
+}
+function reset(){epoch++;seq++;captureToken++;owner='';data=report=null;attempts.clear();busy=false;content.replaceChildren();status.textContent='';}
+function open(tab='overview'){
+ if(!allowed())return alert('Unlock and sign in first.');if(dialog.open||document.querySelector('.modal.show')||$('v107BankDialog')?.open||$('v111AccountsDialog')?.open)return;
+ reset();owner=identity();month.value=typeof ensureCurrentMonthSelected==='function'?ensureCurrentMonthSelected():today().slice(0,7);nav.value=tabs.some(x=>x[0]===tab)?tab:'overview';dialog.showModal();refreshTab();
+}
+window.v112OpenSmart=open;dialog.addEventListener('close',reset);nav.onchange=month.onchange=()=>refreshTab();
+function guard(){if(dialog.open&&(!identity()||identity()!==owner||document.body.classList.contains('cb-v56-privacy-blur')||['cbLoginGateOverlay','pinLockOverlay'].some(id=>$(id)&&getComputedStyle($(id)).display!=='none')))dialog.close();}
+for(const id of ['cbLoginGateOverlay','pinLockOverlay'])if($(id))new MutationObserver(guard).observe($(id),{attributes:true,attributeFilter:['style','class','hidden']});
+new MutationObserver(guard).observe(document.body,{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',guard);setInterval(guard,2000);
+// Keep existing buttons/handlers intact, move secondary actions to a collapsible area.
+const grid=document.querySelector('#cb64Home .v102-actions .cb64-grid')||document.querySelector('#cb64Home .cb64-grid');
+if(grid){
+ const mainNames=new Set(['Credit (+)','Debit (-)','Add Udhaar','Main Statement','Udhaar Statement','Bank Sync','Accounts / Transfer','CSC Receipt']);
+ const more=n('details',null,'v112-more no-print'),sub=n('div',null,'cb64-grid'),summary=n('summary','More Tools');more.append(summary,sub);
+ Array.from(grid.children).forEach(e=>{const label=e.querySelector('span')?.textContent.trim();if(label&&!mainNames.has(label))sub.append(e);});
+ const action=btn('',()=>open(),'cb64-action');action.id='v112SmartAction';action.append(n('i',null,'fa-solid fa-chart-line'),n('span','Smart Tools'));grid.append(action);grid.after(more);
+}
+const profile=document.querySelector('[data-cb78-panel="account"]');
+if(profile)profile.append(btn('Logout',()=>{if(confirm('Sign out of My Cashbook Pro?'))window.logoutCurrentUserSession();},'btn btn-outline-danger w-100 mt-2'));
+// Audit/delete from real loaded rows, never optimistic delete by stale index.
+let editing=null,editRequest=null,deleteBusy=false,deleteIds=new Map(),editOwner=identity();
+setInterval(()=>{if(identity()!==editOwner){editOwner=identity();editing=null;editRequest=null;deleteIds.clear();}},2000);
+const oldEdit=window.openEditFromButton;
+window.openEditFromButton=function(el){const who=identity(),m=ensureCurrentMonthSelected(),a=allEntries.find(x=>Number(x.rowIndex)===Number(el.getAttribute('data-row')));editing=a?.v112Key?{who,month:m,key:a.v112Key,rowIndex:a.rowIndex}:null;editRequest=null;return oldEdit.apply(this,arguments);};
+const oldRun=window.runBackend||runBackend;
+window.runBackend=function(method,args,success,failure){
+ if(method==='saveTransaction'&&args?.[0]?.rowIndex){
+  const p=args[0];if(!editing||editing.who!==identity()||Number(p.rowIndex)!==Number(editing.rowIndex)||p.date.slice(0,7)!==editing.month){(failure||alert)(Error('Refresh the entry and reopen edit to obtain its latest identity'));return;}
+  const fp=JSON.stringify(p);if(editRequest&&editRequest.fp!==fp){(failure||alert)(Error('Previous edit was not confirmed; refresh before changing details.'));return;}
+  if(!editRequest)editRequest={fp,id:'S112-'+crypto.randomUUID()};
+  const who=identity();callGasJsonp('v112Smart',{op:'edit',id:editRequest.id,month:editing.month,key:editing.key,rowIndex:p.rowIndex,payload:p},r=>{if(identity()!==who)return;if(r?.ok){editRequest=null;editing=null;}success?.(r);},failure);return;
+ }
+ return oldRun.apply(this,arguments);
+};
+window.deleteRow=function(idx){
+ if(deleteBusy||!allowed())return;const who=identity(),m=ensureCurrentMonthSelected(),a=allEntries.find(x=>Number(x.rowIndex)===Number(idx));
+ if(!a?.v112Key)return alert('Refresh Statement after deploying V112 Code.gs.');
+ if(!confirm('Move this entry to Recycle Bin?'))return;
+ const k=who+'|'+m+'|'+a.v112Key;let id=deleteIds.get(k);if(!id){id='S112-'+crypto.randomUUID();deleteIds.set(k,id);}deleteBusy=true;
+ callGasJsonp('v112Smart',{op:'delete',id,month:m,rowIndex:a.rowIndex,key:a.v112Key},r=>{deleteBusy=false;if(identity()!==who)return;if(!r?.ok)return alert(r?.error||'Delete not confirmed. Refresh and retry.');deleteIds.delete(k);lastDeletedEntry=null;showAlert('Moved to Recycle Bin');loadData(true);},()=>{deleteBusy=false;if(identity()===who)alert('Delete not confirmed. Refresh or check Recycle Bin before retry.');});
+};
+window.handleClearMonth=function(){alert('Bulk clearing is disabled in V112 to protect accounting history. Use individual Recycle Bin deletion or export a backup first.');};
+// Add convenient entry point on Statement, not in print layout.
+const statement=$('statementSection');if(statement){const a=btn('Recycle Bin & audit',()=>open('history'),'btn btn-outline-primary btn-sm no-print mb-2');statement.prepend(btn('Advanced search',()=>open('overview'),'btn btn-outline-primary btn-sm no-print mb-2'),a);}
 })();
 </script>
 </body>

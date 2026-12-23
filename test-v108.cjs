@@ -7,9 +7,9 @@ const cfg=JSON.parse(fs.readFileSync('capacitor.config.json'));
 const forbidden=/android\.permission\.(READ_SMS|RECEIVE_SMS|SEND_SMS|RECEIVE_MMS|RECEIVE_WAP_PUSH|READ_CALL_LOG|WRITE_CALL_LOG|PROCESS_OUTGOING_CALLS)/;
 t('Same Android identity; V108 web/package manifest version',()=>{
  assert.equal(cfg.appId,'com.mycashbook.pro');
- assert.equal(require('./package.json').version,'111.0.0');
- assert.match(html,/V111\.0\.0/);
- assert.match(fs.readFileSync('manifest.json','utf8'),/111/);
+ assert.equal(require('./package.json').version,'112.0.0');
+ assert.match(html,/V112\.0\.0/);
+ assert.match(fs.readFileSync('manifest.json','utf8'),/112/);
 });
 t('Native generation has no scanner on fresh or legacy Android trees',()=>{
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'cashbook-v108-'));
@@ -17,7 +17,7 @@ t('Native generation has no scanner on fresh or legacy Android trees',()=>{
   const main=path.join(tmp,'android/app/src/main'),java=path.join(main,'java/com/mycashbook/pro');
   fs.mkdirSync(java,{recursive:true});fs.mkdirSync(path.join(tmp,'native'));
   fs.copyFileSync('native/DeviceTools.java',path.join(tmp,'native/DeviceTools.java'));
-  for(const f of ['MainActivity.java','BankShare.java'])fs.copyFileSync('native/'+f,path.join(tmp,'native',f));
+  for(const f of ['MainActivity.java','BankShare.java','SmartCapture.java'])fs.copyFileSync('native/'+f,path.join(tmp,'native',f));
   fs.copyFileSync('native/BankSms.java',path.join(tmp,'native/BankSms.java'));
   const mf=path.join(main,'AndroidManifest.xml');
   const gf=path.join(tmp,'android/app/build.gradle');
