@@ -1,10 +1,11 @@
 const fs=require('node:fs'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync('index.html','utf8'),gs=fs.readFileSync('Code.gs','utf8');
+const html=fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n'),gs=fs.readFileSync('Code.gs','utf8');
 const c=vm.createContext({});vm.runInContext(gs,c);
-const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
+// Canonicalize CRLF only; all other bytes remain protected by the baseline hashes.
+const digest=x=>crypto.createHash('sha256').update((Buffer.isBuffer(x)?x.toString('utf8'):x).replace(/\r\n/g,'\n'),'utf8').digest('hex');
 const slice=(s,a,b)=>{const start=s.indexOf(a),end=s.indexOf(b,start);assert.ok(start>=0&&end>start);return s.slice(start,end)};
 let count=0;const t=(label,fn)=>{fn();count++;console.log('V110 PASS '+label)};
-t('V109 receipt modal, thermal 80/85/A5 renderer, print function and native printing bytes unchanged',()=>{
+t('V109 receipt modal, thermal 80/85/A5 renderer, print function and native printing content unchanged (LF-normalized)',()=>{
  const parts=[
  [slice(html,'<div class="modal fade" id="cbV55ReceiptModal"','<!-- v56 Feature 1'),'4fb63b5adc2a3ce6755af6f1c6db34a6b7581030f54992d08f7e8b4f8fdf7a15'],
  [slice(html,'  window.cbV55PrintReceipt = function(mode) {','  window.cbV55OpenPartySummary = function() {'),'95faa14efea1da3a19df063a20d8303e7fcd9790c1436d81efd3836c25e230d1'],
@@ -13,7 +14,7 @@ t('V109 receipt modal, thermal 80/85/A5 renderer, print function and native prin
  [fs.readFileSync('native/DeviceTools.java'),'385d6efc7d9b0da44928aef207ab7c0cb240a4469ef75544fb786517337afe2d']];
  for(const [part,expected] of parts)assert.equal(digest(part),expected);
 });
-t('Private Gmail helper unchanged byte for byte',()=>assert.equal(digest(fs.readFileSync('bank-sync/GmailBankSync.gs')),'7517c15c7d537908d47249181122110cf8e08c240c685aee829508896bf8f425'));
+t('Private Gmail helper unchanged (LF-normalized)',()=>assert.equal(digest(fs.readFileSync('bank-sync/GmailBankSync.gs')),'7517c15c7d537908d47249181122110cf8e08c240c685aee829508896bf8f425'));
 const records=Array.from({length:840},(_,i)=>({row:i+2,data:{id:'B107-'+i.toString(16).padStart(64,'0'),bank:i%2?'HDFC':'SBI',direction:i%3?'CREDIT':'DEBIT',paise:5000+(i%31),date:'2026-12-'+String(1+(i%28)).padStart(2,'0'),last4:i%5?'1234':'',refHash:i%7===0?'shared-ref':'',refEnd:'',status:i%7===1?'ignored':i%5?'pending':'posted',created:i,origins:[{type:'gmail'}]}}));
 t('Indexed duplicate candidates exactly match the original full scan, including reference and ignored cases',()=>{
  const candidates=c.v110BankCandidates_(records);

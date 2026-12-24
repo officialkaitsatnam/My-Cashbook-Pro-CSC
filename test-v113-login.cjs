@@ -1,12 +1,13 @@
 const fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),assert=require('node:assert/strict');
-const html=fs.readFileSync('index.html','utf8');
+const html=fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n');
 const auth=html.match(/<script>\s*\(function\(\) \{\s*var CB_AUTH_KEY[\s\S]*?<\/script>/)[0];
 const markup=html.slice(html.indexOf('<div id="cbLoginGateOverlay"'),html.indexOf(auth));
 const css=html.match(/<style id="v113a-professional-auth">([\s\S]*?)<\/style>/)[1];
 const ui=html.match(/<script id="v113a-auth-ui">([\s\S]*?)<\/script>/)[1];
-const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+// Ignore only CRLF introduced by Windows checkout, not content edits.
+const sha=x=>crypto.createHash('sha256').update((Buffer.isBuffer(x)?x.toString('utf8'):x).replace(/\r\n/g,'\n'),'utf8').digest('hex');
 let n=0;function t(name,f){f();console.log('V113.1 PASS '+name);n++;}
-t('Original auth JavaScript and private Gmail helper bytes unchanged; new backend routes exist',()=>{
+t('Original auth JavaScript and private Gmail helper content unchanged (LF-normalized); new backend routes exist',()=>{
  assert.equal(sha(auth),'82e2b53d80d1954b2f03ddfe1915932c190faca367c7c878c99f7ddc802ccc2f');
  assert.match(fs.readFileSync('Code.gs','utf8'),/action === "v114Business"/);
  assert.equal(sha(fs.readFileSync('bank-sync/GmailBankSync.gs')),'7517c15c7d537908d47249181122110cf8e08c240c685aee829508896bf8f425');

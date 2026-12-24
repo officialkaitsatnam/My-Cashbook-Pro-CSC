@@ -1,0 +1,10 @@
+# Preserve canonical LF source text across Windows and Linux checkouts.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.apk binary
+*.exe binary
