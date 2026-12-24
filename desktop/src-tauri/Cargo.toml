@@ -1,6 +1,6 @@
 [package]
 name = "my-cashbook-pro"
-version = "113.1.0"
+version = "114.0.0"
 edition = "2021"
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
