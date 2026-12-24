@@ -1327,6 +1327,10 @@ function handleBridgeRequest_(e) {
     }
     if (["v107GmailIngest","v107Import","v107List","v107Review","v107Key"].indexOf(action)>=0) {
       result=v107Bank_(params,action);
+    } else if (action === "v114Business") {
+      result=v114Business_(params);
+    } else if (action === "v114Reconcile") {
+      result=v114Reconcile_(params);
     } else if (action === "v113Desk") {
       result=v113Desk_(params);
     } else if (action === "v113Sync") {
@@ -2158,7 +2162,12 @@ function v112MatchedAlertMap_(records){
 }
 function v112BankView_(ss,records,journal){
   var map=v112MatchedAlertMap_(journal||v112Records_(ss));
-  return records.map(function(a){if(a.data.status==='pending'&&map[a.data.id])return {row:a.row,data:Object.assign({},a.data,{status:'ignored',category:'Internal transfer (matched)',transferId:map[a.data.id]})};return a;});
+  var recon=records.some(function(a){return a.data.status==='pending';})?v114ReconcileMap_(ss):Object.create(null);
+  return records.map(function(a){
+    if(a.data.status==='pending'&&map[a.data.id])return {row:a.row,data:Object.assign({},a.data,{status:'ignored',category:'Internal transfer (matched)',transferId:map[a.data.id]})};
+    if(a.data.status==='pending'&&recon[a.data.id])return {row:a.row,data:Object.assign({},a.data,{status:'ignored',category:'Existing Statement matched (V114)'})};
+    return a;
+  });
 }
 function v112ProtectMarker_(ss,id){
   if(!id)return;
@@ -2323,6 +2332,7 @@ function v112Smart_(p){
         var a=v112Pick_(book,p.rowIndex,p.key),r=a.r;
         if(v112SystemRow_(r))throw Error('Use the original Bank Sync, receipt or Udhaar workflow for this protected entry.');
         if(v112ActiveLinks_(records).some(function(l){return l.month===month&&l.key===a.key;}))throw Error('Unlink this account entry first.');
+        if(v114Values_(v114ReconcileMap_(ss)).some(function(l){return l.month===month&&l.key===a.key;}))throw Error('Unmatch the bank alert in V114 Bank Reconciliation first.');
         x.month=month;x.key=a.key;x.rowIndex=a.row;x.values=r.map(function(v){return v instanceof Date?{date:v.toISOString()}:v;});x.marker=String(r[8]||'');x.status='pending';
         if(op==='edit'){
           var tx=p.payload||{},dt=v107Date_(tx.date);if(dt.slice(0,7)!==month)throw Error('Editing across months is not supported');
@@ -2404,10 +2414,10 @@ function v112Smart_(p){
     }else if(op==='transferMatch'){
       var ar=v111AccountRows_(ss.getSheetByName('Accounts_V111')),tr=ar.find(function(a){return a.type==='transfer'&&a.id===p.transfer;});
       if(!tr||!Array.isArray(p.alerts)||!p.alerts.length||p.alerts.length>2||new Set(p.alerts).size!==p.alerts.length)throw Error('Select a transfer and one or two bank alerts');
-      var used=v112MatchedAlertMap_(records),br=v107Records_(v107Sheet_(false)),directions=new Set();
+      var used=v112MatchedAlertMap_(records),recon=v114ReconcileMap_(ss),br=v107Records_(v107Sheet_(false)),directions=new Set();
       records.filter(function(a){return a.data.type==='transferMatch'&&a.data.transfer===tr.id;}).forEach(function(a){a.data.alerts.forEach(function(i){var rec=br.find(function(z){return z.data.id===i;});if(rec)directions.add(rec.data.direction);});});
       p.alerts.forEach(function(i){var rec=br.find(function(a){return a.data.id===i;}),a=rec&&rec.data;
-        if(!a||a.status!=='pending'||a.postAttemptDate||used[i]||directions.has(a.direction)||a.date!==tr.date||a.paise!==tr.paise)throw Error('Alert is posted, matched, ambiguous or does not match transfer');
+        if(!a||a.status!=='pending'||a.postAttemptDate||used[i]||recon[i]||directions.has(a.direction)||a.date!==tr.date||a.paise!==tr.paise)throw Error('Alert is posted, matched, ambiguous or does not match transfer');
         var acc=ar.find(function(z){return z.id===(a.direction==='CREDIT'?tr.to:tr.from);});
         if(!acc||acc.kind!=='bank'||!a.last4||a.bank!==acc.bank||a.last4!==acc.last4)throw Error('Bank account suffix does not match transfer');
         directions.add(a.direction);
@@ -2441,7 +2451,7 @@ function v113EpochKey_(id){return 'V113_SESSION_EPOCH_'+id;}
 function v113Epoch_(id){return PropertiesService.getScriptProperties().getProperty(v113EpochKey_(id))||'';}
 function v113Security_(p){
   if(!cb83Account_)throw Error('Authentication required');
-  if(p.op==='status')return {ok:true,version:'113.0.0',revocation:true};
+  if(p.op==='status')return {ok:true,version:'114.0.0',revocation:true};
   if(p.op!=='revokeOthers')throw Error('Unknown security action');
   var lock=LockService.getScriptLock();lock.waitLock(10000);
   try{
@@ -2673,3 +2683,225 @@ function v111Accounts_(p){
   }finally{lock.releaseLock();}
 }
 
+
+// V114: independent, per-account inventory/supplier and reconciliation journals.
+// A journal entry never posts to or edits a monthly Cashbook sheet.
+function v114Id_(x){if(typeof x!=='string'||!/^J114-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(x))throw Error('Invalid request ID');return x;}
+function v114Text_(x,n,optional){return v113Text_(x,n,optional);}
+function v114Int_(n,min,max){if(!Number.isSafeInteger(n)||n<min||n>max)throw Error('Invalid quantity or amount');return n;}
+function v114Date_(x){var d=v112CalendarDate_(x);if(d>v113Today_())throw Error('Future transaction date not allowed');return d;}
+function v114Journal_(ss,name,header){
+  var sh=ss.getSheetByName(name);if(!sh)return {sh:null,rows:[],name:name,header:header};
+  if(sh.getRange(1,1).getValue()!==header)throw Error('Private journal sheet name occupied');
+  var n=sh.getLastRow()-1;if(n>10000)throw Error('Journal limit exceeded');
+  var seen=Object.create(null),rows=n>0?sh.getRange(2,1,n,1).getValues().map(function(r){
+    var x=JSON.parse(r[0]);if(!x||typeof x.type!=='string'||typeof x.signature!=='string'||seen[v114Id_(x.id)])throw Error('Journal damaged; restore backup');seen[x.id]=true;return x;
+  }):[];return {sh:sh,rows:rows,name:name,header:header};
+}
+function v114Append_(ss,j,x){
+  if(j.rows.length>=10000)throw Error('Journal full; export and contact support');
+  var raw=JSON.stringify(x);if(raw.length>12000)throw Error('Journal record too large');
+  var sh=j.sh;if(!sh){sh=ss.insertSheet(j.name);sh.getRange(1,1).setValue(j.header);sh.hideSheet();}
+  var next=j.rows.length+2;if(sh.getMaxRows&&next>sh.getMaxRows())sh.insertRowsAfter(sh.getMaxRows(),Math.max(100,next-sh.getMaxRows()));
+  sh.getRange(next,1).setValue(raw);SpreadsheetApp.flush();
+}
+function v114Signature_(p,keys){return JSON.stringify(keys.map(function(k){return p[k]===undefined?null:p[k];}));}
+function v114Repeat_(j,id,op,signature){
+  var old=j.rows.find(function(x){return x.id===id;});if(!old)return null;
+  if(old.type!==op||old.signature!==signature)throw Error('Request ID conflict');return {ok:true,repeat:true,id:id};
+}
+function v114BusinessJournal_(ss){return v114Journal_(ss,'Business_V114','Inventory and supplier journal V114');}
+function v114ReconJournal_(ss){return v114Journal_(ss,'Bank_Reconcile_V114','Bank reconciliation journal V114');}
+function v114ReconcileMap_(ss,j){
+  var map=Object.create(null);
+  (j||v114ReconJournal_(ss)).rows.forEach(function(x){
+    if(x.type==='match')map[x.alert]=x;else if(x.type==='unmatch')delete map[x.alert];else throw Error('Invalid reconciliation journal event');
+  });return map;
+}
+function v114Values_(m){return Object.keys(m).map(function(k){return m[k];});}
+function v114StockState_(rows){
+  var s={products:Object.create(null),suppliers:Object.create(null),movements:[],voided:Object.create(null)};
+  rows.forEach(function(x){if(x.type==='void')s.voided[x.target]=x;});
+  rows.forEach(function(x){
+    if(x.type==='product'){
+      var p=s.products[x.key];
+      if(!p)p={key:x.key,qty:0,value:0,lots:[],lastDate:'',opened:false};
+      Object.assign(p,{rev:x.id,name:x.name,sku:x.sku,low:x.low,archived:x.archived});s.products[x.key]=p;return;
+    }
+    if(x.type==='supplier'){
+      var u=s.suppliers[x.key]||{key:x.key,due:0,lastDate:'',opened:false};
+      Object.assign(u,{rev:x.id,name:x.name,mobile:x.mobile,archived:x.archived});s.suppliers[x.key]=u;return;
+    }
+    if(x.type==='void'||s.voided[x.id])return;
+    var e=Object.assign({},x),p=x.product?s.products[x.product]:null,u=x.supplier?s.suppliers[x.supplier]:null;
+    if(['opening','purchase','sale'].includes(x.type)){
+      if(!p)throw Error('Product missing in journal');if(x.date<p.lastDate)throw Error('Out-of-order stock movement');
+      if(x.type==='sale'){
+        if(x.qty>p.qty)throw Error('Insufficient stock in journal');
+        var left=x.qty,cost=0;
+        while(left){var lot=p.lots[0],take=Math.min(left,lot.qty);cost+=take*lot.unit;lot.qty-=take;left-=take;if(!lot.qty)p.lots.shift();}
+        p.qty-=x.qty;p.value-=cost;e.cost=cost;e.total=x.qty*x.unit;e.margin=e.total-cost;
+      }else{
+        p.lots.push({qty:x.qty,unit:x.unit});p.qty+=x.qty;p.value+=x.qty*x.unit;e.total=x.qty*x.unit;
+      }
+      p.lastDate=x.date;p.opened=true;
+    }
+    if(u){
+      if(x.date<u.lastDate)throw Error('Out-of-order supplier movement');
+      if(x.type==='purchase')u.due+=e.total-x.paid;
+      else if(x.type==='payment')u.due-=x.amount;
+      else if(x.type==='supplierOpening')u.due+=x.amount;
+      if(u.due<0)throw Error('Supplier payment exceeds outstanding');u.lastDate=x.date;u.opened=true;
+    }else if(x.type==='payment'||x.type==='supplierOpening'||x.supplier)throw Error('Supplier missing in journal');
+    if(!['opening','purchase','sale','payment','supplierOpening'].includes(x.type))throw Error('Invalid business movement');
+    s.movements.push(e);
+  });return s;
+}
+function v114BusinessReport_(ss,s,month){
+  var r={sales:0,cost:0,gross:0,purchases:0,payments:0,stockValue:0,units:0,supplierDue:0,low:0,products:0,byProduct:[],services:[],serviceUncosted:0,serviceCount:0};
+  var by=Object.create(null);
+  v114Values_(s.products).forEach(function(p){r.stockValue+=p.value;r.units+=p.qty;if(!p.archived){r.products++;if(p.qty<=p.low)r.low++;}});
+  v114Values_(s.suppliers).forEach(function(u){r.supplierDue+=u.due;});
+  s.movements.forEach(function(x){
+    if(x.date.slice(0,7)!==month)return;
+    if(x.type==='purchase')r.purchases+=x.total;
+    if(x.type==='payment')r.payments+=x.amount;
+    if(x.type==='sale'){
+      r.sales+=x.total;r.cost+=x.cost;r.gross+=x.margin;
+      var p=by[x.product]||(by[x.product]={name:s.products[x.product].name,qty:0,sales:0,cost:0,gross:0});
+      p.qty+=x.qty;p.sales+=x.total;p.cost+=x.cost;p.gross+=x.margin;
+    }
+  });r.byProduct=v114Values_(by).sort(function(a,b){return b.sales-a.sales;});
+  // CSC fee figures are manually recorded, grouped by work date. They are not
+  // cashbook profit or additive to stock margin (overlap may exist).
+  var desk=v113State_(v113Rows_(ss)),groups=Object.create(null),work=v113Sources_(ss,'work'),refs=Object.create(null);
+  work.forEach(function(w){refs[w.ref]=(refs[w.ref]||0)+1;});
+  work.forEach(function(w){
+    if(w.date.slice(0,7)!==month)return;r.serviceCount++;
+    var c=desk.costs[w.ref],link=desk.links['work|'+w.ref];if(!c||!link||refs[w.ref]!==1){r.serviceUncosted++;return;}
+    var g=groups[w.label]||(groups[w.label]={name:w.label,count:0,collected:0,government:0,direct:0,margin:0});
+    g.count++;g.collected+=c.collected;g.government+=c.govPaid;g.direct+=c.directCost;g.margin+=c.collected-c.govPaid-c.directCost;
+  });r.services=v114Values_(groups).sort(function(a,b){return b.collected-a.collected;});return r;
+}
+function v114Business_(p){
+  if(!cb83Account_)throw Error('Authentication required');var lock=LockService.getScriptLock();lock.waitLock(p.op==='view'?6000:15000);
+  try{
+    if(p.sessionToken){var auth=cb83Session_(p.sessionToken);if(auth.id!==cb83Account_.id||auth.book!==cb83Account_.book)throw Error('Account changed');}
+    var ss=getTargetSpreadsheet_(),j=v114BusinessJournal_(ss),s=v114StockState_(j.rows),op=p.op,today=v113Today_();
+    if(op==='view'){
+      var month=v112Month_(p.month),q=v114Text_(p.q||'',100,true).toLowerCase(),offset=v114Int_(p.offset||0,0,10000);
+      var products=v114Values_(s.products).map(function(x){var y=Object.assign({},x);delete y.lots;return y;}).sort(function(a,b){return a.name.localeCompare(b.name);});
+      var suppliers=v114Values_(s.suppliers).sort(function(a,b){return a.name.localeCompare(b.name);});
+      var report=p.report===true?v114BusinessReport_(ss,s,month):null;
+      var last=s.movements.length?s.movements[s.movements.length-1].id:'';
+      var movementById=Object.create(null),eventById=Object.create(null);s.movements.forEach(function(x){movementById[x.id]=x;});j.rows.forEach(function(x){eventById[x.id]=x;});
+      var history=j.rows.filter(function(x){return ['opening','purchase','sale','payment','supplierOpening','void'].includes(x.type);}).map(function(x){
+        var a=movementById[x.id]||x,origin=x.type==='void'?eventById[x.target]:x,product=origin&&origin.product,supplier=origin&&origin.supplier;
+        return {id:x.id,type:x.type,date:x.date,product:product?s.products[product].name:'',supplier:supplier?s.suppliers[supplier].name:'',qty:x.qty,unit:x.unit,total:a.total===undefined&&x.qty!==undefined?x.qty*x.unit:a.total,paid:x.paid,amount:x.amount,cost:a.cost,margin:a.margin,note:x.note,voided:!!s.voided[x.id],canVoid:x.id===last,target:x.target,reversedType:x.type==='void'&&origin?origin.type:'',reversedDate:x.type==='void'&&origin?origin.date:''};
+      }).filter(function(x){return x.date.slice(0,7)===month&&(!q||[x.product,x.supplier,x.type,x.note].join(' ').toLowerCase().includes(q));}).reverse();
+      return {ok:true,today:today,products:products,suppliers:suppliers,history:history.slice(offset,offset+40),total:history.length,offset:offset,report:report,stockValue:products.reduce(function(n,x){return n+x.value;},0),supplierDue:suppliers.reduce(function(n,x){return n+x.due;},0),low:products.filter(function(x){return !x.archived&&x.qty<=x.low;}).length};
+    }
+    if(!['product','supplier','opening','purchase','sale','payment','supplierOpening','void'].includes(op))throw Error('Unknown business action');
+    var id=v114Id_(p.id),signature=v114Signature_(p,['key','rev','name','sku','low','mobile','archived','product','supplier','date','qty','unit','paid','amount','note','target']);
+    var repeat=v114Repeat_(j,id,op,signature);if(repeat)return repeat;
+    var e={type:op,id:id,signature:signature,at:Date.now()};
+    if(op==='product'||op==='supplier'){
+      var map=op==='product'?s.products:s.suppliers,old=p.key&&map[p.key];
+      if(p.key&&(!old||old.rev!==p.rev))throw Error('Record changed; refresh before saving');
+      e.key=old?old.key:id;e.name=v114Text_(p.name,100);e.archived=p.archived===true;
+      if(!old&&v114Values_(map).length>=(op==='product'?300:200))throw Error('Register limit reached');
+      if(v114Values_(map).some(function(x){return x.key!==e.key&&x.name.toLowerCase()===e.name.toLowerCase();}))throw Error('Name already exists');
+      if(op==='product'){e.sku=v114Text_(p.sku||'',40,true);e.low=v114Int_(p.low,0,1000000);if(e.sku&&v114Values_(map).some(function(x){return x.key!==e.key&&x.sku.toLowerCase()===e.sku.toLowerCase();}))throw Error('SKU already exists');if(e.archived&&old&&old.qty)throw Error('Clear stock before archiving');}
+      else{e.mobile=v114Text_(p.mobile||'',10,true);if(e.mobile&&!/^\d{10}$/.test(e.mobile))throw Error('Enter 10-digit mobile');if(e.archived&&old&&old.due)throw Error('Clear outstanding before archiving');}
+    }else if(op==='void'){
+      var latest=s.movements[s.movements.length-1];if(!latest||latest.id!==p.target)throw Error('Only the latest active movement can be reversed. Refresh history.');
+      e.target=latest.id;e.date=today;e.note=v114Text_(p.note,250);
+      // Reversing a purchase after archiving a product/supplier is blocked to
+      // prevent an archived record from unexpectedly carrying a balance.
+      var projected=v114StockState_(j.rows.concat(e));
+      if(v114Values_(projected.products).some(function(x){return x.archived&&x.qty;})||v114Values_(projected.suppliers).some(function(x){return x.archived&&x.due;}))throw Error('Reactivate affected record before reversing');
+    }else{
+      e.date=v114Date_(p.date);e.note=v114Text_(p.note||'',250,true);
+      if(['opening','purchase','sale'].includes(op)){
+        var product=s.products[p.product];if(!product||product.archived)throw Error('Choose an active product');e.product=product.key;
+        if(e.date<product.lastDate)throw Error('Date precedes last stock movement');
+        if(op==='opening'&&product.opened)throw Error('Opening stock allowed before first movement only');
+        e.qty=v114Int_(p.qty,1,1000000);e.unit=v114Int_(p.unit,0,100000000);var total=v114Int_(e.qty*e.unit,0,10000000000);
+        if(op==='sale'&&e.qty>product.qty)throw Error('Insufficient stock');
+        if(op!=='sale'&&product.qty+e.qty>1000000)throw Error('Stock quantity limit');
+        if(op==='purchase'){
+          e.paid=v114Int_(p.paid,0,total);e.supplier=p.supplier||'';
+          if(e.paid<total&&!e.supplier)throw Error('Select supplier for unpaid purchase');
+        }
+      }
+      if(op==='payment'||op==='supplierOpening'){e.supplier=p.supplier;e.amount=v114Int_(p.amount,1,10000000000);}
+      if(e.supplier){
+        var supplier=s.suppliers[e.supplier];if(!supplier||supplier.archived)throw Error('Choose an active supplier');
+        if(e.date<supplier.lastDate)throw Error('Date precedes last supplier movement');
+        if(op==='supplierOpening'&&supplier.opened)throw Error('Opening payable allowed before first movement only');
+        if(op==='payment'&&e.amount>supplier.due)throw Error('Payment exceeds supplier outstanding');
+      }
+      if(s.movements.some(function(x){return x.type===e.type&&x.date===e.date&&x.product===e.product&&x.supplier===e.supplier&&x.qty===e.qty&&x.unit===e.unit&&x.paid===e.paid&&x.amount===e.amount&&x.note===e.note;})&&p.confirmDistinct!==true)return {ok:false,code:'POSSIBLE_DUPLICATE',error:'Identical movement already exists. Review history first.'};
+      v114StockState_(j.rows.concat(e));
+    }
+    v114Append_(ss,j,e);return {ok:true,id:id};
+  }finally{lock.releaseLock();}
+}
+function v114LedgerCandidates_(ss,x,cache){
+  var month=x.date.slice(0,7),book=cache[month]||(cache[month]=v112LedgerRows_(ss,month));
+  var counts=Object.create(null);book.rows.forEach(function(a){counts[a.key]=(counts[a.key]||0)+1;});
+  return book.rows.filter(function(a){
+    var r=a.r,raw=r[1],dt='';
+    if(Object.prototype.toString.call(raw)==='[object Date]'&&!isNaN(+raw))dt=Utilities.formatDate(raw,ss.getSpreadsheetTimeZone()||'Asia/Kolkata','yyyy-MM-dd');
+    else{var str=String(raw||'').trim(),iso=str.match(/^(20\d{2}-\d{2}-\d{2})(?:$|[T ])/),dmy=str.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](20\d{2})(?:$| )/);if(iso)dt=iso[1];else if(dmy)dt=dmy[3]+'-'+dmy[2].padStart(2,'0')+'-'+dmy[1].padStart(2,'0');}
+    try{v112CalendarDate_(dt);}catch(err){return false;}
+    // Do not use opening balances, settlements, cash, or auto-posted bank entries.
+    if(counts[a.key]!==1||v112SystemRow_(r)||/opening balance|\[Cash\]\s*$/i.test(String(r[2]||''))||dt!==x.date)return false;
+    var credit=v102Paise_(r[3]),debit=v102Paise_(r[4]);
+    return x.direction==='CREDIT'?credit===x.paise&&debit===0:debit===x.paise&&credit===0;
+  }).map(function(a){return {month:month,key:a.key,date:x.date,description:String(a.r[2]||'').slice(0,300),category:String(a.r[6]||''),paise:x.paise};});
+}
+function v114Reconcile_(p){
+  if(!cb83Account_)throw Error('Authentication required');var lock=LockService.getScriptLock();lock.waitLock(p.op==='list'||p.op==='candidates'?6000:15000);
+  try{
+    if(p.sessionToken){var auth=cb83Session_(p.sessionToken);if(auth.id!==cb83Account_.id||auth.book!==cb83Account_.book)throw Error('Account changed');}
+    var ss=getTargetSpreadsheet_(),j=v114ReconJournal_(ss),map=v114ReconcileMap_(ss,j),op=p.op,raw=v107Records_(v107Sheet_(false)),transfers=v112MatchedAlertMap_(v112Records_(ss)),cache=Object.create(null);
+    var used=Object.create(null);v114Values_(map).forEach(function(x){used[x.month+'|'+x.key]=x.alert;});
+    var bank=raw.find(function(a){return a.data.id===p.alert;}),x=bank&&bank.data;
+    if(op==='list'){
+      var month=v112Month_(p.month),bankFilter=v114Text_(p.bank||'',30,true).toUpperCase(),offset=v114Int_(p.offset||0,0,20000);
+      var status=p.status||'all';if(!['all','pending','matched','posted','ignored'].includes(status))throw Error('Invalid filter');
+      var list=raw.filter(function(a){return a.data.date.slice(0,7)===month&&(!bankFilter||a.data.bank===bankFilter);}).map(function(a){
+        var d=a.data,m=map[d.id],st=d.status==='pending'?(m?'matched':transfers[d.id]?'ignored':'pending'):d.status;
+        return {id:d.id,bank:d.bank,date:d.date,direction:d.direction,paise:d.paise,last4:d.last4,refEnd:d.refEnd,status:st,attempt:!!d.postAttemptDate,matched:!!m};
+      }).filter(function(a){return status==='all'||a.status===status;}).sort(function(a,b){return b.date.localeCompare(a.date)||a.id.localeCompare(b.id);});
+      return {ok:true,items:list.slice(offset,offset+40),total:list.length,offset:offset,banks:Array.from(new Set(raw.map(function(a){return a.data.bank;}))).sort()};
+    }
+    if(!x)throw Error('Bank alert not found');var m=map[x.id];
+    if(op==='candidates'){
+      if(m){
+        var found=v114LedgerCandidates_(ss,x,cache).find(function(a){return a.key===m.key&&a.month===m.month;});
+        return {ok:true,matched:true,revision:m.id,stale:!found,items:found?[found]:[]};
+      }
+      if(x.status!=='pending'||x.postAttemptDate||transfers[x.id])throw Error('Alert already handled or posting awaiting confirmation');
+      var candidates=v114LedgerCandidates_(ss,x,cache).filter(function(a){return !used[a.month+'|'+a.key];});
+      return {ok:true,matched:false,items:candidates.slice(0,100),total:candidates.length};
+    }
+    if(!['match','unmatch'].includes(op))throw Error('Unknown reconciliation action');
+    var id=v114Id_(p.id),sig=v114Signature_(p,['alert','month','key','rev','note']),repeat=v114Repeat_(j,id,op,sig);if(repeat)return repeat;
+    var e={id:id,type:op,signature:sig,at:Date.now(),alert:x.id};
+    if(op==='match'){
+      if(m||x.status!=='pending'||x.postAttemptDate||transfers[x.id])throw Error('Alert already handled or posting awaiting confirmation');
+      if(p.confirmed!==true)throw Error('Confirm the selected bank transaction');
+      var key=typeof p.key==='string'&&p.key.length<=3000?p.key:'',month=v112Month_(p.month);
+      if(used[month+'|'+key])throw Error('Statement entry already matched');
+      if(!v114LedgerCandidates_(ss,x,cache).some(function(a){return a.key===key&&a.month===month;}))throw Error('Entry changed, missing or not an exact candidate');
+      e.month=month;e.key=key;
+    }else{
+      if(!m||p.rev!==m.id)throw Error('Match changed; refresh');
+      if(x.status!=='pending'||transfers[x.id])throw Error('Alert status changed; review Bank Sync');
+      e.note=v114Text_(p.note,250);
+    }
+    v114Append_(ss,j,e);return {ok:true,id:id};
+  }finally{lock.releaseLock();}
+}

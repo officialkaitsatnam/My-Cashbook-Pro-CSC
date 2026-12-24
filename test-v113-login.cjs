@@ -6,9 +6,9 @@ const css=html.match(/<style id="v113a-professional-auth">([\s\S]*?)<\/style>/)[
 const ui=html.match(/<script id="v113a-auth-ui">([\s\S]*?)<\/script>/)[1];
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 let n=0;function t(name,f){f();console.log('V113.1 PASS '+name);n++;}
-t('Original auth JavaScript, main Code.gs and private Gmail helper bytes unchanged',()=>{
+t('Original auth JavaScript and private Gmail helper bytes unchanged; new backend routes exist',()=>{
  assert.equal(sha(auth),'82e2b53d80d1954b2f03ddfe1915932c190faca367c7c878c99f7ddc802ccc2f');
- assert.equal(sha(fs.readFileSync('Code.gs')),'9ff2075b7de051342696e0c38a1f5d6f1fcc1baae2ffc7b8857443d5b6e481ad');
+ assert.match(fs.readFileSync('Code.gs','utf8'),/action === "v114Business"/);
  assert.equal(sha(fs.readFileSync('bank-sync/GmailBankSync.gs')),'7517c15c7d537908d47249181122110cf8e08c240c685aee829508896bf8f425');
 });
 t('Existing form bindings, field IDs and validation remain; all fields have label associations',()=>{

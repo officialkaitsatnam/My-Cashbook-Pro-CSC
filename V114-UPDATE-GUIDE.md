@@ -1,0 +1,25 @@
+# My Cashbook Pro CSC V114.0.0 — Business Manager
+
+## What changed (base V113.1)
+- Home quick actions: Stock & Suppliers, Bank Match and Profit Report. Total Credit, Total Debit and Closing Balance remain. The stock action shows last loaded stock value after opening Business Manager; it is not a live background lookup. It is cleared on account change/lock.
+- Stock: create products with optional SKU and low-stock threshold, opening stock, purchases, sales, exact integer-paise FIFO cost and current quantity/value. Stock is whole units only. New movements cannot precede the item's last movement; opening stock is one-time.
+- Suppliers: register supplier, one-time opening payable, fully/partly paid purchases, outstanding and payments, movement history and archive after balance is zero.
+- Duplicate movement warning and same-request retry. Only latest active movement across the register may be reversed, with a reason; it remains in the audit history. Reversal recalculates the affected register period. It never edits a Cashbook entry.
+- Bank Match: filter imported bank alerts by bank, month and status. Match pending alerts to existing unique same-date, exact amount and direction Statement candidates. Opening balance, cash, protected Udhaar/receipt/bank-generated rows, and unconfirmed postings are excluded. Verify bank/account and description yourself; exact amount/date/direction is not proof of bank identity. Confirm match to hold that alert from ordinary Bank Sync posting; matched alerts appear as ignored with “Existing Statement matched (V114)” in legacy inbox views. Review/unmatch in Bank Match. If a legacy edit removes or changes the matched row, it stays held and shows “Needs review” when opened. Modern edit/delete requires unmatching first. A transfer-match cannot reuse a manually matched alert, or vice versa.
+- Profit Report: monthly recorded product sales, FIFO cost of goods sold and gross margin; purchases and supplier payments; separate recorded CSC service margin by work date from linked CSC Desk jobs, showing missing cost record count. Gross margin does not equal net business profit. The two reports are not summed because their records may overlap. Current stock value and supplier outstanding are all-date balances.
+
+## Accounting and security notes
+The new register is separate from Main Statement and existing Udhaar Khata; it never auto-adds a financial entry. Record actual receipt/payment once in Main Statement as appropriate, and reconcile bank alerts to existing entries to avoid double counting. Supplier Khata does not update old Udhaar. User books remain isolated by authenticated server session, not by client-provided identity. New tabs **Business_V114** and **Bank_Reconcile_V114** are created within each existing user workbook only when the corresponding first confirmed record is saved. Do not manually edit the journal cells. Existing backup tools cover the workbook; take a backup before upgrading. No new Android SMS or notification permissions; Gmail helper and existing SMS share/paste approach unchanged. No new receipt printing code or formats.
+
+## Update (required backend)
+1. Keep a copy of your current Code.gs and back up your Google Sheet.
+2. In the existing **main Cashbook** Apps Script project, replace Code.gs with this ZIP's root Code.gs. Save. Deploy → Manage deployments → edit existing Web App deployment → New version → Deploy. Keep the same /exec URL and account access configuration. Do not make a new spreadsheet or user account.
+3. Do **not** replace your separate private Gmail sync Apps Script or rotate its existing key merely for this update. The bank-sync files are retained unchanged.
+4. Extract the ZIP and upload files into their original paths in the existing GitHub repository. Include new regression tests and workflow changes, not just index.html. Do not upload the ZIP itself or any secret.
+5. Run “Build installable test APK” in GitHub Actions for Android. Download the APK artifact, extract, and install with the same package/signature as your current APK. Debug versionCode is 115, versionName 114.0.0; future debug releases must use higher versionCode. Signed APK workflow still requires your existing release key. Windows workflow builds a separate installer.
+6. Profile → Security → Check backend version should show 114.0.0. Test a small stock purchase and sale, supplier due/payment and a deliberately matched bank alert in a test account before using on live books.
+
+## Retained
+V113.1 professional login, signup and OTP UI; Home totals; existing Cashbook, Udhaar, CSC Desk, receipt 80mm/85mm/half-page, existing bank alerts, import/backup and multi-user data. No data migration or deletion is needed. V114 focuses on prioritized four features; new remembered login, separate invoice system and automatic phone-inbox access are not added here.
+
+Source ZIP only. Mock/static and mocked-UI tests, plus web/Android and Windows source preparation, are included; actual APK/EXE compilation, live Apps Script and on-device visual tests remain to be done.
