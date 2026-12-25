@@ -1315,7 +1315,9 @@ function handleBridgeRequest_(e) {
   try {
     if (!e.postData) throw new Error("Use secure POST API");
     var publicActions = ["registerAccountOnSheet","loginAccountOnSheet","verifyGoogleLogin","sendPasswordResetOtp","resetPasswordWithOtp"];
-    if (action === "v107GmailIngest") {
+    if (action === "v114PhoneLogin") {
+      if (!parsedPost || parsedPost.action !== action) throw Error("Use device sign-in via POST");
+    } else if (action === "v107GmailIngest") {
       // Only a body-supplied key, verified inside the Bank Sync lock, may ingest Gmail.
       if (!parsedPost || parsedPost.action !== action || typeof parsedPost.importKey !== "string") throw Error("Invalid Bank Sync request");
     } else if (publicActions.indexOf(action) < 0) {
@@ -1325,7 +1327,11 @@ function handleBridgeRequest_(e) {
         if (!pp || String(pp.email).toLowerCase() !== cb83Account_.email) throw new Error("Account mismatch");
       }
     }
-    if (["v107GmailIngest","v107Import","v107List","v107Review","v107Key"].indexOf(action)>=0) {
+    if (action === "v114PhoneLogin") {
+      result=cb114PhoneLogin_(parsedPost);
+    } else if (action === "v114Phone") {
+      result=cb114ManagePhone_(parsedPost);
+    } else if (["v107GmailIngest","v107Import","v107List","v107Review","v107Key"].indexOf(action)>=0) {
       result=v107Bank_(params,action);
     } else if (action === "v114Business") {
       result=v114Business_(params);
@@ -1810,7 +1816,7 @@ function v93AdminSet_(p){
  var lock=LockService.getScriptLock();lock.waitLock(10000);try{
  var log=ss.getSheetByName('Admin_Audit')||ss.insertSheet('Admin_Audit');if(!log.getLastRow())log.appendRow(['Time','Admin','Account','Action']);
  log.appendRow([new Date(),cb83Account_.id,p.id,p.blocked?'Block':'Activate']);
- var props=PropertiesService.getScriptProperties();if(p.blocked)props.setProperty('V93_BLOCK_'+p.id,'1');else props.deleteProperty('V93_BLOCK_'+p.id);return {ok:true};
+ var props=PropertiesService.getScriptProperties();if(p.blocked){props.setProperty('V93_BLOCK_'+p.id,'1');props.deleteProperty(cb114FpKey_(p.id));}else props.deleteProperty('V93_BLOCK_'+p.id);return {ok:true};
  }finally{lock.releaseLock();}
 }
 function v93Sync_(p){
@@ -2904,4 +2910,78 @@ function v114Reconcile_(p){
     }
     v114Append_(ss,j,e);return {ok:true,id:id};
   }finally{lock.releaseLock();}
+}
+
+// V114 Android device sign-in. Only a hash is stored for each device.
+// The login secret is separate from (and outlives) an ordinary logout.
+function cb114FpKey_(id) { return 'CB114_FINGERPRINT_' + id; }
+function cb114Devices_(props, id) {
+  var list = JSON.parse(props.getProperty(cb114FpKey_(id)) || '[]');
+  if (!list.length) return [];
+  var now=Date.now(), epoch=v113Epoch_(id);
+  return list.filter(function(d){return d.until > now && d.epoch === epoch;});
+}
+function cb114ManagePhone_(p) {
+  if (!cb83Account_ || !p || p.action !== 'v114Phone') throw Error('Authentication required');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var a = cb83Session_(p.sessionToken);
+    if (a.id !== cb83Account_.id || a.id !== p.owner || a.book !== cb83Account_.book) throw Error('Account changed');
+    if (p.op === 'status') return {ok:true, deviceLogin:1};
+    if (typeof p.slot !== 'string' || !/^[a-f0-9]{32}$/.test(p.slot)) throw Error('Invalid device ID');
+    var props = PropertiesService.getScriptProperties();
+    var devices = cb114Devices_(props, a.id);
+    if (p.op === 'enable') {
+      if (typeof p.hash !== 'string' || !/^[a-f0-9]{64}$/.test(p.hash)) throw Error('Invalid device registration');
+      if (devices.some(function(d){return d.slot === p.slot;})) throw Error('Device already registered');
+      if (devices.length >= 5) throw Error('Device limit reached. Revoke other sessions in Security, then enable again.');
+      devices.push({slot:p.slot, hash:p.hash, book:a.book, email:a.email, epoch:a.v113Epoch || '', until:Date.now()+30*86400000});
+    } else if (p.op === 'disable') {
+      devices = devices.filter(function(d){return d.slot !== p.slot;});
+    } else throw Error('Invalid device action');
+    if (devices.length) props.setProperty(cb114FpKey_(a.id), JSON.stringify(devices));
+    else props.deleteProperty(cb114FpKey_(a.id));
+    return {ok:true, deviceLogin:1, slot:p.slot};
+  } finally {lock.releaseLock();}
+}
+
+function cb114PhoneLogin_(p) {
+  var denied = {ok:false, code:'RELINK'};
+  if (!p || p.action !== 'v114PhoneLogin' || typeof p.owner !== 'string' || !/^USR-[A-Z0-9]{1,48}$/.test(p.owner) ||
+      typeof p.slot !== 'string' || !/^[a-f0-9]{32}$/.test(p.slot) ||
+      typeof p.proof !== 'string' || !/^[a-f0-9]{64}$/.test(p.proof)) return denied;
+  var id = p.owner, props = PropertiesService.getScriptProperties();
+  var hash = v107Hash_('cb114.'+p.slot+'.'+p.proof);
+  function valid() {
+    var ds = cb114Devices_(props,id);
+    for (var i=0;i<ds.length;i++) {
+      var d = ds[i];
+      if (d.slot !== p.slot || typeof d.hash !== 'string' || d.hash.length !== hash.length) continue;
+      var diff=0;
+      for (var j=0;j<hash.length;j++) diff |= hash.charCodeAt(j) ^ d.hash.charCodeAt(j);
+      if (diff === 0 && !v93Blocked_(id) && d.book && props.getProperty('CB83_BOOK_'+id) === d.book) return d;
+    }
+    return null;
+  }
+  // Reject invalid credentials before any spreadsheet access. Recheck under
+  // the same lock as device removal, blocking and session revocation.
+  if (!valid()) return denied;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var device=valid();
+    if (!device) return denied;
+    var sh=getUsersSheet_(SpreadsheetApp.openById(SPREADSHEET_ID));
+    var row=findUserRowByEmail_(sh,device.email);
+    if (row<2) return denied;
+    var user=sanitizeUserRecord_(sh.getRange(row,1,1,9).getValues()[0]);
+    if (user.userId !== id || user.email.trim().toLowerCase() !== device.email || !valid()) return denied;
+    var token=Utilities.getUuid()+Utilities.getUuid();
+    CacheService.getScriptCache().put('CB83_SESSION_'+token,JSON.stringify({
+      id:id,email:device.email,book:device.book,v113Epoch:device.epoch
+    }),21600);
+    user.sessionToken=token;
+    return {ok:true,user:user};
+  } finally {lock.releaseLock();}
 }

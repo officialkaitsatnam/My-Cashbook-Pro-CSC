@@ -1533,7 +1533,7 @@ function formatNowDisplayIN() {
     function handleUnlockPin(e) {
       e.preventDefault();
       var entered = document.getElementById("unlockPinInput").value.trim();
-      if (entered === getSavedPin()) {
+      if (/^\d{6}$/.test(entered) && entered === getSavedPin()) {
         document.getElementById("unlockPinInput").value = "";
         document.getElementById("unlockPinError").style.display = "none";
         document.getElementById("pinLockOverlay").style.display = "none";
@@ -1551,11 +1551,15 @@ function formatNowDisplayIN() {
       document.getElementById("forgotPinPanelWrap").style.display = "none";
       document.getElementById("unlockPinFormWrap").style.display = "block";
     }
-    function handleConfirmedPinReset() {
+    async function handleConfirmedPinReset() {
       var word = (document.getElementById("resetConfirmWordInput").value || "").trim().toUpperCase();
       if (word !== "RESET") {
         document.getElementById("resetConfirmError").style.display = "block";
         return;
+      }
+      if (window.cbPhoneAccess?.lockReady()) {
+        closeForgotPinPanel();
+        if (!await window.cbPhoneAccess.verify(false)) return;
       }
       try { cb83Storage.removeItem(PIN_STORAGE_KEY); } catch (e) {}
       closeForgotPinPanel();
@@ -2932,6 +2936,7 @@ function toggleSettleUdhaar(id) {
   }
 
   function isBioEnabled() {
+    if (document.documentElement.dataset.platform === 'android') return !!window.cbPhoneAccess?.lockReady();
     return cb83Storage.getItem(BIO_ENABLED_KEY) === "1" && !!cb83Storage.getItem(BIO_CRED_ID_KEY) && !!cb83Storage.getItem(BIO_CRED_ID_KEY + "_account");
   }
 
@@ -2952,6 +2957,7 @@ function toggleSettleUdhaar(id) {
   }
 
   window.registerBiometricFingerprint = async function() {
+    if (document.documentElement.dataset.platform === 'android') return window.cbPhoneAccess?.enable();
     var msgEl = document.getElementById("profBioMsg");
     try {
       var prof = window.cbGetSavedAuth && window.cbGetSavedAuth();
@@ -2988,6 +2994,7 @@ function toggleSettleUdhaar(id) {
   };
 
   window.verifyBiometricFingerprint = async function(isTestOnly) {
+    if (document.documentElement.dataset.platform === 'android') return window.cbPhoneAccess?.verify(!!isTestOnly);
     var msgEl = document.getElementById("profBioMsg");
     var credIdB64 = cb83Storage.getItem(BIO_CRED_ID_KEY) || "";
     try {
@@ -3029,6 +3036,7 @@ function toggleSettleUdhaar(id) {
   };
 
   window.disableBiometricFingerprint = function() {
+    if (document.documentElement.dataset.platform === 'android') return window.cbPhoneAccess?.disable();
     cb83Storage.removeItem(BIO_ENABLED_KEY);
     cb83Storage.removeItem(BIO_CRED_ID_KEY);
     cb83Storage.removeItem(BIO_CRED_ID_KEY + "_account");
@@ -3050,7 +3058,8 @@ function toggleSettleUdhaar(id) {
       loginForm.appendChild(fpBtn);
     }
     var fpLoginBtn = document.getElementById("cbFingerprintLoginBtn");
-    if (fpLoginBtn) fpLoginBtn.style.display = isBioEnabled() ? "block" : "none";
+    if (fpLoginBtn) fpLoginBtn.style.display = (document.documentElement.dataset.platform === 'android' ?
+      window.cbPhoneAccess?.loginReady() : isBioEnabled()) ? "block" : "none";
 
     var pinOverlay = document.getElementById("pinLockOverlay");
     if (pinOverlay && !document.getElementById("pinOverlayFingerprintBtn")) {
@@ -3067,6 +3076,7 @@ function toggleSettleUdhaar(id) {
     }
     var uFpBtn = document.getElementById("pinOverlayFingerprintBtn");
     if (uFpBtn) uFpBtn.style.display = isBioEnabled() ? "block" : "none";
+    window.cbPhoneAccess?.render();
   }
 
   function refreshSecurityBadges() {
@@ -7102,6 +7112,10 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
   window.cbV55OpenReceiptModal=function(){if(receipt70Owner!==receipt70Key()){window.cbV63NewReceipt();receipt70Owner=receipt70Key();}var sel=document.getElementById("v86RateSelect");sel.replaceChildren(new Option("Select saved service",""));getRates58().forEach((r,i)=>sel.add(new Option(r.name+" — ₹"+r.rate,String(i))));sel.onchange=()=>{let r=getRates58()[Number(sel.value)];if(sel.value!==""&&r){document.getElementById("cbV55RecWork").value=r.name;document.getElementById("v87Unit").value=r.rate;document.getElementById("v86Qty").value=1;}};window.cb87Draw();bootstrap.Modal.getOrCreateInstance(document.getElementById('cbV55ReceiptModal')).show();};
 
   window.cb71Bills=receipt70Read;
+  // Cloud sync and receipt history use the same account-scoped helpers as the receipt editor.
+  window.receipt70Read=receipt70Read;
+  window.receipt70Key=receipt70Key;
+  window.receipt63Id=receipt63Id;
   window.cb71Share=function(){var bill=receipt70Read().bills.find(function(x){return x.bill===receipt63Id();});if(!bill){alert('Print/save the receipt first.');return;}var f=bill.fields,total=Number(f.cbV55RecAmt)+Number(f.cbV63Fee||0)-Number(f.cb70Discount||0);var msg=['SERVICE RECEIPT',window.v94BillLabel(bill.bill),new Date(bill.date).toLocaleString('en-IN'),'Customer: '+f.cbV55RecCust,'Service: '+f.cbV55RecWork,'Total: ₹'+total.toFixed(2),f.cbV55RecMode,'Powered by My Cashbook Pro'].join('\n');window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');};
   window.cb70History=function(){try{var sel=document.getElementById('cb70History');sel.replaceChildren(new Option('Select saved receipt',''));receipt70Read().bills.slice().reverse().forEach(function(x){sel.add(new Option(window.v94BillLabel(x.bill)+' · '+x.fields.cbV55RecCust,x.bill));});}catch(e){alert('History unavailable');}};
   window.cb70Restore=function(bill){var x=receipt70Read().bills.find(function(r){return r.bill===bill;});if(!x)return;receipt70Fields.forEach(function(id){document.getElementById(id).value=x.fields[id]||'';});document.getElementById('cbV63Bill').value=x.bill;receipt63Date=new Date(x.date);document.getElementById("v87Lines").value=x.fields.v87Lines||"";window.cb87Draw();};
@@ -7713,7 +7727,7 @@ function render(){const u=account();$('cb77Name').textContent=u?.name||'Account'
 window.cb77Save=function(){try{const d={};fields.forEach(f=>d[f]=$('cb77'+f).value.trim());cb83Storage.setItem(key(),JSON.stringify(d));status('Saved on this device.');}catch(e){status(e.message);}};
 window.cb77Copy=async function(){try{const d=read();const t=fields.map(f=>({Business:'Business',Gst:'Tax ID',Hours:'Hours',Note:'Note'}[f])+': '+(d[f]||'')).join('\n');await navigator.clipboard.writeText(t);status('Business card copied.');}catch(e){status('Copy unavailable: '+e.message);}};
 const old=window.cbRenderFullProfilePage;window.cbRenderFullProfilePage=function(){old.apply(this,arguments);render();};window.addEventListener('online',connection);window.addEventListener('offline',connection);
-})();</script><script id="cb78-profile">(function(){const root=document.getElementById('profilePageSection');let busy=false;root.addEventListener('click',async function(e){const tab=e.target.closest('[data-cb78-tab]');if(tab){root.querySelectorAll('[data-cb78-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===tab)));root.querySelectorAll('[data-cb78-panel]').forEach(p=>p.hidden=p.dataset.cb78Panel!==tab.dataset.cb78Tab);if(tab.dataset.cb78Tab==='security')window.v106RefreshSecurityBadges?.();return;}const b=e.target.closest('[data-cb78-bio]');if(!b||busy)return;const msg=document.getElementById('profBioMsg');busy=true;b.disabled=true;try{const action=b.dataset.cb78Bio;if(action==='enable')await window.registerBiometricFingerprint();else if(action==='test')await window.verifyBiometricFingerprint(true);else if(action==='disable'){if(confirm('Disable biometric lock on this device?'))window.disableBiometricFingerprint();}else if(action==='lock')window.lockAppImmediatelyFromProfile();}catch(err){msg.textContent=err.message||'Security action failed';}finally{busy=false;b.disabled=false;}});})();</script><script id="cb86-settings">
+})();</script><script id="cb78-profile">(function(){const root=document.getElementById('profilePageSection');let busy=false;root.addEventListener('click',async function(e){const tab=e.target.closest('[data-cb78-tab]');if(tab){root.querySelectorAll('[data-cb78-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===tab)));root.querySelectorAll('[data-cb78-panel]').forEach(p=>p.hidden=p.dataset.cb78Panel!==tab.dataset.cb78Tab);if(tab.dataset.cb78Tab==='security')window.v106RefreshSecurityBadges?.();return;}const b=e.target.closest('[data-cb78-bio]');if(!b||busy)return;const msg=document.getElementById('profBioMsg');busy=true;b.disabled=true;try{const action=b.dataset.cb78Bio;if(action==='enable')await window.registerBiometricFingerprint();else if(action==='test')await window.verifyBiometricFingerprint(true);else if(action==='disable'){if(confirm('Disable fingerprint sign-in and biometric lock on this device?'))await window.disableBiometricFingerprint();}else if(action==='lock')window.lockAppImmediatelyFromProfile();}catch(err){msg.textContent=err.message||'Security action failed';}finally{busy=false;b.disabled=false;}});})();</script><script id="cb86-settings">
 (function(){const $=id=>document.getElementById(id), auth=()=>window.cbGetSavedAuth?.(), key='cb86_business';
 function read(){try{return JSON.parse(cb83Storage.getItem(key)||'{}')}catch(e){return {}}}
 window.v86Business=function(){let u=auth()||{},d=read();return Object.assign({business:u.business||u.name||'Business',mobile:u.phone||'',address:u.address||'',csc:u.userId==='USR-923B8656'?'451474720014':'',stamp:''},u.userId==='USR-923B8656'?{mobile:'9883000089'}:{},d)};
@@ -10103,17 +10117,20 @@ if(home)for(const [id,label,icon,v] of [['v114StockAction','Stock & Suppliers','
     <h1>My Cashbook <span>Pro</span></h1>
     <p>Your Personal Finance Manager</p>
     <ul class="cb-blue-features" aria-label="Features">
-      <li><i aria-hidden="true"></i>Accounts</li>
-      <li><i aria-hidden="true"></i>Udhaar</li>
-      <li><i aria-hidden="true"></i>Receipt</li>
-      <li><i aria-hidden="true"></i>Reports</li>
+      <li><button type="button" data-cb-destination="accounts" aria-pressed="false" aria-controls="cb114Destination"><i aria-hidden="true"></i>Accounts</button></li>
+      <li><button type="button" data-cb-destination="udhaar" aria-pressed="false" aria-controls="cb114Destination"><i aria-hidden="true"></i>Udhaar</button></li>
+      <li><button type="button" data-cb-destination="receipt" aria-pressed="false" aria-controls="cb114Destination"><i aria-hidden="true"></i>Receipt</button></li>
+      <li><button type="button" data-cb-destination="reports" aria-pressed="false" aria-controls="cb114Destination"><i aria-hidden="true"></i>Reports</button></li>
     </ul>
+    <div id="cb114Destination" hidden><span role="status" aria-live="polite"></span><button type="button" aria-label="Cancel shortcut">×</button></div>
   </div>
   <div class="cb-blue-bio">
     <details class="cb-blue-help">
       <summary>Set up fingerprint</summary>
-      <p>Sign in with your password first. In <b>Profile → Security</b>, choose <b>Enable fingerprint</b> and follow your phone’s instructions.</p>
+      <p>Sign in once with your password, then choose <b>Enable fingerprint</b> in <b>Profile → Security</b>. If you used the old app lock, link this phone once for sign-in.</p>
+      <button type="button" id="cb114SetupNext">Open Security after login</button>
     </details>
+    <div id="cb114PhoneMessage" role="status" aria-live="polite"></div>
   </div>
 </template>
 <style id="cb-blue-android-style">
@@ -10474,6 +10491,324 @@ if(home)for(const [id,label,icon,v] of [['v114StockAction','Stock & Suppliers','
   inserted.observe(login, {childList:true});
   attachFingerprint();
   gate.classList.add('cb-blue');
+})();
+</script>
+<style id="cb114-shortcuts">
+@media screen {
+ #cbLoginGateOverlay.cb-blue .cb-blue-features button {
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:100%;min-width:0;min-height:48px;border:0;background:none;padding:3px 0;
+    border-radius:13px;color:inherit;font:inherit;line-height:inherit;
+    -webkit-tap-highlight-color:transparent;cursor:pointer;
+ }
+ #cbLoginGateOverlay.cb-blue .cb-blue-features button[aria-pressed=true] {
+    background:linear-gradient(#11396599,#0c386499);box-shadow:inset 0 0 0 1px #52bfff9c;
+    color:#86e7ff;
+ }
+ #cbLoginGateOverlay.cb-blue .cb-blue-features button:active {background:#124378;}
+ #cbLoginGateOverlay.cb-blue .cb-blue-features button[aria-pressed=true] i {
+    box-shadow:0 0 13px #13b7ff44;
+ }
+ #cb114Destination:not([hidden]) {
+    margin:8px 0 -4px;display:flex;align-items:center;justify-content:space-between;
+    gap:6px;text-align:left;padding-left:12px;min-height:42px;font-size:13px;
+    color:#d6eeff;background:#0b2b4c;border:1px solid #255784;border-radius:12px;
+ }
+ #cb114Destination button,#cb114SetupNext {
+    cursor:pointer;color:#78e5ff;background:none;border:none;min-height:44px;min-width:44px;
+    font:inherit;font-weight:650;padding:0 10px;
+ }
+ #cb114Destination button {font-size:22px;line-height:1}
+ #cb114PhoneMessage:not(:empty){font-size:14px;color:#d5ebff;line-height:1.45;margin:9px 0 0;overflow-wrap:anywhere}
+ #cb114LockMessage{color:#e9fbff}
+ html[data-platform=android] #pinLockOverlay{overflow:auto;top:0;left:0;right:0;bottom:0;}
+ html[data-platform=android] #pinLockOverlay .card{margin:auto;}
+ html[data-platform=android] #pinLockOverlay [hidden],#cbLoginGateOverlay.cb-blue [hidden]{display:none!important}
+ @media (max-height:480px){
+   #cbLoginGateOverlay.cb-blue[data-auth-view=login] .cb-blue-features {display:grid;margin-top:7px}
+   #cbLoginGateOverlay.cb-blue .cb-blue-features i{font-size:32px;margin:0 auto 2px}
+   #cbLoginGateOverlay.cb-blue .cb-blue-header {margin-bottom:9px;}
+ }
+}
+</style>
+<script id="cb114-phone-access">
+(function(){
+ 'use strict';
+ if(document.documentElement.dataset.platform!=='android')return;
+ const $=id=>document.getElementById(id);
+ const gate=$('cbLoginGateOverlay'), lock=$('pinLockOverlay');
+ const auth=()=>window.cbGetSavedAuth?.()||null;
+ const active=()=>{const a=auth();return a?.sessionToken&&a.userId?a:null;};
+ const same=a=>!!a&&a.userId===active()?.userId&&a.sessionToken===active()?.sessionToken;
+ const hidden=e=>!!e&&getComputedStyle(e).display==='none';
+ const loginScreen=()=>!active()&&!hidden(gate)&&gate.dataset.authView==='login';
+ const unlocked=()=>!!active()&&hidden(gate)&&hidden(lock);
+ const tell=(el,t)=>{if(el)el.textContent=t;};
+ const pendingKey='cb114.openAfterLogin';
+ const shortcuts={accounts:'Accounts & Transfers',udhaar:'Udhaar Khata',receipt:'CSC Receipt',reports:'Profit Report',security:'Fingerprint setup'};
+ const allowed=k=>Object.prototype.hasOwnProperty.call(shortcuts,k);
+ const links=Array.from(gate.querySelectorAll('[data-cb-destination]'));
+ const hint=$('cb114Destination'), message=$('cb114PhoneMessage');
+ let selected='',busy=false,checking=true,leaving=false;
+ let ready=false,linkedOwner='',slot='',replace=false,needsRelink=false;
+ function pick(key){
+   selected=allowed(key)?key:'';
+   for(const link of links)link.setAttribute('aria-pressed',String(link.dataset.cbDestination===selected));
+   hint.hidden=!selected;
+   tell(hint.querySelector('span'),selected?'Sign in to open '+shortcuts[selected]:'');
+ }
+ links.forEach(link=>link.addEventListener('click',()=>{
+   if(!loginScreen()||busy||$('cbLoginSubmitBtn').disabled)return;
+   const key=link.dataset.cbDestination;
+   pick(selected===key?'':key);
+ }));
+ hint.querySelector('button').addEventListener('click',()=>pick(''));
+ $('cb114SetupNext').addEventListener('click',()=>{
+   if(!loginScreen())return;
+   pick('security');gate.querySelector('.cb-blue-help').open=false;
+   $('cbLoginEmail').focus();
+ });
+ new MutationObserver(()=>{
+   if(gate.dataset.authView!=='login'){pick('');tell(message,'');}
+ }).observe(gate,{attributes:true,attributeFilter:['data-auth-view']});
+
+ // Only carry a fixed destination through the successful sign-in reload.
+ // No credentials, free-form routes or user-entered values enter the intent.
+ const setAuth=window.cbSetSavedAuth;
+ window.cbSetSavedAuth=function(user){
+   const remember=selected&&loginScreen()&&!leaving;
+   const result=setAuth.apply(this,arguments);
+   try{
+     if(!user)sessionStorage.removeItem(pendingKey);
+     if(remember&&same(user))sessionStorage.setItem(pendingKey,JSON.stringify({owner:user.userId,view:selected,until:Date.now()+120000}));
+   }catch(_){}
+   return result;
+ };
+ const signOut=window.logoutCurrentUserSession;
+ window.logoutCurrentUserSession=function(){
+   leaving=true;pick('');try{sessionStorage.removeItem(pendingKey);}catch(_){}
+   return signOut.apply(this,arguments);
+ };
+ function navigateOnce(){
+   let item;
+   try{item=JSON.parse(sessionStorage.getItem(pendingKey)||'null');sessionStorage.removeItem(pendingKey);}catch(_){return;}
+   const a=active();
+   if(!item||!a||a.userId!==item.owner||!allowed(item.view)||!Number.isFinite(item.until)||item.until<Date.now()||item.until>Date.now()+120000)return;
+   let end;
+   const observe=new MutationObserver(open);
+   function stop(){
+     observe.disconnect();clearTimeout(end);
+     document.removeEventListener('visibilitychange',open);
+   }
+   function open(){
+     if(leaving||!same(a)||Date.now()>=item.until){stop();return;}
+     if(!unlocked()||document.hidden||document.body.classList.contains('cb-v56-privacy-blur'))return;
+     stop();
+     try {
+       if(item.view==='accounts')window.v111OpenAccounts();
+       if(item.view==='udhaar')window.switchView('UDHAAR','navReportsBtn');
+       if(item.view==='receipt')window.cbV55OpenReceiptModal();
+       if(item.view==='reports'){
+         const report=$('v114ReportAction');
+         if(report)report.click();else window.switchView('ANALYTICS','navAnalyticsBtn');
+       }
+       if(item.view==='security'){
+         window.switchView('PROFILE','navProfileBtn');
+         document.querySelector('[data-cb78-tab="security"]').click();
+         $('profBioStatusBadge').scrollIntoView({block:'center'});
+       }
+     }catch(_){window.showAlert?.('Please open '+shortcuts[item.view]+' from Home.');}
+   }
+   for(const el of [gate,lock,document.body])observe.observe(el,{attributes:true,attributeFilter:['style','hidden','class']});
+   document.addEventListener('visibilitychange',open);
+   end=setTimeout(stop,Math.max(0,item.until-Date.now()));
+   open();
+ }
+
+ const enrolled=()=>ready&&!!linkedOwner&&linkedOwner===active()?.userId;
+ const loginReady=()=>!active()&&ready&&!linkedOwner;
+ const legacy=()=>{
+   try{return !!active()&&cb83Storage.getItem('cb_biometric_cred_id_v15')==='native-v73'&&cb83Storage.getItem('cb_biometric_enabled_v15')==='1';}
+   catch(_){return false;}
+ };
+ function clearOld(){
+   for(const k of ['cb_biometric_enabled_v15','cb_biometric_cred_id_v15','cb_biometric_cred_id_v15_account']){
+     try{cb83Storage.removeItem(k);}catch(_){}
+   }
+ }
+ const baseBadges=window.v106RefreshSecurityBadges;
+ function render(){
+   const login=$('cbFingerprintLoginBtn'),unlock=$('pinOverlayFingerprintBtn');
+   const canUnlock=enrolled()||legacy();
+   if(login){login.style.display=loginReady()?'block':'none';login.disabled=busy||checking;}
+   if(unlock){unlock.style.display=canUnlock?'block':'none';unlock.disabled=busy||checking;}
+   if(active())baseBadges?.();
+   const profile=document.querySelector('[data-cb78-panel="security"]');
+   if(profile){
+     const en=profile.querySelector('[data-cb78-bio="enable"]'),off=profile.querySelector('[data-cb78-bio="disable"]');
+     en.disabled=busy||checking;
+     en.hidden=enrolled()&&!needsRelink;
+     en.textContent=legacy()||slot?'Set up fingerprint again':'Enable fingerprint';
+     off.hidden=!canUnlock&&!slot;
+     if(legacy()&&!enrolled())tell($('profBioStatusBadge'),'App lock only');
+     if(needsRelink)tell($('profBioStatusBadge'),'Setup required');
+   }
+   const hasPin=/^\d{6}$/.test(getSavedPin());
+   const pinForm=$('unlockPinFormWrap')?.querySelector('form');
+   if(pinForm)pinForm.hidden=!hasPin;
+   const subtitle=lock?.querySelector('p');
+   if(subtitle)subtitle.textContent=hasPin?'Enter your 6-digit security PIN':'Verify your identity to unlock';
+ }
+ function notify(text,isTest=false){
+   const el=!hidden(lock)?$('cb114LockMessage'):!hidden(gate)?message:$('profBioMsg');
+   tell(el,text);
+   if(el&&text&&(!hidden(gate)||isTest))el.scrollIntoView({block:'nearest'});
+ }
+ function errorText(e){
+   const key=e?.message||'';
+   const msgs={
+     MISSING:'Update the Android APK to enable fingerprint sign-in.',
+     NOT_ENROLLED:'Add a fingerprint in your phone’s Security settings first.',
+     DEVICE_UNAVAILABLE:'A supported strong biometric is required. Check Android Security settings or use your password.',
+     ENDPOINT:'Check the Cashbook server address. Fingerprint login needs the linked Apps Script URL.',
+     RELINK:'Use your password. In Profile → Security, disable fingerprint if it is still on, then enable it again.',
+     NETWORK:'Could not reach Cashbook. Check your internet connection and retry.',
+     SERVER:'Update and redeploy the main Code.gs, then try again.',
+     BUSY:'Finish the current fingerprint prompt first.',
+     DIFFERENT:'This phone is linked to a different account. Use your password to sign in.',
+     LIMIT:'Device limit reached. Sign out other sessions in Security, then enable again.'
+   };
+   return msgs[key]||(key.startsWith('PROMPT: ')?key.slice(8):'Fingerprint failed. Try again or use your password.');
+ }
+ const endpoint=()=>getConfiguredGasUrl();
+ function native(mode,owner='',id='',url=endpoint()){
+   const plugin=window.Capacitor?.Plugins?.PhoneLogin;
+   if(typeof plugin?.access!=='function')throw Error('MISSING');
+   return plugin.access({mode,owner,slot:id,url});
+ }
+ function manage(a,op,fields={}){
+   if(!same(a)||leaving||!navigator.onLine)throw Error('NETWORK');
+   return new Promise((resolve,reject)=>callGasJsonp('v114Phone',{op,owner:a.userId,...fields},r=>{
+     if(r?.ok&&r.deviceLogin===1&&(!fields.slot||r.slot===fields.slot))resolve(r);
+     else reject(Error(/Device limit/.test(r?.error||'')?'LIMIT':'SERVER'));
+   },()=>reject(Error('NETWORK'))));
+ }
+ async function init(){
+   const a=active();
+   try{
+     const status=await native('status',a?.userId||'');
+     if(a?!same(a):!!active())return;
+     ready=!!status.ready;linkedOwner=a?.userId||'';slot=status.slot||'';replace=!!status.replace;
+     if(legacy()&&!ready)tell($('profBioMsg'),'The old setting only locks the app. Set up fingerprint again to sign in on this phone.');
+   }catch(e){
+     if(active())tell($('profBioMsg'),errorText(e));
+     else tell(message,errorText(e));
+   }finally{checking=false;render();}
+ }
+ async function enable(){
+   const a=active(), url=endpoint();
+   if(!a||!unlocked()||busy||checking)return false;
+   if(!confirm((replace?'This will replace the fingerprint link for another account on this phone. ':'')+
+     'Allow sign-in for 30 days, including after Logout? Anyone whose strong biometric is registered on this phone can open this account. Use only on a personal device.'))return false;
+   busy=true;render();notify('Checking the server…');
+   let registration,committed=false;
+   try{
+     await manage(a,'status');
+     if(!same(a)||!unlocked()||leaving||url!==endpoint())return false;
+     notify('Verify your fingerprint on the phone.');
+     registration=await native('prepare',a.userId,'',url);
+     if(!same(a)||!unlocked()||leaving||url!==endpoint())return false;
+     notify('Linking this phone…');
+     await manage(a,'enable',{slot:registration.slot,hash:registration.hash});
+     if(!same(a)||!unlocked()||leaving||url!==endpoint())return false;
+     await native('commit',a.userId,registration.slot,url);
+     committed=true;
+     if(!same(a)||leaving)return false;
+     const old=slot;
+     ready=true;linkedOwner=a.userId;slot=registration.slot;replace=false;needsRelink=false;
+     clearOld();
+     if(old&&old!==slot&&navigator.onLine)manage(a,'disable',{slot:old}).catch(()=>{});
+     notify('Fingerprint enabled. Use Test fingerprint or Lock now to check it.');
+     return true;
+   }catch(e){if(same(a))notify(errorText(e));return false;}
+   finally{
+     if(registration&&!committed){
+       try{await native('discard',a.userId,registration.slot,url);}catch(_){}
+       if(same(a)&&!leaving&&navigator.onLine&&url===endpoint())manage(a,'disable',{slot:registration.slot}).catch(()=>{});
+     }
+     busy=false;render();
+   }
+ }
+ async function disable(){
+   const a=active(),old=slot;
+   if(!a||busy||checking||!unlocked())return;
+   busy=true;render();
+   try{
+     if(old)await native('forget',a.userId,old);
+     if(!same(a)||leaving)return;
+     ready=false;slot='';needsRelink=false;clearOld();notify('Fingerprint removed from this phone.');
+     if(old){
+       try{await manage(a,'disable',{slot:old});}
+       catch(_){notify('Removed from this phone. Server removal not confirmed. Sign out other sessions when online.');}
+     }
+   }catch(e){if(same(a))notify(errorText(e));}
+   finally{busy=false;render();}
+ }
+ async function verify(testOnly){
+   if(busy||checking||leaving)return false;
+   const a=active(),url=endpoint();
+   const login=!a&&!testOnly&&loginScreen()&&loginReady();
+   if(!login&&(!a||(!enrolled()&&!legacy())||(!testOnly&&hidden(lock))||(testOnly&&!unlocked())))return false;
+   const submit=$('cbLoginSubmitBtn');
+   if(login&&submit.disabled)return false;
+   if(login&&!navigator.onLine){notify(errorText(Error('NETWORK')));return false;}
+   busy=true;render();notify(login?'Verify on your phone to sign in…':'Verify your identity…');
+   if(login)submit.disabled=true;
+   try{
+     if(login){
+       const result=await native('login','','',url);
+       if(!loginScreen()||leaving||url!==endpoint())return false;
+       const u=result?.user;
+       if(!/^USR-[A-Z0-9]{1,48}$/.test(u?.userId||'')||!/^[a-f0-9-]{72}$/i.test(u?.sessionToken||''))throw Error('RELINK');
+       const id=$('cbLoginEmail').value.trim().toLowerCase();
+       const phone=s=>String(s||'').replace(/[\s()-]/g,'').replace(/^(?:\+91|91)(?=\d{10}$)/,'');
+       if(id&&id!==String(u.email).toLowerCase()&&(!/^\d{10}$/.test(phone(id))||phone(id)!==phone(u.phone)))throw Error('DIFFERENT');
+       window.cbSetSavedAuth(u);
+       if(!same(u))throw Error('RELINK');
+       notify('Opening Cashbook…');location.reload();return true;
+     }
+     if(enrolled())await native('verify',a.userId,slot,url);
+     else await window.Capacitor.Plugins.DeviceTools.authenticate();
+     if(!same(a)||leaving||url!==endpoint())return false;
+     if(testOnly){notify('Fingerprint verified.',true);return true;}
+     if(!hidden(lock)&&hidden(gate)){
+       $('unlockPinInput').value='';$('unlockPinError').style.display='none';
+       notify('');lock.style.display='none';return true;
+     }
+     return false;
+   }catch(e){
+     if(!leaving&&(login?loginScreen():same(a))){
+       if(e?.message==='RELINK'){
+         if(login)ready=false;
+         else needsRelink=true;
+       }
+       notify(errorText(e),testOnly);
+     }
+     return false;
+   }
+   finally{busy=false;if(login)submit.disabled=false;render();}
+ }
+ window.v106RefreshSecurityBadges=render;
+ window.cbPhoneAccess={enable,disable,verify,loginReady,lockReady:()=>enrolled()||legacy(),render};
+ const fallback=document.createElement('button');
+ fallback.type='button';fallback.className='btn btn-link text-info w-100 mt-2';fallback.textContent='Sign out and use password';
+ fallback.onclick=()=>{if(!busy&&confirm('Sign out of this session?'))window.logoutCurrentUserSession();};
+ const lockMessage=document.createElement('div');
+ lockMessage.id='cb114LockMessage';lockMessage.className='small text-center mt-2';lockMessage.setAttribute('role','status');
+ $('unlockPinFormWrap').append(lockMessage,fallback);
+ new MutationObserver(()=>{if(!hidden(lock))render();}).observe(lock,{attributes:true,attributeFilter:['style']});
+ window.addEventListener('DOMContentLoaded',init,{once:true});
+ window.addEventListener('load',()=>setTimeout(navigateOnce,0),{once:true});
 })();
 </script>
 </body>
