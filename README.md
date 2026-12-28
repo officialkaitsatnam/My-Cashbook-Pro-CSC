@@ -1,13 +1,10 @@
-# My Cashbook Pro CSC V114.0.0
-Business Manager — Web, Android and Windows.
+# My Cashbook Pro CSC · V115.0.0
 
-V114 adds stock, supplier payable tracking, reviewed bank reconciliation to an existing Statement entry, and gross margin / separate CSC service margin reports. The V113.1 professional login, all original accounting screens and receipt layouts are retained. Main Code.gs update and redeployment required. See V114-UPDATE-GUIDE.md.
+**पहले [V115-UPDATE-GUIDE.md](V115-UPDATE-GUIDE.md) पढ़ें।** इसमें पुराना डेटाबेस रखते हुए मुख्य Apps Script, Gmail sync और GitHub को अपडेट करने का क्रम दिया है। यह Web, Android और Windows का पूरा सोर्स पैकेज है। लॉगिन से पहले पुरानी कॉपीराइट लाइन जानबूझकर रखी गई है। ऐप के अंदर और बिल्ड में V115 दिखता है।
 
-Built on the delivered V112 source. Home shows Total Credit, Total Debit and Closing Balance for the selected accounting month, using existing confirmed Statement values. Pending entries are shown separately.
+- CSC Receipt में एक बार कन्फर्म करने पर Cash और UPI पेमेंट Main Statement में और बाकी रकम Udhaar में जाती है। CSC ग्राहक लिंक करना वैकल्पिक है।
+- Home पर Search records, Custom Home, पाँच थीम और Notification Center हैं। Total Credit, Total Debit और Closing Balance बने हुए हैं।
+- Profile में ऑटो लॉक, Smart Tools में नोट गिनने की सुविधा और Profit Report में अनुमानित लाभ देखें।
+- पुराने पेमेंट, प्रिंट और स्टेटमेंट का इस्तेमाल जारी रख सकते हैं। इस अपडेट में SMS पढ़ने की नई अनुमति नहीं जोड़ी गई है।
 
-- CSC Desk: customer profile, explicit links to existing Work Tracker, cloud-saved Receipt and Udhaar records, scheduled appointments, per-day customer token numbering, manually managed scheme deadlines, job cost/collection tracking and reviewed WhatsApp messages. Does not create any accounting entries.
-- Sync Center: check existing pending IDs in batches, retry new main entries with original ID, optional auto-retry of new intentionally offline-queued entries when app is open, online, authenticated and unlocked. Similar/closed-month entries are held for review; Udhaar remains confirmation-only. Old pending journal preserved.
-- Performance: ordinary duplicated in-flight statement loads coalesced, stale login responses rejected, no new Desk read or financial polling on Home. CSC lists paginated to 40. Existing V96 list avoids creating missing sheets just for viewing.
-- Security: invalidate other account sessions explicitly from Profile → Security; OTP-based password reset invalidates earlier sessions. Private per-account journal. No new sensitive Android permissions.
-- V112 Smart Tools and prior receipts/statement print layouts, existing user workbooks, package IDs, and private Gmail helper retained. Update the existing main Code.gs and redeploy V114. Do not change the working private Gmail script.
-- Source ZIP, not compiled APK/EXE. See V114-UPDATE-GUIDE.md and V114-TEST-REPORT.md. Run npm test. Live Apps Script, actual device/installer build testing pending.
+Run `npm test` to run the isolated checks. See [V115-TEST-REPORT.md](V115-TEST-REPORT.md) for coverage and limits. The GitHub Actions workflows build the Android APK and Windows installer. Never commit passwords, signing files, imports containing customer data, or private Gmail settings.

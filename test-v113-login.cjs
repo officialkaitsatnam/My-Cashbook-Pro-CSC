@@ -7,10 +7,10 @@ const ui=html.match(/<script id="v113a-auth-ui">([\s\S]*?)<\/script>/)[1];
 // Ignore only CRLF introduced by Windows checkout, not content edits.
 const sha=x=>crypto.createHash('sha256').update((Buffer.isBuffer(x)?x.toString('utf8'):x).replace(/\r\n/g,'\n'),'utf8').digest('hex');
 let n=0;function t(name,f){f();console.log('V113.1 PASS '+name);n++;}
-t('Original auth JavaScript and private Gmail helper content unchanged (LF-normalized); new backend routes exist',()=>{
+t('Original auth JavaScript and V115 private Gmail helper verified (LF-normalized); new backend routes exist',()=>{
  assert.equal(sha(auth),'82e2b53d80d1954b2f03ddfe1915932c190faca367c7c878c99f7ddc802ccc2f');
  assert.match(fs.readFileSync('Code.gs','utf8'),/action === "v114Business"/);
- assert.equal(sha(fs.readFileSync('bank-sync/GmailBankSync.gs')),'7517c15c7d537908d47249181122110cf8e08c240c685aee829508896bf8f425');
+ assert.equal(sha(fs.readFileSync('bank-sync/GmailBankSync.gs')),'78467aed3ba01f70aa577f8863a4a1fb119e70783ab0116389b7874ccf9188a8');
 });
 t('Existing form bindings, field IDs and validation remain; all fields have label associations',()=>{
  for(const id of ['cbLoginEmail','cbLoginPassword','cbRegName','cbRegEmail','cbRegPhone','cbRegBusiness','cbRegPassword','cbOtpEmail','cbOtpCode','cbOtpNewPass']){

@@ -690,7 +690,7 @@ function getDashboardData_(monthKey) {
   return fresh;
 }
 
-function saveTransaction_(payload, heldLock) {
+function saveTransaction_(payload, heldLock, checkout) {
   var lock = heldLock || LockService.getScriptLock();
   try {
     if (!heldLock) lock.waitLock(15000);
@@ -716,6 +716,9 @@ function saveTransaction_(payload, heldLock) {
 
     var requestId = String(payload && payload.cb80Id || "");
     if (rowIndex && (!Number.isInteger(rowIndex) || rowIndex <= headerRow || rowIndex > sh.getLastRow())) throw Error("Entry no longer exists. Refresh before editing.");
+    if (/^CB80-C115-/.test(requestId)&&!checkout) throw Error("Use Smart Receipt to post this entry.");
+    if (/^CB80-R93-/.test(requestId)&&ss.getSheetByName('Checkout_V115')&&v115Journal_(ss).rows.some(function(x){return x.id==='J114-'+requestId.slice(9);})) throw Error('Receipt already linked to checkout');
+    if (rowIndex && sh.getMaxColumns()>=9 && /^CB80-C115-/.test(sh.getRange(rowIndex,9).getValue())) throw Error('Linked receipt entry cannot be edited.');
     if (requestId && !rowIndex) {
       v112ProtectMarker_(ss,requestId);
       if (!/^CB80-[a-zA-Z0-9-]{10,80}$/.test(requestId)) throw Error("Invalid request ID");
@@ -740,11 +743,13 @@ function saveTransaction_(payload, heldLock) {
     } else {
       var nextRow = Math.max(headerRow + 1, sh.getLastRow() + 1);
       var nextSerial = nextRow - headerRow;
+      if(checkout)v115Capacity_(sh,nextRow);
       if (requestId) sh.getRange(nextRow, 1, 1, 9).setValues([[nextSerial, dateObj, desc, cr, dr, 0, cat, typeTag, requestId]]);
       else sh.getRange(nextRow, 1, 1, 8).setValues([[nextSerial, dateObj, desc, cr, dr, 0, cat, typeTag]]);
       savedRowIndex = nextRow;
     }
 
+    if (checkout) return {ok:true,rowIndex:savedRowIndex,monthKey:monthKey};
     recalculateMonthSheet_(sh, headerRow);
     try { SpreadsheetApp.flush(); } catch (eFlush) {}
     try { cbCacheBustAll_(monthKey); } catch (eCache) {}
@@ -762,6 +767,7 @@ function deleteTransaction_(rowIndex, monthKey) {
     var headerRow = findHeaderRow_(sh);
     var rIdx = Number(rowIndex);
     if (rIdx > headerRow && rIdx <= sh.getLastRow()) {
+      if(sh.getMaxColumns()>=9&&/^CB80-C115-/.test(sh.getRange(rIdx,9).getValue()))throw Error('Linked receipt entry cannot be deleted.');
       sh.deleteRow(rIdx);
       recalculateMonthSheet_(sh, headerRow);
     }
@@ -782,6 +788,7 @@ function clearMonthEntries_(monthKey) {
     var count = 0;
     if (lastRow > headerRow) {
       count = lastRow - headerRow;
+      if(sh.getMaxColumns()>=9&&sh.getRange(headerRow+1,9,count,1).getValues().some(function(r){return /^CB80-C115-/.test(r[0]);}))throw Error('This month has linked receipts. Clear blocked.');
       sh.deleteRows(headerRow + 1, count);
       recalculateMonthSheet_(sh, headerRow);
     }
@@ -1333,6 +1340,8 @@ function handleBridgeRequest_(e) {
       result=cb114ManagePhone_(parsedPost);
     } else if (["v107GmailIngest","v107Import","v107List","v107Review","v107Key"].indexOf(action)>=0) {
       result=v107Bank_(params,action);
+    } else if (action === "v115Service") {
+      result=v115Service_(params);
     } else if (action === "v114Business") {
       result=v114Business_(params);
     } else if (action === "v114Reconcile") {
@@ -2074,6 +2083,7 @@ function v107Bank_(p,action){
     if(action==='v107GmailIngest'){
       // Re-check inside lock to make revocation race-safe; this key grants inbox write only.
       cb83Account_=v107GmailAccount_(p.importKey);
+      if(p.summary115)return v115Heartbeat_(p.summary115);
       return v107Import_(p,'gmail');
     }
     if(!cb83Account_)throw Error('Authentication required');
@@ -2156,7 +2166,7 @@ function v112Pick_(book,idx,key){
   return r;
 }
 function v112SystemRow_(r){
-  return /opening balance|udhaar settlement/i.test(String(r[6]||''))||/\[UDH_SETTLE:/.test(String(r[2]||''))||/^CB80-(?:B107|S112|R93)-/.test(String(r[8]||''));
+  return /opening balance|udhaar settlement/i.test(String(r[6]||''))||/\[UDH_SETTLE:/.test(String(r[2]||''))||/^CB80-(?:B107|S112|R93|C115)-/.test(String(r[8]||''));
 }
 function v112ActiveLinks_(records){
   var map=Object.create(null);
@@ -2180,6 +2190,10 @@ function v112ProtectMarker_(ss,id){
   if(v112Records_(ss).some(function(a){return a.data.type==='delete'&&a.data.status!=='restored'&&a.data.marker===id;}))throw Error('Entry is in Recycle Bin; use Restore instead of resubmitting.');
 }
 function v112UdhaarGuard_(ss,id,kind){
+  if(/^UDH-115-/.test(id)){
+    if(kind!=='settle')throw Error('Linked receipt Udhaar cannot be edited or deleted. Use payment or settlement.');
+    v115CheckDue_(ss,id);
+  }
   var p=v112Records_(ss).filter(function(a){return a.data.type==='partial'&&a.data.udhaarId===String(id||'');});
   if(p.some(function(a){return a.data.status!=='done';}))throw Error('Partial payment awaiting confirmation. Retry it in Smart Tools.');
   if(p.length&&kind!=='settle')throw Error('This Udhaar has partial payment history. Edit/delete blocked to protect accounting.');
@@ -2221,6 +2235,7 @@ function v112RecurringDrafts_(records,month,now){
 function v112Partial_(ss,records,p,lock){
   var id=v112Id_(p.id),old=records.find(function(a){return a.data.id===id;}),date=v107Date_(p.date),paise=v111Paise_(p.paise,false),udhId=String(p.udhaarId||'');
   if(!udhId||udhId.length>120)throw Error('Invalid Udhaar');
+  if(/^UDH-115-/.test(udhId))v115CheckDue_(ss,udhId);
   if(old&&(old.data.type!=='partial'||old.data.udhaarId!==udhId||old.data.paise!==paise||old.data.date!==date))throw Error('Request ID conflict');
   if(old&&old.data.status==='done')return {ok:true,status:'done',remaining:old.data.remaining};
   if(records.some(function(a){return a.data.type==='partial'&&a.data.udhaarId===udhId&&a.data.status!=='done'&&a.data.id!==id;}))throw Error('Retry the earlier unconfirmed payment first');
@@ -2523,7 +2538,7 @@ function v113Append_(ss,rows,event){
   if(rows.length>=5000)throw Error('CSC journal full; export and contact support');
   var sh=ss.getSheetByName('CSC_V113');if(!sh){sh=ss.insertSheet('CSC_V113');sh.getRange(1,1).setValue('CSC desk journal V113');sh.hideSheet();}
   var j=JSON.stringify(event);if(j.length>10000)throw Error('CSC record too large');
-  sh.getRange(sh.getLastRow()+1,1).setValue(j);SpreadsheetApp.flush();
+  var next=sh.getLastRow()+1;v115Capacity_(sh,next);sh.getRange(next,1).setValue(j);SpreadsheetApp.flush();
 }
 function v113State_(rows){
   var s={customers:Object.create(null),appointments:Object.create(null),tokens:Object.create(null),deadlines:Object.create(null),links:Object.create(null),costs:Object.create(null)};
@@ -2620,6 +2635,187 @@ function v113Desk_(p){
 
 // V111 account movement register. Separate from monthly ledger; never posts income or expenses.
 // User-configured balances are not bank-verified and are not silently inferred from past ledgers.
+// V115. All books are derived from the verified session. A Gmail import key
+// can report aggregate counters only, never read any user record.
+function v115Heartbeat_(stats) {
+  var x={at:Date.now()};
+  ['scanned','recognized','added','merged','repeat','empty','unmatched','unsupported'].forEach(function(k){
+    x[k]=v114Int_(stats[k],0,1000);
+  });
+  if(x.recognized+x.empty+x.unmatched+x.unsupported!==x.scanned||x.added+x.merged+x.repeat!==x.recognized)throw Error('Invalid Gmail counters');
+  PropertiesService.getScriptProperties().setProperty('GMAIL_RUN_115_'+cb83Account_.id,JSON.stringify(x));
+  return {ok:true};
+}
+function v115Capacity_(sh,row){
+  if(!sh.getMaxRows)return;
+  var limit=sh.getMaxRows();if(row>limit)sh.insertRowsAfter(limit,Math.max(100,row-limit));
+}
+function v115Journal_(ss){return v114Journal_(ss,'Checkout_V115','Cashbook checkout V115');}
+function v115Bill_(p){
+  var uuid=String(p.uuid||'');
+  if(!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(uuid))throw Error('Invalid receipt ID');
+  var party=v113Text_(p.party,120),mobile=v113Text_(p.mobile||'',10,true);
+  if(/^[=+@-]/.test(party)||mobile&&!/^\d{10}$/.test(mobile))throw Error('Check name and 10 digit mobile');
+  if(!Array.isArray(p.lines)||!p.lines.length||p.lines.length>100)throw Error('Confirm 1 to 100 services');
+  var gross=0,lines=p.lines.map(function(l){
+    var item={name:v113Text_(l.name,120),qty:v114Int_(l.qty,1,100000),rate:v113Fee_(l.rate)};
+    gross=v113Fee_(gross+item.qty*item.rate);return item;
+  });
+  var discount=v113Fee_(p.discount),total=gross-discount,cash=v113Fee_(p.cash),upi=v113Fee_(p.upi),due=total-cash-upi;
+  if(total<=0||due<0||due!==p.due)throw Error('Payment or discount does not match the bill');
+  var client=p.customer==='new'?'new':p.customer?v113Id_(p.customer):'';
+  var f={cbV55RecCust:party,cbV55RecAmt:(gross/100).toFixed(2),cbV55RecWork:lines.map(function(l){return l.name+' × '+l.qty;}).join('; '),
+    cbV63Mobile:mobile,cbV63Utr:v113Text_(p.utr||'',80,true),cbV63Txn:v113Text_(p.txn||'',80,true),cbV63Fee:'0',
+    cbV55RecMode:[cash?'Cash '+(cash/100).toFixed(2):'',upi?'UPI '+(upi/100).toFixed(2):'',due?'Due '+(due/100).toFixed(2):''].filter(Boolean).join(' / '),
+    cb70Discount:(discount/100).toFixed(2),v92Address:v113Text_(p.address||'',350,true),v87Lines:JSON.stringify(lines)};
+  return {uuid:uuid,date:v112CalendarDate_(p.date),fields:f,cash:cash,upi:upi,due:due,total:total,customer:client};
+}
+function v115Checkout_(ss,p,lock){
+  var j=v115Journal_(ss),b=v115Bill_(p),id='J114-'+b.uuid,bill='R93-'+b.uuid,uid='UDH-115-'+b.uuid,
+      signature=JSON.stringify(b),at=Date.now(),month=b.date.slice(0,7);
+  var old=j.rows.findIndex(function(e){return e.id===id;}),record=j.rows[old];
+  if(record&&record.signature!==signature)throw Error('This request already has different details. Open Pending checkouts.');
+  var receipt={bill:bill,date:new Date(record?record.at:at).toISOString(),fields:b.fields,checkout:{cash:b.cash,upi:b.upi,due:b.due}};
+  function result(){return {ok:true,receipt:receipt,customer:record.customer||'',date:b.date};}
+  if(record&&record.status==='done')return result();
+  if(!record&&b.date!==v113Today_())throw Error('Use today’s date for a new checkout. Check the phone clock.');
+  if(v112LaterMonth_(ss,month))throw Error('Later ledger already exists. Check opening balances before posting.');
+  if(signature.length>10800||JSON.stringify(receipt).length>19500)throw Error('Bill too long. Use shorter service names.');
+  var book=v112LedgerRows_(ss,month),f=b.fields,who=f.cbV55RecCust,label='R-'+b.uuid.replace(/-/g,'').slice(0,12).toUpperCase();
+  var cloud=ss.getSheetByName('Receipt_Cloud_V93'),json=JSON.stringify(receipt);
+  if(cloud&&cloud.getRange(1,1).getValue()!=='Receipt ID')throw Error('Check cloud receipt sheet before checkout');
+  var previous=cloud&&cloud.getLastRow()>1?cloud.getRange(2,1,cloud.getLastRow()-1,2).getValues().filter(function(r){return r[0]===bill;}):[];
+  if(!previous.length&&cloud&&cloud.getLastRow()>=10001)throw Error('Receipt history limit. Export and review before saving.');
+  if(previous.length&&(!record||previous.length!==1||previous[0][1]!==json))throw Error('Receipt already exists with other details');
+  var desk=b.customer?v113Rows_(ss):[],s=v113State_(desk),client=b.customer==='new'?'D113-'+b.uuid:b.customer,person=s.customers[client];
+  if(client){
+    if(b.customer==='new'&&!person){
+      if(v114Values_(s.customers).length>=1000)throw Error('Customer limit reached');
+      if(f.cbV63Mobile&&v114Values_(s.customers).some(function(c){return !c.archived&&c.mobile===f.cbV63Mobile;}))throw Error('This number is already saved. Select the customer first.');
+    }else if(!person||person.archived||person.name!==who||person.mobile!==f.cbV63Mobile)throw Error('Customer details changed. Please reselect.');
+    if(desk.length+3>5000||v114Values_(s.links).filter(function(l){return l.customer===client&&l.ref!==bill&&l.ref!==uid;}).length+(b.due?2:1)>100)throw Error('Customer link limit reached');
+  }
+  if(!record){
+    var same=j.rows.some(function(x){return x.date===b.date&&x.party===who&&x.total===b.total;});
+    var collision=book.rows.some(function(a){
+      var t=a.r[1],d=t instanceof Date?Utilities.formatDate(t,'Asia/Kolkata','yyyy-MM-dd'):String(t).slice(0,10);
+      var paid=v102Paise_(a.r[3]);
+      return d===b.date&&paid>0&&[b.cash,b.upi,b.cash+b.upi].includes(paid)&&!/^opening balance$/i.test(a.r[6]);
+    });
+    if(f.cbV63Utr&&j.rows.some(function(x){return x.utr&&x.utr.toLowerCase()===f.cbV63Utr.toLowerCase();}))throw Error('This UTR already belongs to a checkout. Check history.');
+    if((same||collision)&&p.confirmDistinct!==true)return {ok:false,code:'POSSIBLE_DUPLICATE',error:'A similar bill or credit exists today. Check Main Statement before confirming a separate payment.'};
+    record={id:id,type:'checkout',signature:signature,party:who,total:b.total,date:b.date,utr:f.cbV63Utr,at:at,status:'pending',customer:client};
+    v114Append_(ss,j,record);old=j.rows.length;
+  }
+  // Each step can be repeated after a timeout, using the same immutable bill.
+  function credit(mode,value){
+    if(!value)return;
+    var tx={date:b.date,credit:value/100,debit:0,category:'CSC Services',description:'Receipt '+label+' · '+who+' ['+mode+']',cb80Id:'CB80-C115-'+mode[0]+'-'+b.uuid};
+    var r=saveTransaction_(tx,lock,true);if(!r.ok)throw Error(r.error||'Could not record payment');
+  }
+  credit('Cash',b.cash);credit('UPI',b.upi);
+  if(b.cash||b.upi){
+    var ledger=ss.getSheetByName(monthKeyToTabName_(month));
+    recalculateMonthSheet_(ledger,findHeaderRow_(ledger));
+  }
+  if(b.due){
+    var sh=ensureUdhaarSheet_(ss),note='Receipt '+label+' · '+f.cbV55RecWork.slice(0,140);
+    var existing=sh.getLastRow()>=6?sh.getRange(6,1,sh.getLastRow()-5,9).getValues().filter(function(r){return r[8]===uid;}):[];
+    if(existing.length){
+      if(existing.length!==1||String(existing[0][2])!==who||existing[0][3]!==note||v102Paise_(existing[0][4])!==b.due)throw Error('Check existing linked Udhaar');
+    }else{
+      var row=Math.max(6,sh.getLastRow()+1),dt=Utilities.formatDate(new Date(record.at),'Asia/Kolkata','dd/MM/yyyy hh:mm a');
+      v115Capacity_(sh,row);
+      sh.getRange(row,1,1,9).setValues([[row-5,dt,who,note,b.due/100,0,'⏳ PENDING','',uid]]);
+      formatUdhaarSheetRows_(sh,row);
+    }
+  }
+  if(!previous.length){
+    if(!cloud){cloud=ss.insertSheet('Receipt_Cloud_V93');cloud.getRange(1,1,1,2).setValues([['Receipt ID','JSON']]);cloud.hideSheet();}
+    var rNext=cloud.getLastRow()+1;v115Capacity_(cloud,rNext);
+    cloud.getRange(rNext,1,1,2).setValues([[bill,json]]);
+  }
+  if(client){
+    function add(event){
+      event.at=record.at;event.signature=JSON.stringify([bill,event.type,event.kind||'']);
+      v113Append_(ss,desk,event);desk.push(event);
+    }
+    if(!person)add({type:'customer',key:client,id:client,name:who,mobile:f.cbV63Mobile,archived:false,note:''});
+    function link(kind,ref){
+      var prev=s.links[kind+'|'+ref];if(prev){if(prev.customer!==client)throw Error('Link conflict');return;}
+      add({type:'link',id:'D113-'+Utilities.getUuid(),kind:kind,ref:ref,customer:client});
+    }
+    link('receipt',bill);if(b.due)link('udhaar',uid);
+  }
+  SpreadsheetApp.flush();cbCacheBustAll_(month);
+  record.status='done';ss.getSheetByName(j.name).getRange(old+2,1).setValue(JSON.stringify(record));SpreadsheetApp.flush();
+  return result();
+}
+function v115Summary_(ss){
+  var accounts=v113State_(v113Rows_(ss)),journal=v115Journal_(ss),inventory=v114StockState_(v114BusinessJournal_(ss).rows);
+  var work=v113Sources_(ss,'work').filter(function(w){return ['Pending','Under Process','Completed'].includes(w.status);});
+  var pending=journal.rows.filter(function(x){return x.status==='pending';}).map(function(x){return {uuid:x.id.slice(5),party:x.party,total:x.total,date:x.date};});
+  var products=v114Values_(inventory.products).filter(function(x){return !x.archived&&x.qty<=x.low;});
+  var due=Object.create(null);
+  v112Records_(ss).forEach(function(a){var x=a.data;if(x.type==='due')due[x.udhaarId]=x.date;});
+  return {ok:true,work:work.length,ready:work.filter(function(w){return w.status==='Completed';}).length,low:products.length,
+    products:products.slice(0,8).map(function(x){return x.name;}),due:due,pending:pending,
+    gmail:JSON.parse(PropertiesService.getScriptProperties().getProperty('GMAIL_RUN_115_'+cb83Account_.id)||'null'),
+    customers:v114Values_(accounts.customers).filter(function(x){return !x.archived;}).map(function(x){return {key:x.key,name:x.name,mobile:x.mobile};})};
+}
+function v115Service_(p){
+  if(!cb83Account_)throw Error('Authentication required');
+  var ss=getTargetSpreadsheet_();
+  if(p.op==='summary')return v115Summary_(ss);
+  if(p.op==='search')return v115Search_(ss,p);
+  if(!['checkout','resume','check'].includes(p.op))throw Error('Unknown checkout operation');
+  var lock=LockService.getScriptLock();lock.waitLock(18000);
+  try{
+    if(p.op==='resume'||p.op==='check'){
+      var a=v115Journal_(ss).rows.find(function(r){return r.id==='J114-'+p.uuid;});
+      if(p.op==='check')return {ok:true,status:a?a.status:'missing'};
+      if(!a)throw Error('No checkout found. Retry the original request.');
+      var b=JSON.parse(a.signature),f=b.fields;
+      p={uuid:b.uuid,party:f.cbV55RecCust,mobile:f.cbV63Mobile,address:f.v92Address,txn:f.cbV63Txn,utr:f.cbV63Utr,
+        lines:JSON.parse(f.v87Lines),cash:b.cash,upi:b.upi,due:b.due,discount:Math.round(Number(f.cb70Discount)*100),date:b.date,customer:b.customer};
+    }
+    return v115Checkout_(ss,p,lock);
+  }finally{lock.releaseLock();}
+}
+
+function v115Search_(ss,p){
+  var q=v113Text_(p.q,80).toLowerCase().replace(/[,₹]/g,'').trim(),month=v112Month_(p.month),data=[],count=0;
+  if(q.length<2&&!/^\d$/.test(q))throw Error('Enter a name, number or amount.');
+  var start=v114Int_(p.offset||0,0,100000),today=v113Today_();
+  function push(type,name,sub,date,value,match){
+    if([name,sub,date,value==null?'':(value/100).toFixed(2),match].join(' ').toLowerCase().replace(/[,₹]/g,'').indexOf(q)<0)return;
+    if(count++>=start&&data.length<50)data.push({type:type,name:String(name).slice(0,220),sub:String(sub).slice(0,180),date:date||'',value:value});
+  }
+  var people=v113State_(v113Rows_(ss)).customers;
+  v114Values_(people).forEach(function(x){push('Customer',x.name,x.mobile+(x.archived?' · Archived':''),'',null);});
+  v113JsonRows_(ss,'Receipt_Cloud_V93').reverse().forEach(function(x){
+    var f=x.fields||{},v=Math.round(Number(f.cbV55RecAmt)*100)+Math.round(Number(f.cbV63Fee||0)*100)-Math.round(Number(f.cb70Discount||0)*100);
+    push('Receipt',f.cbV55RecCust||'',(f.cbV63Mobile||'')+' · '+(f.cbV55RecWork||'')+' · '+(f.cbV55RecMode||''),Utilities.formatDate(new Date(x.date),'Asia/Kolkata','yyyy-MM-dd'),Number.isSafeInteger(v)?v:null,x.bill+' '+(f.cbV63Utr||''));
+  });
+  v113Sources_(ss,'work').reverse().forEach(function(w){push('Work',w.name,[w.mobile,w.label,w.status].join(' · '),w.date,w.govFee+w.serviceFee);});
+  v113Sources_(ss,'udhaar').reverse().forEach(function(u){push('Udhaar',u.name,u.label+' · '+u.status,u.date,u.remaining);});
+  v112LedgerRows_(ss,month).rows.reverse().forEach(function(a){
+    var r=a.r;push('Statement',r[2],r[6],normalizeRawDate_(r[1],ss.getSpreadsheetTimeZone()),v102Paise_(r[3])-v102Paise_(r[4]));
+  });
+  var inventory=v114StockState_(v114BusinessJournal_(ss).rows);
+  v114Values_(inventory.products).forEach(function(x){push('Stock',x.name,(x.sku||'')+' · Qty '+x.qty,'',x.value);});
+  v114Values_(inventory.suppliers).forEach(function(x){push('Supplier',x.name,(x.mobile||'')+' · Outstanding','',x.due);});
+  v107Records_(v107Sheet_(false)).reverse().forEach(function(a){
+    var x=a.data;push('Bank',x.bank+' · '+x.direction,x.status+(x.refEnd?' · Ref …'+x.refEnd:''),x.date,x.paise);
+  });
+  return {ok:true,total:count,items:data};
+}
+
+function v115CheckDue_(ss,id){
+  var x=v115Journal_(ss).rows.find(function(t){return t.id==='J114-'+id.slice(8);});
+  if(!x||x.status!=='done')throw Error('Complete pending checkout before settling.');
+}
+
 function v111AccountRows_(sh){
   if(!sh)return [];
   if(sh.getRange(1,1).getValue()!=='Account tracking V111')throw Error('Account register sheet name already occupied');
@@ -2862,7 +3058,7 @@ function v114LedgerCandidates_(ss,x,cache){
     else{var str=String(raw||'').trim(),iso=str.match(/^(20\d{2}-\d{2}-\d{2})(?:$|[T ])/),dmy=str.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](20\d{2})(?:$| )/);if(iso)dt=iso[1];else if(dmy)dt=dmy[3]+'-'+dmy[2].padStart(2,'0')+'-'+dmy[1].padStart(2,'0');}
     try{v112CalendarDate_(dt);}catch(err){return false;}
     // Do not use opening balances, settlements, cash, or auto-posted bank entries.
-    if(counts[a.key]!==1||v112SystemRow_(r)||/opening balance|\[Cash\]\s*$/i.test(String(r[2]||''))||dt!==x.date)return false;
+    if(counts[a.key]!==1||(v112SystemRow_(r)&&!/^CB80-C115-U-/.test(r[8]))||/opening balance|\[Cash\]\s*$/i.test(String(r[2]||''))||dt!==x.date)return false;
     var credit=v102Paise_(r[3]),debit=v102Paise_(r[4]);
     return x.direction==='CREDIT'?credit===x.paise&&debit===0:debit===x.paise&&credit===0;
   }).map(function(a){return {month:month,key:a.key,date:x.date,description:String(a.r[2]||'').slice(0,300),category:String(a.r[6]||''),paise:x.paise};});
@@ -2985,3 +3181,5 @@ function cb114PhoneLogin_(p) {
     return {ok:true,user:user};
   } finally {lock.releaseLock();}
 }
+
+

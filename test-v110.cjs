@@ -14,7 +14,7 @@ t('V109 receipt modal, thermal 80/85/A5 renderer, print function and native prin
  [fs.readFileSync('native/DeviceTools.java'),'385d6efc7d9b0da44928aef207ab7c0cb240a4469ef75544fb786517337afe2d']];
  for(const [part,expected] of parts)assert.equal(digest(part),expected);
 });
-t('Private Gmail helper unchanged (LF-normalized)',()=>assert.equal(digest(fs.readFileSync('bank-sync/GmailBankSync.gs')),'7517c15c7d537908d47249181122110cf8e08c240c685aee829508896bf8f425'));
+t('Private Gmail helper with V115 summary (LF-normalized)',()=>assert.equal(digest(fs.readFileSync('bank-sync/GmailBankSync.gs')),'78467aed3ba01f70aa577f8863a4a1fb119e70783ab0116389b7874ccf9188a8'));
 const records=Array.from({length:840},(_,i)=>({row:i+2,data:{id:'B107-'+i.toString(16).padStart(64,'0'),bank:i%2?'HDFC':'SBI',direction:i%3?'CREDIT':'DEBIT',paise:5000+(i%31),date:'2026-12-'+String(1+(i%28)).padStart(2,'0'),last4:i%5?'1234':'',refHash:i%7===0?'shared-ref':'',refEnd:'',status:i%7===1?'ignored':i%5?'pending':'posted',created:i,origins:[{type:'gmail'}]}}));
 t('Indexed duplicate candidates exactly match the original full scan, including reference and ignored cases',()=>{
  const candidates=c.v110BankCandidates_(records);
@@ -32,12 +32,12 @@ t('Only read-only bank list has shorter lock wait; mutations retain full origina
  assert.deepEqual(waits,[6000,20000,20000,20000]);
 });
 t('No new sensitive Android permissions, package identity and all release versions match',()=>{
- assert.equal(require('./package.json').version,'114.0.0');
- assert.equal(require('./manifest.json').version,'114.0.0');
+ assert.equal(require('./package.json').version,'115.0.0');
+ assert.equal(require('./manifest.json').version,'115.0.0');
  assert.equal(require('./capacitor.config.json').appId,'com.mycashbook.pro');
- assert.equal(require('./desktop/src-tauri/tauri.conf.json').version,'114.0.0');
+ assert.equal(require('./desktop/src-tauri/tauri.conf.json').version,'115.0.0');
  assert.equal(require('./desktop/src-tauri/tauri.conf.json').identifier,'com.mycashbookpro.csc.desktop');
- assert.match(fs.readFileSync('.github/workflows/build-test-apk.yml','utf8'),/versionCode 115/);
+ assert.match(fs.readFileSync('.github/workflows/build-test-apk.yml','utf8'),/versionCode 116/);
  assert.doesNotMatch(fs.readFileSync('native/BankSms.java','utf8'),/READ_SMS|RECEIVE_SMS|PluginMethod/);
 });
 t('Payment QR saved explicitly in the original account-scoped settings; invalid link blocked',()=>{
