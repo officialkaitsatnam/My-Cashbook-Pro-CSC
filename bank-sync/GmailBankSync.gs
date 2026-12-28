@@ -185,9 +185,9 @@ function gmailBankHasInlineText_(p){
   return (p.parts||[]).some(gmailBankHasInlineText_);
 }
 
-function gmailBankSend_(cfg,items){
-  if(!items.length)return {added:0,merged:0,repeat:0};
-  var r=UrlFetchApp.fetch(cfg.url,{method:'post',contentType:'application/json',payload:JSON.stringify({action:'v107GmailIngest',importKey:cfg.key,items:items}),muteHttpExceptions:true,followRedirects:true});
+function gmailBankSend_(cfg,items,summary115){
+  if(!items.length&&!summary115)return {added:0,merged:0,repeat:0};
+  var r=UrlFetchApp.fetch(cfg.url,{method:'post',contentType:'application/json',payload:JSON.stringify({action:'v107GmailIngest',importKey:cfg.key,items:items,summary115:summary115}),muteHttpExceptions:true,followRedirects:true});
   var data;try{data=JSON.parse(r.getContentText());}catch(e){throw Error('Bank Sync endpoint not ready. Update main Code.gs and deployment.');}
   if(r.getResponseCode()!==200||!data.ok)throw Error('Bank Sync import rejected; verify deployment and private key. No cursor advanced.');
   return data;
@@ -199,7 +199,7 @@ function syncBankGmail(){
     // Overlap one day to tolerate delayed delivery; keep cursor unchanged on failure.
     var since=Math.floor(Math.max(now-cfg.days*86400000,last>0?last-86400000:0)/1000);
     var q='{'+cfg.senders.map(function(s){return 'from:'+s;}).join(' ')+'} after:'+since+' before:'+Math.ceil(now/1000)+' -in:spam -in:trash';
-    var token,seen=0,parsed=0,added=0,merged=0,repeat=0,items=[];
+    var token,unmatched=0,empty=0,seen=0,parsed=0,added=0,merged=0,repeat=0,items=[];
     do{
       var list=Gmail.Users.Messages.list('me',{q:q,maxResults:100,pageToken:token,includeSpamTrash:false});
       for(var item of list.messages||[]){
@@ -207,11 +207,11 @@ function syncBankGmail(){
         var msg=Gmail.Users.Messages.get('me',item.id,{format:'full'}),headers=msg.payload&&msg.payload.headers||[];
         var from=String((headers.find(function(h){return h.name.toLowerCase()==='from';})||{}).value||'').trim().toLowerCase();
         var m=from.match(/<([^<>]+)>\s*$/),sender=m?m[1]:from;
-        if(!Object.prototype.hasOwnProperty.call(cfg.map,sender))continue;
+        if(!Object.prototype.hasOwnProperty.call(cfg.map,sender)){unmatched++;continue;}
         var read=gmailBankRead_(msg),body=read.body;
         if(!body.trim()){
           if(gmailBankHasInlineText_(read.msg.payload)||gmailBankHasInlineText_(msg.payload))throw Error('Bank email body could not be decoded. No cursor advanced. Run diagnoseBankGmail.');
-          continue;
+          empty++;continue;
         }
         var alert=gmailBankParseAlert_(body,{bank:cfg.map[sender],date:Utilities.formatDate(new Date(Number(msg.internalDate)),'Asia/Kolkata','yyyy-MM-dd'),source:'gmail',sourceId:String(msg.id)});
         if(alert){items.push(alert);parsed++;}
@@ -220,6 +220,7 @@ function syncBankGmail(){
       token=list.nextPageToken;
     }while(token);
     var x=gmailBankSend_(cfg,items);added+=x.added;merged+=x.merged;repeat+=x.repeat;
+    gmailBankSend_(cfg,[],{scanned:seen,recognized:parsed,added:added,merged:merged,repeat:repeat,unmatched:unmatched,empty:empty,unsupported:seen-parsed-empty-unmatched});
     cfg.p.setProperty('BANK_SYNC_LAST_OK',String(now));
     console.log('Bank Sync: scanned '+seen+', recognized '+parsed+', new '+added+', merged '+merged+', repeat '+repeat+'.');
   }finally{lock.releaseLock();}
