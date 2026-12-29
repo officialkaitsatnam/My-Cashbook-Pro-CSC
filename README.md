@@ -1,12 +1,15 @@
-# My Cashbook Pro CSC · V116.0.0
+# My Cashbook Pro CSC · V117.0.0
 
-**Bank Alerts** को V115 की मौजूदा Cashbook में जोड़ा गया है। Android APK, Windows और वेब के लिए एक ही UI है। पहले [V116 लगाने की गाइड](V116-UPDATE-GUIDE.md) देखें।
+[हिंदी अपडेट गाइड](V117-UPDATE-GUIDE.md) · [वीडियो की समीक्षा और टेस्ट](V117-TEST-REPORT.md)
 
-- Home → Bank Alerts में HDFC, SBI, Today, Pending, Failed sync, History और Possible duplicates मिलेंगे।
-- Import alert से एक SMS या ईमेल की जानकारी जाँचकर Pending में सेव करें। Confirm करने के बाद ही नई Main Statement एंट्री बनती है। पहले से दर्ज UPI पेमेंट को Find existing entry से मिलाएँ।
-- My alerts में अपने खाते का डेटा दिखता है। Demo data में केवल प्रैक्टिस होती है।
-- मुख्य Code.gs का नया संस्करण उसी मौजूदा Web App पर तैनात करें। V115 का निजी Gmail helper, trigger और manifest वैसे ही रखें। SMS के लिए Share या Paste इस्तेमाल करें।
+V117 वेब, Android और Windows का पूरा सोर्स पैकेज है। इसमें V116 का Bank Alerts और V115 का बिल, स्टॉक, उधार और पेमेंट का संयुक्त हिसाब शामिल है।
 
-GitHub पर पूरा प्रोजेक्ट रखें। अपनी key, पासवर्ड, वास्तविक SMS, ईमेल, बैंक स्टेटमेंट या Android signing files अपलोड न करें। GitHub Actions से APK और Windows installer बनते हैं। यह सोर्स पैकेज है।
+- Home पर महीने का Closing Balance, Total Credit और Total Debit दिखता है। आज के हिसाब में पिछले महीने से आगे आया Opening Balance नहीं जुड़ता।
+- Main Statement में Credit और Debit पूरे लोड किए हुए महीने में खोजते हैं। Clear filters से सभी फ़िल्टर हटते हैं।
+- Bank Alerts में My alerts और Demo data अलग हैं। पहले से दर्ज भुगतान के लिए Find existing entry इस्तेमाल करें। बैंक अलर्ट का कुल और Main Statement का कुल अलग हो सकता है।
+- Customer Receipt History में खोजें और बिल पर टैप करके खोलें। Daily Receipts और Monthly Receipts बिल के समय का Cash, UPI और उधार दिखाते हैं।
+- असली बैंक SMS, ईमेल, import key, पासवर्ड, keystore या ग्राहक की निजी फ़ाइलें सार्वजनिक रिपॉज़िटरी में न डालें।
 
-[टेस्ट और सीमाएँ](V116-TEST-REPORT.md) देखें। V115 की गाइड पुराने वर्जन के संदर्भ के लिए रखी गई है।
+## डेवलपर जाँच
+
+प्रोजेक्ट के सबसे ऊपर वाले फ़ोल्डर में npm test चलाएँ। npm install के बाद npm run build से Android के वेब एसेट और node desktop/prepare.cjs से Windows के एसेट तैयार होते हैं। इनसे इंस्टॉलर बनाने के लिए .github/workflows में तीन मौजूदा GitHub Actions हैं। V115 और V116 की गाइड पिछले संस्करणों के संदर्भ के लिए हैं। नया अपडेट V117-UPDATE-GUIDE.md से शुरू करें।

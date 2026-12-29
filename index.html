@@ -378,7 +378,7 @@ var cb83Storage = (function(){
         <button type="button" class="btn-close" onclick="hideAlert()"></button>
       </div>
 
-      <section id="cb64Home" class="no-print"><div id="cb65SaveStatus" class="cb65-status" role="status" hidden></div><div class="cb67-summary"><div class="cb67-card cb67-credit"><span class="cb67-icon"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i></span><div class="cb67-copy"><small>Total Credit</small><strong class="cb64-value" data-cb64-source="totalCredit">—</strong><small class="cb67-note">Credit (+)</small></div></div><div class="cb67-card cb67-debit"><span class="cb67-icon"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i></span><div class="cb67-copy"><small>Total Debit</small><strong class="cb64-value" data-cb64-source="totalDebit">—</strong><small class="cb67-note">Debit (−)</small></div></div><div class="cb67-card cb67-balance"><span class="cb67-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><div class="cb67-copy"><small>Closing Balance</small><strong class="cb64-value" data-cb64-source="netBalance">—</strong><small class="cb67-note">As on Date</small></div></div></div><small class="text-muted" data-cb64-source="statementSyncStatus61" role="status">Waiting for sync</small><h2 class="cb64-title">Quick Actions</h2><div class="cb64-grid"><button type="button" class="cb64-action" onclick="window.cbDirectOpenEntryModal('CREDIT',this)"><i class="fa-solid fa-plus-circle" aria-hidden="true"></i><span>Credit (+)</span></button><button type="button" class="cb64-action" onclick="window.cbDirectOpenEntryModal('DEBIT',this)"><i class="fa-solid fa-minus-circle" aria-hidden="true"></i><span>Debit (-)</span></button><button type="button" class="cb64-action" onclick="window.cbV44OpenAddUdhaarPopup()"><i class="fa-solid fa-book" aria-hidden="true"></i><span>Add Udhaar</span></button><button type="button" class="cb64-action" onclick="switchView('STATEMENT','navStatementBtn')"><i class="fa-solid fa-list" aria-hidden="true"></i><span>Main Statement</span></button><button type="button" class="cb64-action" onclick="switchView('UDHAAR','navReportsBtn')"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Udhaar Statement</span></button><button type="button" class="cb64-action" onclick="window.cbV56OpenQrModal()"><i class="fa-solid fa-qrcode" aria-hidden="true"></i><span>UPI QR</span></button><button type="button" class="cb64-action" onclick="window.cbV55OpenPartySummary()"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Balance Sheet</span></button><button type="button" class="cb64-action" onclick="window.cbV56OpenRateCard()"><i class="fa-solid fa-tags" aria-hidden="true"></i><span>Rate Card</span></button><button type="button" class="cb64-action" onclick="window.cbV55OpenReceiptModal()"><i class="fa-solid fa-receipt" aria-hidden="true"></i><span>CSC Receipt</span></button><button type="button" class="cb64-action" onclick="window.cbV55OpenToolsModal()"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>UPI / Galla / Backup</span></button><button type="button" class="cb64-action" onclick="window.cbV56OpenDayEnd()"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>Day-End</span></button><button type="button" class="cb64-action" onclick="switchView('ANALYTICS','navAnalyticsBtn')"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Analytics</span></button><button type="button" class="cb64-action" onclick="switchView('TOOLS','navToolsBtn')"><i class="fa-solid fa-wrench" aria-hidden="true"></i><span>Tools</span></button><button type="button" class="cb64-action" onclick="window.cbV56TogglePrivacy()"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i><span>Privacy</span></button><button type="button" class="cb64-action" onclick="loadData();syncUdhaarFromCloud(true)"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i><span>Refresh</span></button><button type="button" class="cb64-action" onclick="cb71Open('work')"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>Work Tracker</span></button><button type="button" class="cb64-action" onclick="cb71Open('customers')"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Customers</span></button><button type="button" class="cb64-action" onclick="cb72Open('backup')"><i class="fa-solid fa-box-archive" aria-hidden="true"></i><span>Backup &amp; Restore</span></button><button type="button" class="cb64-action" onclick="cb72Open('income')"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>Service Income</span></button><button type="button" class="cb64-action" onclick="cb71Open('reports')"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Receipt Reports</span></button></div><div class="cb64-grid cb67-secondary"><div class="cb64-tile "><small>Opening Balance</small><strong class="cb64-value" data-cb64-source="cbStripOpeningVal">—</strong></div><div class="cb64-tile "><small>Today Credit / Debit</small><strong class="cb64-value" data-cb64-source="cbStripTodayVal">—</strong></div><div class="cb64-tile cb64-green"><small>Monthly Income</small><strong class="cb64-value" data-cb64-source="cbStripMonthIncVal">—</strong></div><div class="cb64-tile cb64-red"><small>Monthly Expenses</small><strong class="cb64-value" data-cb64-source="cbStripMonthExpVal">—</strong></div></div><h2 class="cb64-title">Udhaar Khata · All dates</h2><div class="cb64-grid"><div class="cb64-tile cb64-green"><small>Total Lena</small><strong class="cb64-value" data-cb64-source="udhaarLenaTotal">—</strong></div><div class="cb64-tile cb64-red"><small>Total Dena</small><strong class="cb64-value" data-cb64-source="udhaarDenaTotal">—</strong></div><div class="cb64-tile "><small>Net Udhaar</small><strong class="cb64-value" data-cb64-source="udhaarNetTotal">—</strong></div></div><small id="cb64UdhaarStatus" role="status" class="text-muted">Waiting for sync</small></section><section id="cb64UdhaarHome" class="no-print" style="display:none"><h2 class="cb64-title">Udhaar Khata</h2><div class="cb64-grid"><div class="cb64-tile cb64-green"><small>Total Lena</small><strong class="cb64-value" data-cb64-source="udhaarLenaTotal">—</strong></div><div class="cb64-tile cb64-red"><small>Total Dena</small><strong class="cb64-value" data-cb64-source="udhaarDenaTotal">—</strong></div><div class="cb64-tile "><small>Net Udhaar</small><strong class="cb64-value" data-cb64-source="udhaarNetTotal">—</strong></div></div><small data-cb64-source="cb64UdhaarStatus" class="text-muted"></small><h2 class="cb64-title">Quick Actions</h2><div class="cb64-grid"><button type="button" class="cb64-action" onclick="window.cbV44OpenAddUdhaarPopup()"><i class="fa-solid fa-book" aria-hidden="true"></i><span>Add Udhaar</span></button><button type="button" class="cb64-action" onclick="switchView('UDHAAR','navReportsBtn')"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Udhaar Statement</span></button><button type="button" class="cb64-action" onclick="window.cbV55OpenPartySummary()"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Balance Sheet</span></button><button type="button" class="cb64-action" onclick="window.cbV55OpenToolsModal()"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>UPI / Galla / Backup</span></button><button type="button" class="cb64-action" onclick="loadData();syncUdhaarFromCloud(true)"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i><span>Refresh</span></button></div></section><div id="statementSection" style="display:none">
+      <section id="cb64Home" class="no-print"><div id="cb65SaveStatus" class="cb65-status" role="status" hidden></div><div class="cb67-summary"><div class="cb67-card cb67-credit"><span class="cb67-icon"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i></span><div class="cb67-copy"><small>Total Credit</small><strong class="cb64-value" data-cb64-source="totalCredit">—</strong><small class="cb67-note">Credit (+)</small></div></div><div class="cb67-card cb67-debit"><span class="cb67-icon"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i></span><div class="cb67-copy"><small>Total Debit</small><strong class="cb64-value" data-cb64-source="totalDebit">—</strong><small class="cb67-note">Debit (−)</small></div></div><div class="cb67-card cb67-balance"><span class="cb67-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><div class="cb67-copy"><small>Closing Balance</small><strong class="cb64-value" data-cb64-source="netBalance">—</strong><small class="cb67-note">As on Date</small></div></div></div><small class="text-muted" data-cb64-source="statementSyncStatus61" role="status">Waiting for sync</small><h2 class="cb64-title">Quick Actions</h2><div class="cb64-grid"><button type="button" class="cb64-action" onclick="window.cbDirectOpenEntryModal('CREDIT',this)"><i class="fa-solid fa-plus-circle" aria-hidden="true"></i><span>Credit (+)</span></button><button type="button" class="cb64-action" onclick="window.cbDirectOpenEntryModal('DEBIT',this)"><i class="fa-solid fa-minus-circle" aria-hidden="true"></i><span>Debit (-)</span></button><button type="button" class="cb64-action" onclick="window.cbV44OpenAddUdhaarPopup()"><i class="fa-solid fa-book" aria-hidden="true"></i><span>Add Udhaar</span></button><button type="button" class="cb64-action" onclick="switchView('STATEMENT','navStatementBtn')"><i class="fa-solid fa-list" aria-hidden="true"></i><span>Main Statement</span></button><button type="button" class="cb64-action" onclick="switchView('UDHAAR','navReportsBtn')"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Udhaar Statement</span></button><button type="button" class="cb64-action" onclick="window.cbV56OpenQrModal()"><i class="fa-solid fa-qrcode" aria-hidden="true"></i><span>UPI QR</span></button><button type="button" class="cb64-action" onclick="window.cbV55OpenPartySummary()"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Balance Sheet</span></button><button type="button" class="cb64-action" onclick="window.cbV56OpenRateCard()"><i class="fa-solid fa-tags" aria-hidden="true"></i><span>Rate Card</span></button><button type="button" class="cb64-action" onclick="window.cbV55OpenReceiptModal()"><i class="fa-solid fa-receipt" aria-hidden="true"></i><span>CSC Receipt</span></button><button type="button" class="cb64-action" onclick="window.cbV55OpenToolsModal()"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>UPI / Galla / Backup</span></button><button type="button" class="cb64-action" onclick="window.cbV56OpenDayEnd()"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>Day-End</span></button><button type="button" class="cb64-action" onclick="switchView('ANALYTICS','navAnalyticsBtn')"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Analytics</span></button><button type="button" class="cb64-action" onclick="switchView('TOOLS','navToolsBtn')"><i class="fa-solid fa-wrench" aria-hidden="true"></i><span>Tools</span></button><button type="button" class="cb64-action" onclick="window.cbV56TogglePrivacy()"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i><span>Privacy</span></button><button type="button" class="cb64-action" onclick="loadData();syncUdhaarFromCloud(true)"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i><span>Refresh</span></button><button type="button" class="cb64-action" onclick="cb71Open('work')"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>Work Tracker</span></button><button type="button" class="cb64-action" onclick="cb71Open('customers')"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Customer Receipts</span></button><button type="button" class="cb64-action" onclick="cb72Open('backup')"><i class="fa-solid fa-box-archive" aria-hidden="true"></i><span>Backup &amp; Restore</span></button><button type="button" class="cb64-action" onclick="cb72Open('income')"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>Monthly Receipts</span></button><button type="button" class="cb64-action" onclick="cb71Open('reports')"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Daily Receipts</span></button></div><div class="cb64-grid cb67-secondary"><div class="cb64-tile "><small>Opening Balance</small><strong class="cb64-value" data-cb64-source="cbStripOpeningVal">—</strong></div><div class="cb64-tile "><small>Today Credit / Debit</small><strong class="cb64-value" data-cb64-source="cbStripTodayVal">—</strong></div><div class="cb64-tile cb64-green"><small>Monthly Income</small><strong class="cb64-value" data-cb64-source="cbStripMonthIncVal">—</strong></div><div class="cb64-tile cb64-red"><small>Monthly Expenses</small><strong class="cb64-value" data-cb64-source="cbStripMonthExpVal">—</strong></div></div><h2 class="cb64-title">Udhaar Khata · All dates</h2><div class="cb64-grid"><div class="cb64-tile cb64-green"><small>Total Lena</small><strong class="cb64-value" data-cb64-source="udhaarLenaTotal">—</strong></div><div class="cb64-tile cb64-red"><small>Total Dena</small><strong class="cb64-value" data-cb64-source="udhaarDenaTotal">—</strong></div><div class="cb64-tile "><small>Net Udhaar</small><strong class="cb64-value" data-cb64-source="udhaarNetTotal">—</strong></div></div><small id="cb64UdhaarStatus" role="status" class="text-muted">Waiting for sync</small></section><section id="cb64UdhaarHome" class="no-print" style="display:none"><h2 class="cb64-title">Udhaar Khata</h2><div class="cb64-grid"><div class="cb64-tile cb64-green"><small>Total Lena</small><strong class="cb64-value" data-cb64-source="udhaarLenaTotal">—</strong></div><div class="cb64-tile cb64-red"><small>Total Dena</small><strong class="cb64-value" data-cb64-source="udhaarDenaTotal">—</strong></div><div class="cb64-tile "><small>Net Udhaar</small><strong class="cb64-value" data-cb64-source="udhaarNetTotal">—</strong></div></div><small data-cb64-source="cb64UdhaarStatus" class="text-muted"></small><h2 class="cb64-title">Quick Actions</h2><div class="cb64-grid"><button type="button" class="cb64-action" onclick="window.cbV44OpenAddUdhaarPopup()"><i class="fa-solid fa-book" aria-hidden="true"></i><span>Add Udhaar</span></button><button type="button" class="cb64-action" onclick="switchView('UDHAAR','navReportsBtn')"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Udhaar Statement</span></button><button type="button" class="cb64-action" onclick="window.cbV55OpenPartySummary()"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Balance Sheet</span></button><button type="button" class="cb64-action" onclick="window.cbV55OpenToolsModal()"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>UPI / Galla / Backup</span></button><button type="button" class="cb64-action" onclick="loadData();syncUdhaarFromCloud(true)"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i><span>Refresh</span></button></div></section><div id="statementSection" style="display:none">
         <div class="row g-3 mb-3">
           <div class="col-12 col-md-4"><div class="kpi-box kpi-credit"><div class="kpi-circle-icon icon-green">₹</div><div><div class="kpi-label">Total Credit</div><div id="totalCredit" class="kpi-amount amt-green">₹0.00</div><div class="small amt-green fw-bold mt-1"><i class="fa-solid fa-arrow-trend-up"></i> <span id="activeTabBadge">This Month</span></div></div></div></div>
           <div class="col-12 col-md-4"><div class="kpi-box kpi-debit"><div class="kpi-circle-icon icon-red">₹</div><div><div class="kpi-label">Total Debit</div><div id="totalDebit" class="kpi-amount amt-red">₹0.00</div><div class="small amt-red fw-bold mt-1"><i class="fa-solid fa-arrow-trend-up"></i> This Month</div></div></div></div>
@@ -428,7 +428,7 @@ var cb83Storage = (function(){
         <div class="row g-2 mb-3 no-print">
           <div class="col-6 col-md-3"><button type="button" id="btnRangeMonth" class="range-pill-btn active-range" onclick="applyPresetRange('THIS_MONTH')"><i class="fa-regular fa-calendar me-1"></i> This Month</button></div>
           <div class="col-6 col-md-3"><button type="button" id="btnRangeLastMonth" class="range-pill-btn" onclick="applyPresetRange('LAST_MONTH')"><i class="fa-regular fa-calendar-minus me-1"></i> Last Month</button></div>
-          <div class="col-6 col-md-3"><button type="button" id="btnRangeYear" class="range-pill-btn" onclick="applyPresetRange('THIS_YEAR')"><i class="fa-regular fa-calendar-check me-1"></i> This Year</button></div>
+          <div class="col-6 col-md-3"><button type="button" id="btnRangeYear" class="range-pill-btn" onclick="applyPresetRange('THIS_YEAR')"><i class="fa-regular fa-calendar-check me-1"></i> Year Report</button></div>
           <div class="col-6 col-md-3"><button type="button" id="btnRangeCustom" class="range-pill-btn" onclick="toggleDateRangeBar()"><i class="fa-solid fa-calendar-days me-1"></i> Custom Range</button></div>
         </div>
 
@@ -801,7 +801,7 @@ var cb83Storage = (function(){
       <!-- FULL PAGE PROFILE SECTION (v29.0.0) -->
       <div id="profilePageSection" style="display:none;">
         <div class="cb78-hero rounded-4 p-3 mb-3">
-          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V116.0.0</span></div>
+          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V117.0.0</span></div>
         </div>
 <div class="cb78-tabs mb-3" role="group" aria-label="Profile sections"><button type="button" data-cb78-tab="account" aria-pressed="true"><i class="fa-solid fa-user"></i><span>Account</span></button><button type="button" data-cb78-tab="business" aria-pressed="false"><i class="fa-solid fa-store"></i><span>Business</span></button><button type="button" data-cb78-tab="security" aria-pressed="false"><i class="fa-solid fa-shield-halved"></i><span>Security</span></button><button type="button" data-cb78-tab="settings" aria-pressed="false"><i class="fa-solid fa-gear"></i><span>Settings</span></button></div><section data-cb78-panel="account">          <div class="col-12">
             <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100">
@@ -861,7 +861,7 @@ var cb83Storage = (function(){
               <h6 class="fw-bold text-primary mb-3"><i class="fa-solid fa-lock me-1"></i> Security, PIN &amp; App Preferences</h6>
               <div class="p-3 bg-light rounded-3 border mb-3">
                 <div class="small fw-bold text-dark mb-1">6-Digit App PIN Lock</div>
-                <div class="input-group input-group-sm mb-2">
+                <div class="input-group input-group-sm mb-2 v117-pin">
                   <input type="password" id="cbPagePinInput" maxlength="6" class="form-control" inputmode="numeric" autocomplete="new-password" placeholder="Enter 6-digit PIN">
                   <button type="button" class="btn btn-success fw-bold" onclick="window.cbUpdatePagePin()">Set / Update PIN</button>
                   <button type="button" class="btn btn-outline-danger fw-bold" onclick="window.cbClearPagePin()">Clear</button>
@@ -871,7 +871,7 @@ var cb83Storage = (function(){
               
             </div>
           </div>
-</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V116.0.0</small></div></section><button type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
+</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>App preferences &amp; data</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">Local receipts and work tracker only.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><button type="button" class="btn btn-outline-danger" onclick="logoutUser()">Logout</button><small class="mt-3">My Cashbook Pro · V117.0.0</small></div></section><button id="v117Back" type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('STATEMENT','navStatementBtn')">Back to Statement</button></div>
 
       <!-- FULL PAGE TOOLS SECTION (v29.0.0) -->
       <div id="toolsPageSection" style="display:none;">
@@ -920,7 +920,7 @@ var cb83Storage = (function(){
         </div>
       </div>
 
-      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V116.0.0</span><span id="offlineSyncStatusPill" class="badge bg-secondary-subtle text-secondary">Not checked</span></div>
+      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V117.0.0</span><span id="offlineSyncStatusPill" class="badge bg-secondary-subtle text-secondary">Not checked</span></div>
     </main>
   </div>
 
@@ -947,7 +947,7 @@ var cb83Storage = (function(){
               <div class="col-7"><label class="form-label small fw-bold">Category</label><select id="newCategory" class="form-select" required><option value="">Select category</option></select><datalist id="catOptions"></datalist></div>
               <div class="col-5"><label class="form-label small fw-bold">Mode</label><select id="newPaymentMode" class="form-select"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank">Bank</option></select></div>
             </div>
-            <div class="mb-3"><label id="newAmountLabel" class="form-label small fw-bold text-success">Amount (₹)</label><input type="number" step="0.01" id="newAmount" class="form-control form-control-lg fw-bold" placeholder="0.00" required></div>
+            <div class="mb-3"><label id="newAmountLabel" for="newAmount" class="form-label small fw-bold text-success">Amount (₹)</label><input type="number" step="0.01" id="newAmount" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="96" class="form-control form-control-lg fw-bold" placeholder="0.00" required></div>
             <div class="d-flex justify-content-end gap-2 mt-4"><button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button><button type="submit" id="newSubmitBtn" class="btn btn-success px-4">Save Entry</button></div>
           </form>
         </div>
@@ -1249,6 +1249,8 @@ function formatNowDisplayIN() {
 
     function detectPaymentMode(desc) {
       var s = String(desc || "").toLowerCase();
+      const explicit=s.match(/\[(cash|upi|bank)\]\s*$/);
+      if(explicit)return ({cash:'Cash',upi:'UPI',bank:'Bank'})[explicit[1]];
       if (s.indexOf("[upi]") !== -1 || /\bupi\b|gpay|phonepe|paytm/.test(s)) return "UPI";
       if (s.indexOf("[bank]") !== -1 || /\bbank\b|neft|imps|rtgs|atm/.test(s)) return "Bank";
       return "Cash";
@@ -1261,16 +1263,23 @@ function formatNowDisplayIN() {
       });
     }
 
-    function onMonthChange() { showAllEntries = false; renderUdhaarKhata(); syncUdhaarFromCloud(false); loadData(); }
+    function onMonthChange() {
+      const m=ensureCurrentMonthSelected();
+      document.getElementById("fromDateFilter").value="";
+      document.getElementById("toDateFilter").value="";
+      window.v117MarkMonth?.(m);
+      showAllEntries = false; renderUdhaarKhata(); syncUdhaarFromCloud(false); loadData(); }
     function toggleDateRangeBar() { var b = document.getElementById("dateRangeBar"); if (b) b.style.display = (b.style.display === "none" || !b.style.display) ? "flex" : "none"; }
     function clearDateRangeFilter() { document.getElementById("fromDateFilter").value = ""; document.getElementById("toDateFilter").value = ""; filterTable(); }
     function applyPresetRange(preset) {
-      var fEl = document.getElementById("fromDateFilter"), tEl = document.getElementById("toDateFilter"), now = new Date();
-      ["btnRangeMonth", "btnRangeLastMonth", "btnRangeYear"].forEach(function(id) { var el = document.getElementById(id); if (el) el.className = "range-pill-btn"; });
-      if (preset === "THIS_MONTH") { fEl.value = ""; tEl.value = ""; document.getElementById("btnRangeMonth").className = "range-pill-btn active-range"; }
-      else if (preset === "LAST_MONTH") { var p = new Date(now.getFullYear(), now.getMonth() - 1, 1), ld = new Date(now.getFullYear(), now.getMonth(), 0); fEl.value = p.getFullYear() + "-" + String(p.getMonth() + 1).padStart(2, "0") + "-01"; tEl.value = ld.getFullYear() + "-" + String(ld.getMonth() + 1).padStart(2, "0") + "-" + String(ld.getDate()).padStart(2, "0"); document.getElementById("btnRangeLastMonth").className = "range-pill-btn active-range"; }
-      else if (preset === "THIS_YEAR") { fEl.value = now.getFullYear() + "-01-01"; tEl.value = now.getFullYear() + "-12-31"; document.getElementById("btnRangeYear").className = "range-pill-btn active-range"; }
-      filterTable();
+      if(preset==='THIS_YEAR'){window.v112OpenSmart('annual');return;}
+      const today=cbLocalDateKey().slice(0,7);
+      const [y,m]=today.split('-').map(Number);
+      const target=preset==='LAST_MONTH'?new Date(Date.UTC(y,m-2,1)).toISOString().slice(0,7):today;
+      const select=document.getElementById('monthFilter');
+      if(target!==select.value){
+        select.value=target; select.dispatchEvent(new Event('change',{bubbles:true}));
+      }else{window.v117MarkMonth?.(target);clearDateRangeFilter();}
     }
 
     function getSavedBudget() {
@@ -1332,6 +1341,7 @@ function formatNowDisplayIN() {
     }
 
     var statementRequestId = 0, statementLoadedKey = "", statementLastSync = 0, v110StatementFlight = "";
+    function v117Opening(x){return /opening balance/i.test(String(x.category||''))||/opening balance/i.test(String(x.description||''));}
     function v110StatementLoading() { return v110StatementFlight === statementContextKey(ensureCurrentMonthSelected()); }
     function statementStatus(text) { setText("statementSyncStatus61", text); }
     function statementContextKey(month) {
@@ -1350,6 +1360,12 @@ function formatNowDisplayIN() {
       v110StatementFlight = key;
       var keepRows = statementLoadedKey === key;
       statementStatus(keepRows ? "Refreshing — showing previous data" : "Loading statement…");
+      if (!keepRows) {
+        statementLoadedKey=""; statementLastSync=0;
+        document.getElementById('cbV39ClosingSnapshotBar')?.setAttribute('hidden','');
+        document.getElementById('v100Filtered')?.setAttribute('hidden','');
+        setText("ledgerMetaSummary","Waiting for statement…"); setText("recordCount","—");
+      }
       if (!keepRows) { ["totalCredit", "totalDebit", "netBalance", "cbStripOpeningVal", "cbStripMonthIncVal", "cbStripMonthExpVal", "cbStripTodayVal"].forEach(function(id) { setText(id, "—"); }); }
       var preview115=!keepRows&&window.cash115?.preview(month);
       var completed = false;
@@ -1390,16 +1406,13 @@ function formatNowDisplayIN() {
         allEntries = sortDescending(Array.isArray(data.entries) ? data.entries : []);
         latestChartData = { credit: Number(data.totalCredit) || 0, debit: Number(data.totalDebit) || 0, categories: data.categoryTotals || {}, dailyTrend: data.dailyTrend || {} };
         updateBudgetUI();
-        var todayStr = cbLocalDateKey(), todayDr = 0, totalDr = 0, days = {};
-        for (var i = 0; i < allEntries.length; i++) { var d = Number(allEntries[i].debit) || 0; if (d > 0) { totalDr += d; if (allEntries[i].rawDate === todayStr) todayDr += d; if (allEntries[i].rawDate) days[allEntries[i].rawDate] = true; } }
-        var dc = Object.keys(days).length;
-        setText("ledgerMetaSummary", "Today Debit: " + fmtINR(todayDr) + " | Daily Avg: " + fmtINR(dc > 0 ? totalDr / dc : 0));
-        filterTable();
         statementLoadedKey = key;
+        filterTable();
+        window.cbRefreshStripCards?.();
         statementLastSync = Date.now();
         window.cash115?.synced(month,data);
         statementStatus("Synced at " + new Date(statementLastSync).toLocaleTimeString("en-IN"));
-        } catch (e) { fail(e.message || String(e)); }
+        } catch (e) { if(!keepRows)statementLoadedKey=""; fail(e.message || String(e)); }
       }, function(err) {
         if (completed) return; completed = true; clearTimeout(deadline);
         if (requestId === statementRequestId) v110StatementFlight = "";
@@ -1411,12 +1424,26 @@ function formatNowDisplayIN() {
 
     var cbSearchTimer;
     function cbScheduleSearch() { clearTimeout(cbSearchTimer); cbSearchTimer = setTimeout(filterTable, 140); }
-    function setQuickFilter(val) { currentQuickFilter = val || "ALL"; filterTable(); }
+    function setQuickFilter(val) {
+      currentQuickFilter=['CREDIT','DEBIT'].includes(val)?val:'ALL';
+      const select=document.getElementById('typeQuickSelect');
+      if(select)select.value=currentQuickFilter;
+      document.querySelectorAll('#quickTypeFilterGroup button').forEach(b=>{
+        const m=b.dataset.qtype,on=m===currentQuickFilter;
+        b.className='btn btn-'+(on?'':'outline-')+({ALL:'primary',CREDIT:'success',DEBIT:'danger'}[m])+(on?' active':'');
+        b.setAttribute('aria-pressed',String(on));
+      });
+      filterTable();
+    }
     function filterTable() {
       var q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
       var fDate = document.getElementById("fromDateFilter").value, tDate = document.getElementById("toDateFilter").value;
       var selectedCategory = document.getElementById("v89Category")?.value || "";
-      renderTable(allEntries.filter(function(item) {
+      var byMode=document.getElementById('cbV39ModeFilter')?.value||'';
+      var byCategory=document.getElementById('cbV39CatFilter')?.value||'';
+      var matched=allEntries.filter(function(item) {
+        if(byMode && !String(item.description||'').trim().toLowerCase().endsWith(byMode.toLowerCase()))return false;
+        if(byCategory && String(item.category||'General')!==byCategory)return false;
         if (q && String(item.description || "").toLowerCase().indexOf(q) === -1 && String(item.category || "").toLowerCase().indexOf(q) === -1 && String(item.credit || "").toLowerCase().indexOf(q) === -1 && String(item.debit || "").toLowerCase().indexOf(q) === -1) return false;
         if (selectedCategory && String(item.category || "General") !== selectedCategory) return false;
         var rd = String(item.rawDate || "");
@@ -1425,7 +1452,9 @@ function formatNowDisplayIN() {
         if (currentQuickFilter === "CREDIT") return (Number(item.credit) || 0) > 0;
         if (currentQuickFilter === "DEBIT") return (Number(item.debit) || 0) > 0;
         return true;
-      }));
+      });
+      renderTable(matched);
+      if(typeof v117FilterStatus==='function')v117FilterStatus(matched,{q,fDate,tDate,selectedCategory,byMode,byCategory,type:currentQuickFilter});
     }
 
     /* Order: S.No. -> Date & Time -> Category -> Description -> Credit -> Debit -> Balance -> Actions */
@@ -1439,7 +1468,7 @@ function formatNowDisplayIN() {
       if (!showList.length) { setHtml("tableBody", "<tr><td colspan='8' class='text-center text-muted py-4'>No records found.</td></tr>"); return; }
       var html = "";
       for (var i = 0; i < showList.length; i++) {
-        var it = showList[i], isTop = (i === 0), mode = detectPaymentMode(it.description);
+        var it = showList[i], isTop = (i === 0 && typeof allEntries!=="undefined" && list.length===allEntries.length && !allEntries.some(r=>Number(r.rowIndex)>Number(it.rowIndex))), mode = detectPaymentMode(it.description);
         if(it.rawDate&&(!i||showList[i-1].rawDate!==it.rawDate)){
           html+="<tr class='s115-date no-print'><th colspan='8' scope='rowgroup'>"+escHtml(it.rawDate.split('-').reverse().join('/'))+"</th></tr>";
         }
@@ -2631,18 +2660,36 @@ function toggleSettleUdhaar(id) {
     return { isoLocal: defIso, display: window.formatIsoLocalToDisplayIN(defIso) };
   };
 
-  // Support simple math expressions like 120+80 or 50*3 in amount input
-  window.evalQuickAmount = function(val) {
-    var str = String(val || "").trim();
-    if (!str) return 0;
-    if (/^[0-9.+\-*/()\s]+$/.test(str)) {
-      try {
-        var res = Function('"use strict";return (' + str + ')')();
-        if (typeof res === "number" && isFinite(res) && res > 0) return Number(res.toFixed(2));
-      } catch (e) {}
+  // Enter a rupee amount or a small arithmetic expression. Only round the final expression.
+  window.evalQuickAmount = function(value) {
+    const raw=String(value??'').trim().replace(/[×]/g,'*').replace(/÷/g,'/').replace(/[−]/g,'-');
+    if(!raw||raw.length>96||/\d\s+\d/.test(raw))return 0;
+    const tokens=raw.match(/\d+(?:\.\d{1,2})?|\.\d{1,2}|[()+*/-]/g);
+    if(!tokens||tokens.join('')!==raw.replace(/\s/g,''))return 0;
+    let pos=0;
+    function factor(){
+      let x=tokens[pos++];
+      if(x==='('){let v=expr();if(tokens[pos++]!==')')throw Error();return v;}
+      if(!x||!/[0-9]/.test(x))throw Error();
+      return Number(x);
     }
-    var num = parseFloat(str.replace(/[^0-9.-]/g, ""));
-    return isNaN(num) ? 0 : num;
+    function product(){
+      let v=factor();
+      while(['*','/'].includes(tokens[pos])){
+        let op=tokens[pos++],b=factor();if(op==='/'&&b===0)throw Error();
+        v=op==='*'?v*b:v/b;
+      }
+      return v;
+    }
+    function expr(){
+      let v=product();
+      while(['+','-'].includes(tokens[pos])){let op=tokens[pos++],b=product();v=op==='+'?v+b:v-b;}
+      return v;
+    }
+    try{
+      let v=expr(),p=Math.round((v+Math.abs(v)*Number.EPSILON)*100);
+      return pos===tokens.length&&Number.isSafeInteger(p)&&p>0?p/100:0;
+    }catch(_){return 0;}
   };
 
   // Inject compact Quick Type Filter Pills (All / Credit / Debit) & Repeat Last Entry button
@@ -2679,39 +2726,14 @@ function toggleSettleUdhaar(id) {
           var amtEl = document.getElementById("newAmount");
           if (descEl && last.description) descEl.value = last.description;
           if (catEl && last.category) window.v102SetCategory("newCategory", last.category);
-          if (amtEl && last.amount) amtEl.value = last.amount;
+          if (amtEl && last.amount) {amtEl.value=last.amount;amtEl.dispatchEvent(new Event("input"));}
         } catch (e) {}
       };
       amtInput.parentNode.appendChild(btn);
     }
   }
 
-  window.applyQuickTypeFilter = function(mode, btnEl) {
-    window._cbQuickTypeMode = mode || "ALL";
-    var grp = document.getElementById("quickTypeFilterGroup");
-    if (grp) {
-      grp.querySelectorAll("button").forEach(function(b) {
-        var m = b.getAttribute("data-qtype");
-        b.classList.remove("btn-primary", "btn-success", "btn-danger", "active", "text-white");
-        if (m === "ALL") b.classList.add(mode === "ALL" ? "btn-primary" : "btn-outline-primary");
-        else if (m === "CREDIT") b.classList.add(mode === "CREDIT" ? "btn-success" : "btn-outline-success");
-        else if (m === "DEBIT") b.classList.add(mode === "DEBIT" ? "btn-danger" : "btn-outline-danger");
-        if (m === mode) b.classList.add("active");
-      });
-    }
-    var rows = document.querySelectorAll("#tableBody tr");
-    rows.forEach(function(tr) {
-      var cells = tr.querySelectorAll("td");
-      if (cells.length < 6) return;
-      var crText = (cells[4].innerText || "").replace(/[^0-9.]/g, "");
-      var drText = (cells[5].innerText || "").replace(/[^0-9.]/g, "");
-      var crVal = parseFloat(crText) || 0;
-      var drVal = parseFloat(drText) || 0;
-      if (mode === "ALL") tr.style.display = "";
-      else if (mode === "CREDIT") tr.style.display = crVal > 0 ? "" : "none";
-      else if (mode === "DEBIT") tr.style.display = drVal > 0 ? "" : "none";
-    });
-  };
+  window.applyQuickTypeFilter = function(mode){setQuickFilter(mode);};
 
   // Enhance Udhaar Khata with Party Filter + WhatsApp Share Reminder + exact DateTime
   function enhanceUdhaarView() {
@@ -2795,6 +2817,12 @@ function toggleSettleUdhaar(id) {
       var cat = (document.getElementById("newCategory") || {}).value || "";
       var amtRaw = (document.getElementById("newAmount") || {}).value || "";
       var evalAmt = window.evalQuickAmount(amtRaw);
+      if (!evalAmt) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        var bad=document.getElementById('newAmount');bad.focus();
+        bad.setCustomValidity('Enter a positive amount with up to 2 decimal places or complete the calculation.');bad.reportValidity();
+        bad.setCustomValidity('');return;
+      }
       if (evalAmt > 0) {
         var amtInp = document.getElementById("newAmount");
         if (amtInp && String(amtInp.value) !== String(evalAmt)) amtInp.value = evalAmt;
@@ -2822,7 +2850,7 @@ function toggleSettleUdhaar(id) {
 
 <script id="executive-suite-v16">
 (function() {
-  var APP_VERSION_STR = "V116.0.0";
+  var APP_VERSION_STR = "V117.0.0";
   var PROFILE_CACHE_KEY = "cb_user_profile_v16";
   var BIO_ENABLED_KEY = "cb_biometric_enabled_v15";
   var BIO_CRED_ID_KEY = "cb_biometric_cred_id_v15";
@@ -3464,7 +3492,7 @@ function toggleSettleUdhaar(id) {
       "<h3>My Cashbook Pro — Udhaar Statement (" + (party || "All Parties") + ")</h3>" +
       "<div>Owner: kaitsatnam@gmail.com | Generated: " + new Date().toLocaleString("en-IN") + "</div>" +
       "<table><thead><tr><th>#</th><th>Date & Time</th><th>Party</th><th>Note</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody>" +
-      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V116.0.0</div></body></html>"
+      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V117.0.0</div></body></html>"
     );
     w.document.close();
     w.focus();
@@ -3649,7 +3677,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CASHBOOK_BASELINE_LOCK = Object.freeze({
     version: "27.0.0",
-    label: "V116.0.0",
+    label: "V117.0.0",
     lockedAt: "2026-11-30",
     status: "LOCKED_BASELINE"
   });
@@ -3658,25 +3686,24 @@ function toggleSettleUdhaar(id) {
     return "₹" + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   window.cbRefreshStripCards = function() {
+    if(statementLoadedKey!==statementContextKey(ensureCurrentMonthSelected()))return;
     var list = (typeof allEntries !== "undefined" && Array.isArray(allEntries)) ? allEntries : [];
     var opening = 0, mInc = 0, mExp = 0, tCr = 0, tDr = 0;
     var now = new Date();
-    var todayIso = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    var todayIso = cbLocalDateKey();
 
     for (var i = 0; i < list.length; i++) {
       var it = list[i] || {};
       var cr = Number(it.credit || 0);
       var dr = Number(it.debit || 0);
-      var catLow = String(it.category || "").toLowerCase();
-      var descLow = String(it.description || "").toLowerCase();
-      var isOpen = catLow.indexOf("opening") !== -1 || descLow.indexOf("opening balance") !== -1;
+      var isOpen = v117Opening(it);
       if (isOpen) {
         opening += (cr - dr);
       } else {
         mInc += cr;
         mExp += dr;
       }
-      if (String(it.rawDate || "").slice(0, 10) === todayIso) {
+      if (!isOpen && String(it.rawDate || "").slice(0, 10) === todayIso) {
         tCr += cr;
         tDr += dr;
       }
@@ -4296,7 +4323,7 @@ function toggleSettleUdhaar(id) {
       setText("totalDebit", fmtInrV36(totDr));
       setText("netBalance", fmtInrV36(bal));
     }
-    return asc.reverse();
+    return sortDescending(asc);
   }
 
   function refreshStatementViewV36(entriesArr) {
@@ -4314,11 +4341,11 @@ function toggleSettleUdhaar(id) {
     else if (typeof renderTable === "function") renderTable(window.allEntries);
   }
 
-  // Override handleNewEntrySubmit: show button loading, place new entry at TOP immediately, then sync & reload cleanly
+  // Journal first. Only display a confirmed row in its own session and month.
   window.handleNewEntrySubmit = function(e) {
     if (e && e.preventDefault) e.preventDefault();
     var type = (document.getElementById("entryType") || {}).value || "CREDIT";
-    var amt = parseFloat((document.getElementById("newAmount") || {}).value || "0");
+    var amt = window.evalQuickAmount((document.getElementById("newAmount") || {}).value || "0");
     if (isNaN(amt) || amt <= 0) {
       alert("Please enter a valid amount greater than 0.");
       return;
@@ -4335,19 +4362,7 @@ function toggleSettleUdhaar(id) {
     if (btn && btn.disabled) return;
     var doneBtn = function(){if(btn)btn.disabled=false;};
 
-    var maxRow = 5;
-    if (Array.isArray(window.allEntries)) {
-      for (var i = 0; i < window.allEntries.length; i++) {
-        var r = Number(window.allEntries[i].rowIndex) || 0;
-        if (r > maxRow) maxRow = r;
-      }
-    } else {
-      window.allEntries = [];
-    }
-
-    var tempRow = maxRow + 1;
     var newRowObj = {
-      rowIndex: tempRow,
       rawDate: rawDate,
       date: formatDisplayDtV36(rawDate),
       description: descFormatted,
@@ -4362,24 +4377,30 @@ function toggleSettleUdhaar(id) {
     payload.cb80Id=ticket.id;
     if(!navigator.onLine){cbCloseEntryModal('newEntryModal');doneBtn();showAlert('Queued offline — confirm in Sync Center when internet returns');return;}
     if(btn)btn.disabled=true;
-    var context=statementContextKey(""); cbCloseEntryModal("newEntryModal"); doneBtn(); showAlert("Entry recorded locally — syncing to Sheet");
+    var context=statementContextKey(""), requester=window.v106ReceiptContext?.(), requestedKey=statementContextKey(rawDate.slice(0,7));
+    let acknowledged117=false;
+    function same117(){return context===statementContextKey("")&&requester===window.v106ReceiptContext?.();}
+    cbCloseEntryModal("newEntryModal"); doneBtn(); showAlert("Awaiting confirmation · check Sync Center before retrying");
     runBackend("saveTransaction", [payload], function(res) {
-      doneBtn();
-      if (!res || res.ok === false) {
-        alert("Save failed: " + ((res && res.error) || "Unknown error"));
+      if (acknowledged117||!same117())return;
+      if (!res || res.ok!==true || !Number.isSafeInteger(Number(res.rowIndex)) || Number(res.rowIndex)<2 ||
+          (res.monthKey&&res.monthKey!==rawDate.slice(0,7))) {
+        alert("Save not confirmed. Check Sync Center before retrying. "+(res?.error||""));
         return;
       }
-      cb65Finish(ticket); if(context!==statementContextKey(""))return;
-      if (res.rowIndex) newRowObj.rowIndex = Number(res.rowIndex);
-      if (rawDate.slice(0, 7) === ensureCurrentMonthSelected()) {
-        window.allEntries = [newRowObj].concat((window.allEntries || []).filter(function(row) { return Number(row.rowIndex) !== Number(newRowObj.rowIndex); }));
-        refreshStatementViewV36(window.allEntries);
+      acknowledged117=true;cb65Finish(ticket);
+      newRowObj.rowIndex=Number(res.rowIndex);
+      if (requestedKey===statementLoadedKey && rawDate.slice(0,7)===ensureCurrentMonthSelected()) {
+        const i=window.allEntries.findIndex(row=>Number(row.rowIndex)===newRowObj.rowIndex);
+        if(i<0){
+          refreshStatementViewV36([newRowObj].concat(window.allEntries));
+          window.cash115?.confirmedRows(rawDate.slice(0,7),window.allEntries);
+        }
       }
-      if (typeof showAlert === "function") showAlert("Saved!");
-      if (typeof window.loadData === "function") setTimeout(function() { window.loadData(true); }, 200);
-    }, function(err) {
-      doneBtn();
-      alert("Error: " + ((err && err.message) || err));
+      showAlert('Saved · '+fmtINR(amt)+' '+(type==='CREDIT'?'credit':'debit'));
+      if(same117()&&rawDate.slice(0,7)===ensureCurrentMonthSelected())window.loadData(true);
+    },function(){
+      if(!acknowledged117&&same117())alert('Save not confirmed. Check Sync Center before retrying.');
     });
   };
 
@@ -4560,7 +4581,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CB_LOCKED_BASELINE = Object.freeze({
     baseVersion: "v38.0.0",
-    currentVersion: "V116.0.0",
+    currentVersion: "V117.0.0",
     status: "LOCKED_SAFE"
   });
 
@@ -4593,6 +4614,8 @@ function toggleSettleUdhaar(id) {
       }
     }
 
+    box.hidden=statementLoadedKey!==statementContextKey(ensureCurrentMonthSelected());
+    if(box.hidden&&box.querySelector("#cbV39ModeFilter"))return;
     var list = Array.isArray(window.allEntries) ? window.allEntries : [];
     var todayIso = cbLocalDateKey();
     var todayCr = 0, todayDr = 0, monthCr = 0, monthDr = 0;
@@ -4601,14 +4624,17 @@ function toggleSettleUdhaar(id) {
       var d = Number(list[i].debit) || 0;
       monthCr += c;
       monthDr += d;
-      if (String(list[i].rawDate || "").slice(0, 10) === todayIso) {
+      if (String(list[i].rawDate || "").slice(0, 10) === todayIso && !v117Opening(list[i])) {
         todayCr += c;
         todayDr += d;
       }
     }
+    const previousMode=document.getElementById('cbV39ModeFilter')?.value||'';
+    const previousCat=document.getElementById('cbV39CatFilter')?.value||'';
     var todayNet = todayCr - todayDr;
     var monthClosing = monthCr - monthDr;
 
+    const oldControls=box.querySelector('.v106-visible-filters')||box.querySelector('#cbV39ModeFilter')?.parentElement;
     box.innerHTML =
       '<div class="card-body py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2 small">' +
         '<div class="d-flex flex-wrap align-items-center gap-3">' +
@@ -4636,12 +4662,13 @@ function toggleSettleUdhaar(id) {
         '</div>' +
       '</div>';
 
+    if(oldControls)box.querySelector('#cbV39ModeFilter').parentElement.replaceWith(oldControls);
     // Populate distinct categories from loaded entries
     var catSel = document.getElementById("cbV39CatFilter");
     var modeSel = document.getElementById("cbV39ModeFilter");
     if (catSel) {
-      var prevCat = catSel.getAttribute("data-selected") || "";
-      var cats = {};
+      var prevCat=previousCat;
+      var cats=Object.create(null);
       for (var j = 0; j < list.length; j++) {
         var ct = String(list[j].category || "").trim();
         if (ct) cats[ct] = true;
@@ -4650,39 +4677,21 @@ function toggleSettleUdhaar(id) {
       Object.keys(cats).sort().forEach(function(k) {
         opts += '<option value="' + esc39(k) + '"' + (k === prevCat ? ' selected' : '') + '>' + esc39(k) + '</option>';
       });
-      catSel.innerHTML = opts;
+      if(prevCat&&!cats[prevCat])opts+='<option selected value="'+esc39(prevCat)+'">'+esc39(prevCat)+'</option>';
+      catSel.innerHTML=opts;
       catSel.onchange = function() {
         catSel.setAttribute("data-selected", catSel.value);
-        applyV39TableRowFilter();
+        filterTable();
       };
     }
     if (modeSel) {
-      var prevMode = modeSel.getAttribute("data-selected") || "";
+      var prevMode=previousMode;
       if (prevMode) modeSel.value = prevMode;
       modeSel.onchange = function() {
         modeSel.setAttribute("data-selected", modeSel.value);
-        applyV39TableRowFilter();
+        filterTable();
       };
     }
-  }
-
-  // --- Feature 2: Quick Mode & Category Filter on rendered #tableBody rows (zero touch to allEntries) ---
-  function applyV39TableRowFilter() {
-    var tbody = document.getElementById("tableBody");
-    if (!tbody) return;
-    var modeVal = ((document.getElementById("cbV39ModeFilter") || {}).value || "").toLowerCase();
-    var catVal = ((document.getElementById("cbV39CatFilter") || {}).value || "").toLowerCase();
-    var rows = tbody.querySelectorAll("tr");
-    rows.forEach(function(tr) {
-      var txt = (tr.innerText || "").toLowerCase();
-      if (!modeVal && !catVal) {
-        tr.style.display = "";
-        return;
-      }
-      var okMode = !modeVal || txt.indexOf(modeVal) !== -1;
-      var okCat = !catVal || txt.indexOf(catVal) !== -1;
-      tr.style.display = (okMode && okCat) ? "" : "none";
-    });
   }
 
   // --- Feature 3: Party-wise Udhaar Summary Card + WhatsApp Share Reminder ---
@@ -4784,7 +4793,6 @@ function toggleSettleUdhaar(id) {
     if (stBody && typeof MutationObserver !== "undefined") {
       var obsSt = new MutationObserver(function() {
         renderClosingSnapshot39();
-        applyV39TableRowFilter();
       });
       obsSt.observe(stBody, { childList: true });
     }
@@ -5372,7 +5380,7 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
 
   // Recalculate main Credit, Debit & Net Balance directly from allEntries so partial payments & mutations reflect immediately
   function refreshMainTotals49() {
-    if (!Array.isArray(window.allEntries)) return;
+    if (!Array.isArray(window.allEntries)||statementLoadedKey!==statementContextKey(ensureCurrentMonthSelected())) return;
     var cr = 0, dr = 0;
     for (var i = 0; i < window.allEntries.length; i++) {
       cr += Number(window.allEntries[i].credit || 0);
@@ -6556,24 +6564,19 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
     var cleanUpi = (upi || getUpiId58() || "").trim();
     if (!cleanUpi) return "";
     var uri = "upi://pay?pa=" + encodeURIComponent(cleanUpi) +
-              "&pn=" + encodeURIComponent("Jan Sewa Kender Guldehra") +
+              "&pn=" + encodeURIComponent(Array.from(String(window.v86Business?.()?.business||"Business").trim()).slice(0,48).join("")) +
               "&cu=INR";
     var numAmt = Number(amt || 0);
     if (numAmt > 0) uri += "&am=" + encodeURIComponent(String(numAmt));
     return uri;
   }
 
-  function buildQrCodeImageUrl58(upiUri) {
-    if (!upiUri) return "";
-    return "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(upiUri);
-  }
-
   window.cbPaymentDetails62 = function(lena, dena) {
     var amount = Math.round((Number(lena || 0) - Number(dena || 0))*100)/100;
     var upi = getUpiId58();
-    if (!Number.isFinite(amount) || amount <= 0 || !/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+$/.test(upi)) return null;
+    if (!Number.isFinite(amount) || amount <= 0 || !/^[A-Za-z0-9._-]{1,100}@[A-Za-z0-9.-]{2,60}$/.test(upi)) return null;
     var uri = buildUpiPaymentUri58(upi, amount);
-    return {upi:upi, amount:amount, uri:uri, qr:buildQrCodeImageUrl58(uri)};
+    return {upi:upi, amount:amount, uri:uri};
   };
   function getRates58() {
     try {
@@ -6611,21 +6614,14 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
     return diff >= 0 ? diff : 0;
   }
 
-  // v58: Direct UPI Payment Link + Scannable QR Code Link inside WhatsApp Reminder Text
+  // Keep the reminder readable. QR is shared only as a file, on request.
   var origBuildWa = window.cbBuildProWhatsAppReminder41;
   window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, noteText) {
     var baseMsg = origBuildWa
       ? origBuildWa.apply(this, arguments)
       : ("Namaste " + partyName + " ji,\\nJan Sewa Kender, Guldehra se aapka Udhaar reminder:\\nPending Amount: ₹" + Number(lenaAmt || 0).toLocaleString("en-IN"));
-    var upi = getUpiId58();
-    var netAmt = Math.max(0, Number(lenaAmt || 0) - Number(denaAmt || 0));
-    var upiUri = buildUpiPaymentUri58(upi, netAmt);
-    if (netAmt > 0 && Number.isFinite(netAmt) && /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+$/.test(upi) && upiUri && baseMsg.indexOf("upi://pay") === -1) {
-      var qrUrl = buildQrCodeImageUrl58(upiUri);
-      baseMsg += "\n\n*💳 PAYMENT OPTIONS*\nUPI ID: " + upi +
-                 "\nPay Online: " + upiUri +
-                 "\nQR Code: " + qrUrl;
-    }
+    var payment=window.cbPaymentDetails62(lenaAmt,denaAmt);
+    if(payment)baseMsg+="\n\n*Payment UPI ID*  "+payment.upi;
     return baseMsg;
   };
 
@@ -6989,7 +6985,9 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
     var upi = ((document.getElementById("cbV56QrUpiInput") || {}).value || "").trim();
     if (!/^[A-Za-z0-9._-]{1,100}@[A-Za-z0-9.-]{2,60}$/.test(upi)) return "";
     var amt = ((document.getElementById("cbV56QrAmtInput") || {}).value || "").trim();
-    return buildUpiPaymentUri58(upi, amt && Number(amt) > 0 ? Number(amt) : 0);
+    if(document.getElementById('cbV56QrAmtInput')?.validity?.badInput)return "";
+    if(amt&&(!/^(?:\d+|\d*\.\d{1,2})$/.test(amt)||Number(amt)<=0||!Number.isSafeInteger(Math.round(Number(amt)*100))))return "";
+    return buildUpiPaymentUri58(upi,amt||0);
   }
 
   window.cbV56RefreshQr = function() {
@@ -6998,12 +6996,12 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
     var txt = document.getElementById("cbV56QrUriText");
     if (!box) return;
     if (!uri) {
-      box.innerHTML = "<div class='text-danger small fw-bold py-3'>Enter a complete UPI ID (name@bank).</div>";
+      box.innerHTML = "<div class='text-danger small fw-bold py-3'>Enter a valid UPI ID and a positive amount with up to 2 decimals, or leave amount empty.</div>";
       if (txt) txt.textContent = "";
       return;
     }
-    var qrUrl = buildQrCodeImageUrl58(uri);
-    box.innerHTML = "<img src='" + qrUrl + "' alt='UPI QR' width='210' height='210' style='border-radius:10px;'>";
+    try{box.replaceChildren(window.v117QrCanvas(uri));}
+    catch(e){box.textContent='Could not create a QR. Verify the UPI ID and amount.';}
     if (txt) txt.textContent = "";
   };
 
@@ -7016,7 +7014,7 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
   };
   window.cbV56CopyUpiLink = async function() {
     var uri = buildUpiUri58();
-    if (!uri) return alert("Enter a complete UPI ID first.");
+    if (!uri) return alert("Check the UPI ID and amount first.");
     try { await navigator.clipboard.writeText(uri); showAlert("UPI payment link copied!"); }
     catch(e){alert("Clipboard is unavailable. Use the QR code instead.");}
   };
@@ -7264,7 +7262,7 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
   window.cbV55ExportJsonBackup = function() {
     var payload = {
       app: "My Cashbook Pro",
-      version: "V116.0.0",
+      version: "V117.0.0",
       exportedAt: new Date().toISOString(),
       upiId: getUpiId58(),
       statementEntries: Array.isArray(window.allEntries) ? window.allEntries : [],
@@ -7657,27 +7655,30 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
     var old = document.getElementById('cbReminder62'); if(old) old.remove();
     var payment = window.cbPaymentDetails62(lena, dena);
     var modal = document.createElement('div'); modal.id='cbReminder62'; modal.className='modal fade'; modal.tabIndex=-1;
-    modal.innerHTML='<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Payment reminder</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><pre class="small text-wrap" style="white-space:pre-wrap"></pre><div class="text-center" data-qr></div><div class="small mt-2" role="status"></div></div><div class="modal-footer"><button class="btn btn-outline-secondary" data-copy>Copy message</button><button class="btn btn-success" data-text>WhatsApp text</button><button class="btn btn-primary" data-share hidden>Share QR + reminder</button><button class="btn btn-outline-primary" data-download hidden>Save QR image</button></div></div></div>';
+    modal.innerHTML='<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Payment reminder</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div class="v117-qr" data-qr></div><div class="small mt-2" role="status"></div><pre class="v117-reminder"></pre></div><div class="modal-footer"><button class="btn btn-outline-secondary" data-copy>Copy message</button><button class="btn btn-success" data-text>WhatsApp text</button><button class="btn btn-primary" data-share hidden>Share QR + reminder</button><button class="btn btn-outline-primary" data-download hidden>Save QR image</button></div></div></div>';
     document.body.appendChild(modal);
-    modal.querySelector('pre').textContent=message;
+    modal.querySelector('pre').textContent=message.replace(/\*([^*\n]+)\*/g,'$1');
     var status=modal.querySelector('[role=status]'), share=modal.querySelector('[data-share]'), download=modal.querySelector('[data-download]');
-    var file=null, objectUrl=null, closed=false, controller=new AbortController();
+    var file=null, objectUrl=null, closed=false;
     var instance=bootstrap.Modal.getOrCreateInstance(modal);
-    modal.addEventListener('hidden.bs.modal',function(){closed=true;controller.abort();if(objectUrl) URL.revokeObjectURL(objectUrl);instance.dispose();modal.remove();},{once:true});
+    modal.addEventListener('hidden.bs.modal',function(){closed=true;if(objectUrl) URL.revokeObjectURL(objectUrl);instance.dispose();modal.remove();},{once:true});
     modal.querySelector('[data-text]').onclick=function(){window.open(url,'_blank');};
     modal.querySelector('[data-copy]').onclick=async function(){try{await navigator.clipboard.writeText(message);status.textContent='Message copied.';}catch(e){status.textContent='Select and copy the reminder text above.';}};
     instance.show();
     if(!payment) return;
     status.textContent='Preparing QR for '+payment.upi+' • ₹'+payment.amount.toFixed(2);
-    var timer=setTimeout(function(){controller.abort();},12000);
-    fetch(payment.qr,{signal:controller.signal}).then(function(r){if(!r.ok) throw Error('QR unavailable');return r.blob();}).then(function(blob){
+    Promise.resolve().then(()=>new Promise((resolve,reject)=>{
+      const canvas=window.v117QrCanvas(payment.uri);modal.querySelector('[data-qr]').append(canvas);
+      canvas.toBlob(b=>b?resolve(b):reject(Error('PNG unavailable')),'image/png');
+    })).then(function(blob){
       if(closed)return;
       if(blob.type!=='image/png')throw Error('Invalid QR image');
       file=new File([blob],'UPI-Payment-QR.png',{type:'image/png'});objectUrl=URL.createObjectURL(file);
-      var img=document.createElement('img');img.src=objectUrl;img.alt='UPI payment QR';img.width=210;img.height=210;modal.querySelector('[data-qr]').appendChild(img);
+
       download.hidden=false; share.hidden=false;
-      status.textContent='Verify the UPI ID above before sharing. Select WhatsApp and the recipient in the share menu.';
-    }).catch(function(){if(!closed)status.textContent='QR could not load. WhatsApp text and payment link are still available.';}).finally(function(){clearTimeout(timer);});
+      status.textContent='₹'+payment.amount.toFixed(2)+' · '+payment.upi+' — check the recipient before sharing.';
+      share.parentElement.prepend(share);
+    }).catch(function(){if(!closed)status.textContent='QR unavailable. Copy the message or use WhatsApp text.';});
     download.onclick=function(){if(!file)return;var a=document.createElement('a');a.href=objectUrl;a.download=file.name;a.click();};
     share.onclick=async function(){
       if(!file)return;share.disabled=true;
@@ -7722,10 +7723,9 @@ function save(x){cb83Storage.setItem(key(),JSON.stringify(x));}
 function el(tag,txt,parent){var n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(parent)parent.appendChild(n);return n;}
 function btn(txt,parent,fn){var n=el('button',txt,parent);n.type='button';n.className='btn btn-sm btn-outline-primary me-2 mb-2';n.onclick=function(){try{if(owner!==context())throw Error('Account changed. Reopen this page.');fn();}catch(e){alert(e.message);}};return n;}
 function field(label,type,parent){el('label',label,parent).className='form-label small';var n=el('input',undefined,parent);n.type=type;n.className='form-control mb-2';return n;}
-function money(n){return '₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function render(){var b=$('cb71Body');b.replaceChildren();el('p',mode==='work'?'Work records are stored on this device.':'Receipt history available on this device, including cloud-synced receipts. Not automatically posted to Cashbook.',b).className='small text-muted';
 if(mode==='work'){var name=field('Customer name','text',b),mobile=field('Mobile','tel',b),service=field('Service / work','text',b),ref=field('Application number','text',b),due=field('Delivery date','date',b);btn('Add work',b,function(){if(!name.value.trim()||!service.value.trim())throw Error('Enter customer and service');var rows=read();rows.push({id:crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random(),name:name.value.trim(),mobile:mobile.value.trim(),service:service.value.trim(),ref:ref.value.trim(),due:due.value,status:'Pending',created:new Date().toISOString()});save(rows);render();});var rows=read();el('p',['Pending','Processing','Completed'].map(function(st){return st+': '+rows.filter(function(r){return r.status===st;}).length;}).join(' · '),b);rows.slice().reverse().forEach(function(r){var box=el('div',undefined,b);box.className='border rounded p-2 mb-2';el('strong',r.name+' — '+r.service,box);el('div',[r.mobile,r.ref,r.due].filter(Boolean).join(' · '),box).className='small';var sel=el('select',undefined,box);sel.className='form-select form-select-sm my-2';['Pending','Processing','Completed'].forEach(function(st){sel.add(new Option(st,st));});sel.value=r.status;sel.onchange=function(){try{if(owner!==context())throw Error('Account changed');var all=read(),item=all.find(function(x){return x.id===r.id;});if(!item)throw Error('Work missing');item.status=sel.value;save(all);render();}catch(e){alert(e.message);}};btn('WhatsApp status',box,function(){window.open('https://wa.me/?text='+encodeURIComponent('Dear '+r.name+', your '+r.service+' status: '+r.status),'_blank');});});btn('Export work backup',b,function(){var u=URL.createObjectURL(new Blob([JSON.stringify(read())],{type:'application/json'})),a=el('a');a.href=u;a.download='work-backup.json';a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);});}
-else {var bills=window.cb71Bills().bills||[];if(mode==='customers'){var search=field('Search customer / mobile / bill','search',b),out=el('div',undefined,b);function draw(){out.replaceChildren();var q=search.value.toLowerCase();bills.slice().reverse().filter(function(r){var f=r.fields;return [f.cbV55RecCust,f.cbV63Mobile,r.bill].join(' ').toLowerCase().includes(q);}).slice(0,100).forEach(function(r){var f=r.fields;el('div',r.bill+' · '+f.cbV55RecCust+' · '+(f.cbV63Mobile||'')+' · '+f.cbV55RecWork,out).className='border-bottom py-2';});}search.oninput=draw;draw();}else{var day=field('Receipt date','date',b);day.value=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});var out=el('div',undefined,b);function draw(){out.replaceChildren();var rows=bills.filter(function(r){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(new Date(r.date))===day.value;});var totals={};rows.forEach(function(r){var f=r.fields,m=f.cbV55RecMode||'Unknown',v=Math.round(Number(f.cbV55RecAmt)*100)+Math.round(Number(f.cbV63Fee||0)*100)-Math.round(Number(f.cb70Discount||0)*100);if(Number.isFinite(v))totals[m]=(totals[m]||0)+v;});el('h6',rows.length+' receipts',out);Object.keys(totals).forEach(function(m){el('p',m+': '+money(totals[m]/100),out);});el('small','Receipt totals only; not cash balance or profit.',out);}day.onchange=draw;draw();}}}
+else {window.v117Bills(mode,b,window.cb71Bills().bills||[]);}}
 window.cb71Open=function(m){try{owner=context();mode=m;$('cb71Title').textContent={work:'CSC Work Tracker',customers:'Customer Receipt History',reports:'Daily Receipt Report'}[m];render();bootstrap.Modal.getOrCreateInstance($('cb71Modal')).show();}catch(e){alert(e.message);}};
 })();</script><script id="cb72-tools">(function(){
 'use strict';
@@ -7733,9 +7733,9 @@ function ctx(){var k=statementContextKey('');if(!JSON.parse(k)[0])throw Error('S
 function read(k,d){return JSON.parse(cb83Storage.getItem(k)||JSON.stringify(d));}
 function node(tag,text,parent){var n=document.createElement(tag);if(text!==null)n.textContent=text;if(parent)parent.appendChild(n);return n;}
 function validate(d){if(!d||d.schema!==1||!d.receipts||!Array.isArray(d.receipts.bills)||!Array.isArray(d.work)||!Number.isSafeInteger(d.receipts.counter)||d.receipts.counter<0)throw Error('Invalid backup');var ids=new Set();d.receipts.bills.forEach(function(b){if(!b||typeof b.bill!=='string'||!(/^JSK-\d+$/.test(b.bill)||/^R93-[a-f0-9-]{36}$/i.test(b.bill))||ids.has(b.bill)||!b.fields||!Number.isFinite(Date.parse(b.date))||(/^JSK-/.test(b.bill)&&Number(b.bill.slice(4))>d.receipts.counter))throw Error('Invalid or duplicate bill');ids.add(b.bill);Object.keys(b.fields).forEach(function(k){if(typeof b.fields[k]!=='string')throw Error('Invalid receipt field');});});d.work.forEach(function(w){if(!w||typeof w!=='object'||Array.isArray(w))throw Error('Invalid work record');});}
-window.cb72Open=function(mode){try{var owner=ctx(),rk='cb70_receipts:'+owner,wk='cb71_work:'+owner,b=document.getElementById('cb71Body');b.replaceChildren();document.getElementById('cb71Title').textContent=mode==='backup'?'Business Backup & Restore':'Monthly Service Charge Report';node('p','Available receipt history and device-local work records. Backup/report actions do not change the Cashbook ledger.',b).className='small text-muted';function guard(){if(ctx()!==owner)throw Error('Account changed; reopen this page');}function button(t,fn){var n=node('button',t,b);n.type='button';n.className='btn btn-outline-primary me-2 mb-2';n.onclick=async function(){try{guard();await fn();}catch(e){alert(e.message);}};}
+window.cb72Open=function(mode){try{var owner=ctx(),rk='cb70_receipts:'+owner,wk='cb71_work:'+owner,b=document.getElementById('cb71Body');b.replaceChildren();document.getElementById('cb71Title').textContent=mode==='backup'?'Business Backup & Restore':'Monthly Receipt Report';node('p','Available receipt history and device-local work records. Backup/report actions do not change the Cashbook ledger.',b).className='small text-muted';function guard(){if(ctx()!==owner)throw Error('Account changed; reopen this page');}function button(t,fn){var n=node('button',t,b);n.type='button';n.className='btn btn-outline-primary me-2 mb-2';n.onclick=async function(){try{guard();await fn();}catch(e){alert(e.message);}};}
 if(mode==='backup'){button('Export backup',function(){var d={schema:1,owner:owner,receipts:read(rk,{counter:0,bills:[]}),work:read(wk,[])};validate(d);var u=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'})),a=node('a',null);a.href=u;a.download='cashbook-business-backup.json';a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);});node('p','Restore is allowed only into an empty receipt/work store for the same account and backend. Existing records are never overwritten.',b);var f=node('input',null,b);f.type='file';f.accept='.json,application/json';f.className='form-control mb-2';button('Restore backup',async function(){if(!f.files[0]||f.files[0].size>5000000)throw Error('Select a JSON backup under 5 MB');var d=JSON.parse(await f.files[0].text());guard();validate(d);if(d.owner!==owner)throw Error('Backup belongs to a different account or backend');var oldR=cb83Storage.getItem(rk),oldW=cb83Storage.getItem(wk),r=read(rk,{counter:0,bills:[]});if(r.counter||r.bills.length||read(wk,[]).length)throw Error('Existing records found; restore blocked');if(!confirm('Restore '+d.receipts.bills.length+' receipts and '+d.work.length+' work records?'))return;try{cb83Storage.setItem(rk,JSON.stringify(d.receipts));cb83Storage.setItem(wk,JSON.stringify(d.work));}catch(e){if(oldR===null)cb83Storage.removeItem(rk);else cb83Storage.setItem(rk,oldR);if(oldW===null)cb83Storage.removeItem(wk);else cb83Storage.setItem(wk,oldW);throw e;}alert('Local backup restored');});}
-else{var m=node('input',null,b);m.type='month';m.className='form-control mb-3';m.value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit'}).format(new Date());var out=node('div',null,b);function draw(){guard();out.replaceChildren();var fees=0,discount=0,count=0;read(rk,{bills:[]}).bills.forEach(function(r){if(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit'}).format(new Date(r.date))!==m.value)return;var f=r.fields,a=Number(f.cbV63Fee||0),d=Number(f.cb70Discount||0);if(!Number.isFinite(a)||!Number.isFinite(d))return;fees+=Math.round(a*100);discount+=Math.round(d*100);count++;});node('h6',count+' receipts',out);node('p','Service charges: ₹'+(fees/100).toFixed(2),out);node('p','Receipt discounts: ₹'+(discount/100).toFixed(2),out);node('small','Base amounts excluded. Discounts may apply to base amounts; this is not a profit or cash balance report.',out);}m.onchange=function(){try{draw();}catch(e){alert(e.message);}};draw();}bootstrap.Modal.getOrCreateInstance(document.getElementById('cb71Modal')).show();}catch(e){alert(e.message);}};
+else{guard();window.v117Bills('monthly',b,read(rk,{bills:[]}).bills);}bootstrap.Modal.getOrCreateInstance(document.getElementById('cb71Modal')).show();}catch(e){alert(e.message);}};
 })();</script><script id="cb73-native">window.cb73Print=async function(r){try{const p=window.Capacitor.Plugins.DeviceTools;const result=await p.printers();if(!result.devices.length)throw Error('Pair printer in Android Bluetooth settings first');const i=prompt('Select paired printer:\n'+result.devices.map((d,i)=>(i+1)+'. '+d.name).join('\n'),'1');if(i===null)return;const d=result.devices[Number(i)-1];if(!d)throw Error('Invalid printer');const money=n=>'Rs '+(n/100).toFixed(2);const text=[r.biz.business,r.biz.csc?'CSC ID: '+r.biz.csc:'',r.biz.mobile?'Mob: '+r.biz.mobile:'','SERVICE RECEIPT','--------------------------------','Bill: '+r.bill,r.date,'Customer: '+r.cust,'Mobile: '+r.mobile,'Service: '+r.work,'UTR: '+r.utr,'Txn: '+r.txn,'Base: '+money(r.amt),'Fee: '+money(r.fee),'Discount: '+money(r.discount),'TOTAL: '+money(r.amt+r.fee-r.discount),r.mode,'--------------------------------','Thank you!',r.biz.address,'Powered by My Cashbook Pro'].join('\n');if(!confirm('Print to '+d.name+'? Non-ASCII characters may not print correctly.'))return;await p.print({address:d.address,text:text,stamp:r.biz.stamp||""});alert('Receipt sent to printer');}catch(e){alert(e.message||'Bluetooth print failed');}};</script><script id="cb74-native-shell">(function(){if(!window.Capacitor?.isNativePlatform?.())return;function init(){const app=window.Capacitor.Plugins.App;if(!app)return;let backgroundAt=0;app.addListener('appStateChange',({isActive})=>{if(!isActive){backgroundAt=Date.now();return;}const mins=Number(cb83Storage.getItem('cb_autolock_mins_v15')||5);if(backgroundAt&&mins>0&&Date.now()-backgroundAt>=mins*60000)window.lockAppImmediatelyFromProfile?.();backgroundAt=0;});app.addListener('backButton',()=>{const lock=document.getElementById('pinLockOverlay');if(lock&&getComputedStyle(lock).display!=='none')return;if(window.v116BankBack?.())return;const chooser=document.querySelector('#v106CategoryDialog[open],#v105EntryChoice[open],#v107BankDialog[open]');if(chooser){chooser.close();return;}const modal=Array.from(document.querySelectorAll('.modal.show')).pop();if(modal){window.bootstrap?.Modal.getInstance(modal)?.hide();return;}const home=document.getElementById('cb64Home');if(home&&getComputedStyle(home).display==='none'&&typeof switchView==='function'){switchView('HOME','navHomeBtn');return;}if(confirm('Exit My Cashbook Pro?'))app.exitApp();});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();</script><script id="cb77-profile">(function(){
 const $=id=>document.getElementById(id), fields=['Business','Gst','Hours','Note'];
 function account(){const u=window.cbGetSavedAuth?.();return u?.email?u:null;}
@@ -7752,7 +7752,7 @@ const old=window.cbRenderFullProfilePage;window.cbRenderFullProfilePage=function
 function read(){try{return JSON.parse(cb83Storage.getItem(key)||'{}')}catch(e){return {}}}
 window.v86Business=function(){let u=auth()||{},d=read();return Object.assign({business:u.business||u.name||'Business',mobile:u.phone||'',address:u.address||'',csc:u.userId==='USR-923B8656'?'451474720014':'',stamp:''},u.userId==='USR-923B8656'?{mobile:'9883000089'}:{},d)};
 window.v86Cloud=function(data,cb){let u=auth();if(!u)return;callGasJsonp('v86Settings',data,r=>{if(auth()?.userId!==u.userId)return;if(!r?.ok){alert(r?.error||'Cloud save failed');return;}if(cb)cb(r)},e=>alert('Cloud unavailable; local changes retained.'));};
-const fields=['business','mobile','address','csc'];let root=document.createElement('div');root.className='card p-3 my-3';root.innerHTML='<h5>Business & Receipt Settings</h5><button type="button" class="btn btn-outline-primary mb-2" id="v86Edit">Edit Profile / Receipt Details</button><div id="v86Form" hidden>'+fields.map(f=>'<label class="form-label">'+f+'</label><input class="form-control mb-2" maxlength="200" id="v86_'+f+'">').join('')+'<label>Profile photo</label><input type="file" accept="image/*" id="v86Photo" class="form-control"><button type="button" id="v86RemovePhoto" class="btn btn-link">Remove photo</button><label>Business stamp — recommended 600 × 300 px PNG (all prints)</label><input type="file" accept="image/*" id="v86Stamp" class="form-control"><button type="button" id="v86RemoveStamp" class="btn btn-link">Remove stamp</button><button type="button" id="v86Save" class="btn btn-primary">Save settings</button></div>'; $('profilePageSection').append(root);
+const fields=['business','mobile','address','csc'];let root=document.createElement('div');root.className='card p-3 my-3';root.innerHTML='<h5>Business & Receipt Settings</h5><button type="button" class="btn btn-outline-primary mb-2" id="v86Edit">Edit Profile / Receipt Details</button><div id="v86Form" hidden>'+fields.map(f=>'<label class="form-label">'+f+'</label><input class="form-control mb-2" maxlength="200" id="v86_'+f+'">').join('')+'<label>Profile photo</label><input type="file" accept="image/*" id="v86Photo" class="form-control"><button type="button" id="v86RemovePhoto" class="btn btn-link">Remove photo</button><label>Business stamp — recommended 600 × 300 px PNG (all prints)</label><input type="file" accept="image/*" id="v86Stamp" class="form-control"><button type="button" id="v86RemoveStamp" class="btn btn-link">Remove stamp</button><button type="button" id="v86Save" class="btn btn-primary">Save settings</button></div>'; root.id='v117BusinessSettings';$('profilePageSection').querySelector('[data-cb78-panel="business"]').prepend(root);
 let draft={};function render(){let d=window.v86Business();fields.forEach(f=>$('v86_'+f).value=d[f]||'');draft=d;let a=$('cb77Initial');if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d.photo||'')){a.textContent='';a.style.backgroundImage='url('+d.photo+')';a.style.backgroundSize='cover';}else a.style.backgroundImage='none';}
 $('v86Edit').onclick=()=>{render();$('v86Form').hidden=!$('v86Form').hidden;};
 function upload(id,k){$(id).onchange=()=>{let f=$(id).files[0],u=auth()?.userId;if(!f)return;if(f.size>1048576){alert("Maximum image size 1 MB");return;}let img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{try{if(auth()?.userId!==u)return;let c=document.createElement('canvas'),scale=Math.min(1,(k==='stamp'?600:160)/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);draft[k]=c.toDataURL('image/jpeg',.65);}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);alert('Invalid image')};img.src=url;};}upload('v86Photo','photo');upload('v86Stamp','stamp');$('v86RemovePhoto').onclick=()=>{draft.photo=''};$('v86RemoveStamp').onclick=()=>{draft.stamp=''};
@@ -7911,7 +7911,7 @@ function overview(){api('v99AdminOverview',{},a=>{counts(a);news.value=a.news||'
 <style id="v100-filter-style">#v100Filtered{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 10px;margin:6px 0;border:1px solid #b8c8dc;border-radius:8px;font-size:.85rem}#v100Filtered strong{flex-basis:100%}@media print{#v100Filtered{font-size:8pt;break-inside:avoid;padding:3px;margin:3px 0}}</style><script id="v100-filter">(function(){
 const $=id=>document.getElementById(id), box=document.createElement('div');box.id='v100Filtered';box.setAttribute('role','status');$('v89Category').closest('.no-print').after(box);
 function summarize(rows){const paise=v=>{const n=Number(v);return Number.isFinite(n)?Math.round(n*100):0};let credit=0,debit=0;for(const r of rows){credit+=paise(r.credit);debit+=paise(r.debit)}return {count:rows.length,credit,debit,net:credit-debit};}
-function draw(rows){const a=summarize(rows), money=n=>'₹'+(n/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});const h=document.createElement('strong');h.textContent=($('v89Category').value||'All categories')+' — Filtered totals (all matching records in loaded period)';box.replaceChildren(h);for(const [k,v] of [['Entries',a.count],['Credit',money(a.credit)],['Debit',money(a.debit)],['Net',money(a.net)]]){const x=document.createElement('span');x.textContent=k+': '+v;box.append(x)}}
+function draw(rows){box.hidden=statementLoadedKey!==statementContextKey(ensureCurrentMonthSelected());const a=summarize(rows), money=n=>'₹'+(n/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});const h=document.createElement('strong');h.textContent=($('v89Category').value||'All categories')+' — Filtered totals (all matching records in loaded period)';box.replaceChildren(h);for(const [k,v] of [['Entries',a.count],['Credit',money(a.credit)],['Debit',money(a.debit)],['Net',money(a.net)]]){const x=document.createElement('span');x.textContent=k+': '+v;box.append(x)}}
 const original=window.renderTable;window.renderTable=function(rows){const result=original.apply(this,arguments);if(Array.isArray(rows))draw(rows);return result;};draw([]);window.filterTable();
 })();</script>
 <style id="v102-platform-style">
@@ -8138,7 +8138,7 @@ head.append(intro,online);home.prepend(head);
 function net(){online.textContent=navigator.onLine?'Internet connected':'Offline';online.dataset.offline=String(!navigator.onLine);}
 window.addEventListener('online',net);window.addEventListener('offline',net);net();
 document.querySelector('.brand-title-gold').textContent='My Cashbook Pro';
-document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V114';
+document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V117';
 document.querySelector('.side-wallet-logo').after(node('div','v102-side-name','My Cashbook Pro'));
 document.querySelector('.side-rail>div:first-child').append(node('div','v102-shortcuts','Alt + H  Home\nAlt + C  Credit\nAlt + D  Debit\nAlt + S  Statement\nAlt + R  Receipt'));
 let kids=Array.from(home.children),actionHeading=kids.find(e=>e.tagName==='H2'),actionGrid=actionHeading.nextElementSibling;
@@ -8159,7 +8159,7 @@ function draw(){
  if(!rows.length){reportBody.append(node('small','','No categories match this view.'));return;}
  let t=node('table','v102-report-table'),thead=node('thead'),tr=node('tr');
  for(let col of ['Category','Credit','Debit','Net'])tr.append(node('th','',col));thead.append(tr);t.append(thead);let body=node('tbody');
- for(let g of rows){let r=node('tr'),td=node('td');td.append(button(g.name,()=>{switchView('STATEMENT','navStatementBtn');v102SetCategory('v89Category',g.name);filterTable();},''));r.append(td,node('td','v102-money v102-in',money(g.credit)),node('td','v102-money v102-out',money(g.debit)),node('td','v102-money',money(g.credit-g.debit)));body.append(r);}
+ for(let g of rows){let r=node('tr'),td=node('td');td.append(button(g.name,()=>{switchView('STATEMENT','navStatementBtn');window.v117ClearFilters?.(g.name);},''));r.append(td,node('td','v102-money v102-in',money(g.credit)),node('td','v102-money v102-out',money(g.debit)),node('td','v102-money',money(g.credit-g.debit)));body.append(r);}
  t.append(body);reportBody.append(t);
 }
 window.v103RedrawCategories=draw;
@@ -8554,7 +8554,7 @@ html[data-platform=android] body.dark-mode :is(#newEntryModal,#editModal,#cbV55R
 if(document.documentElement.dataset.platform!=='android')return;
 const $=id=>document.getElementById(id);
 // Keep existing DOM nodes, inline handlers, filters, and native print path.
-const title=document.querySelector('.brand-subtitle-italic');if(title)title.textContent='V116';
+const title=document.querySelector('.brand-subtitle-italic');if(title)title.textContent='V117';
 const dock=document.querySelector('.mobile-dock');
 const plus=dock.querySelector('button[onclick*="openNewEntryModal"]');
 if(plus){plus.classList.add('v104-add-entry');plus.setAttribute('aria-label','Add credit entry');plus.title='Add credit entry';const label=document.createElement('span');label.textContent='Add';plus.append(label);}
@@ -8800,9 +8800,9 @@ if(!android)return;
 const sheet=$('statementSection');
 function foldVisibleFilters(){
  const mode=$('cbV39ModeFilter'),category=$('cbV39CatFilter');if(!mode||!category||mode.closest('details'))return;
- const wrap=mode.parentElement,d=node('details',null,'v106-visible-filters no-print');const summary=node('summary','Filter visible rows (mode / category)');
+ const wrap=mode.parentElement,d=node('details',null,'v106-visible-filters no-print');const summary=node('summary','Payment mode & category');
  d.append(summary);wrap.before(d);d.append(wrap);
- const update=()=>{summary.textContent='Filter visible rows (mode / category)'+(mode.value||category.value?' · active':'');};
+ const update=()=>{summary.textContent='Payment mode & category'+(mode.value||category.value?' · active':'');};
  mode.addEventListener('change',update);category.addEventListener('change',update);update();
  if(mode.value||category.value)d.open=true;
 }
@@ -9314,7 +9314,7 @@ window.v111OpenAccounts=open;
 const grid=document.querySelector('#cb64Home .v102-actions .cb64-grid')||document.querySelector('#cb64Home .cb64-grid');
 if(grid){const action=btn('',open,'cb64-action');action.id='v111AccountsAction';action.append(node('i',null,'fa-solid fa-wallet'),node('span','Accounts / Transfer'));grid.insertBefore(action,grid.children[6]||null);}
 const tile=$('v107BankAction'),badge=node('span','','v111-badge');badge.hidden=true;tile?.append(badge);
-let badgeOwner='',badgeAt=0;window.v111UpdateBankBadge=(who,count)=>{if(allowed()&&context()===who&&Number.isSafeInteger(count)&&count>=0){badgeOwner=who;badgeAt=Date.now();window.cash115?.bankCount(count);badge.title='Last checked '+new Date(badgeAt).toLocaleTimeString('en-IN');badge.textContent=count+' pending';badge.hidden=count===0;}};
+let badgeOwner='',badgeAt=0;window.v111UpdateBankBadge=(who,count)=>{if(allowed()&&context()===who&&Number.isSafeInteger(count)&&count>=0){badgeOwner=who;badgeAt=Date.now();window.cash115?.bankCount(count);badge.title='Last checked '+new Date(badgeAt).toLocaleTimeString('en-IN');badge.textContent=count+' to review';badge.hidden=count===0;}};
 function guard(){if(dialog.open&&(!allowed()||owner!==context()))dialog.close();if(!allowed()||badgeOwner!==context()||Date.now()-badgeAt>300000){badge.hidden=true;badge.textContent='';badgeOwner='';}}
 for(const id of ['cbLoginGateOverlay','pinLockOverlay'])if($(id))new MutationObserver(guard).observe($(id),{attributes:true,attributeFilter:['style','class','hidden']});
 new MutationObserver(guard).observe(document.body,{attributes:true,attributeFilter:['class']});
@@ -9374,7 +9374,7 @@ const today=()=>{const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata
 const dialog=n('dialog',null,'no-print');dialog.id='v112Dialog';dialog.setAttribute('aria-label','Smart Business & Accounting');
 const head=n('div',null,'v112-header'),title=n('h2','Smart Business & Accounting');head.append(title,btn('Close',()=>dialog.close(),'btn btn-light btn-sm'));
 const body=n('div',null,'v112-body'),status=n('div','','v112-small'),nav=n('select',null,'form-select'),month=n('input',null,'form-control'),content=n('div');month.type='month';status.setAttribute('role','status');
-const tabs=[['overview','Overview & budgets'],['accounts','Account links & transfers'],['udhaar','Partial Udhaar & due dates'],['recurring','Recurring entries'],['customers','CSC customers & work'],['dayend','Day-End & reports'],['capture','Bill scan / voice'],['history','Recycle Bin & audit'],['reminders','Smart reminders'],['backup','Backup & recovery'],['admin','System status']];
+const tabs=[['overview','Overview & budgets'],['accounts','Account links & transfers'],['udhaar','Partial Udhaar & due dates'],['recurring','Recurring entries'],['customers','CSC customers & work'],['dayend','Day-End & reports'],['annual','Annual cash flow'],['capture','Bill scan / voice'],['history','Recycle Bin & audit'],['reminders','Smart reminders'],['backup','Backup & recovery'],['admin','System status']];
 function options(el,arr){el.replaceChildren();for(const [v,t] of arr){const o=n('option',t);o.value=v;el.append(o);}}
 options(nav,tabs);nav.setAttribute('aria-label','Smart feature');month.setAttribute('aria-label','Accounting month');
 const refresh=btn('Refresh',()=>refreshTab());body.append(nav,month,status,refresh,content);dialog.append(head,body);document.body.append(dialog);
@@ -9419,7 +9419,7 @@ async function refreshTab(internal=false){
  if(!internal)setBusy(true);captureToken++;content.replaceChildren();say('Loading '+tabs.find(x=>x[0]===tab)?.[1]+'…');
  try{
   // Capture and system status do not read the financial register.
-  if(!['capture','admin','customers'].includes(tab))data=ok(await smart({op:'list',month:m}));
+  if(!['capture','admin','customers','annual'].includes(tab))data=ok(await smart({op:'list',month:m}));
   if(['overview','accounts','dayend'].includes(tab))report=ok(await smart({op:'report',month:m}));
   if(!live(who,e)||job!==seq)return;
   if(tab==='overview')overview();
@@ -9428,6 +9428,17 @@ async function refreshTab(internal=false){
   if(tab==='recurring')recurring();
   if(tab==='customers')await customers(who,e,job);
   if(tab==='dayend')dayend();
+  if(tab==='annual'){
+    const year=m.slice(0,4),x=ok(await smart({op:'yearReport',year}));
+    if(!live(who,e)||job!==seq)return;
+    const out=list();let c=0,d=0;
+    for(const a of x.months){
+      c+=a.report.credit;d+=a.report.debit;
+      out.append(line(n('strong',a.month),small(money(a.report.credit)+' in / '+money(a.report.debit)+' out'),n('strong',money(a.report.credit-a.report.debit))));
+    }
+    content.append(box('Cash flow · '+year,small('All categories, excluding opening balances. Choose any month to change the year.'),
+      valueCard('Credit',money(c)),valueCard('Debit',money(d)),valueCard('Yearly net',money(c-d)),out));
+  }
   if(tab==='capture')capture();
   if(tab==='history')history();
   if(tab==='reminders')reminders();
@@ -10718,7 +10729,8 @@ if(home)for(const [id,label,icon,v] of [['v114StockAction','Stock & Suppliers','
      NETWORK:'Could not reach Cashbook. Check your internet connection and retry.',
      SERVER:'Update and redeploy the main Code.gs, then try again.',
      BUSY:'Finish the current fingerprint prompt first.',
-     DIFFERENT:'This phone is linked to a different account. Use your password to sign in.',
+     CHANGED:'Login details changed. Retry with your password or clear the fields and use fingerprint again.',
+     DIFFERENT:'This login does not match the linked account. Use your password, or clear the number and retry fingerprint for the linked account.',
      LIMIT:'Device limit reached. Sign out other sessions in Security, then enable again.'
    };
    return msgs[key]||(key.startsWith('PROMPT: ')?key.slice(8):'Fingerprint failed. Try again or use your password.');
@@ -10806,14 +10818,23 @@ if(home)for(const [id,label,icon,v] of [['v114StockAction','Stock & Suppliers','
    if(login&&submit.disabled)return false;
    if(login&&!navigator.onLine){notify(errorText(Error('NETWORK')));return false;}
    busy=true;render();notify(login?'Verify on your phone to sign in…':'Verify your identity…');
-   if(login)submit.disabled=true;
+   const idField=$('cbLoginEmail'),passField=$('cbLoginPassword');
+   const requested=login?idField.value.trim().toLowerCase():'';
+   const fields=login?[idField,passField,submit,...gate.querySelectorAll('button:not(#cbFingerprintLoginBtn):not(#cbLoginSubmitBtn)')]:[];
+   const wasDisabled=fields.map(x=>x.disabled);
+   if(login){
+     fields.forEach(x=>x.disabled=true);
+     gate.setAttribute('aria-busy','true');
+     tell(message,'Verify on your phone. Wait for sign-in to finish before typing.');
+   }
    try{
      if(login){
        const result=await native('login','','',url);
        if(!loginScreen()||leaving||url!==endpoint())return false;
        const u=result?.user;
        if(!/^USR-[A-Z0-9]{1,48}$/.test(u?.userId||'')||!/^[a-f0-9-]{72}$/i.test(u?.sessionToken||''))throw Error('RELINK');
-       const id=$('cbLoginEmail').value.trim().toLowerCase();
+       const id=requested;
+       if(idField.value.trim().toLowerCase()!==requested)throw Error('CHANGED');
        const phone=s=>String(s||'').replace(/[\s()-]/g,'').replace(/^(?:\+91|91)(?=\d{10}$)/,'');
        if(id&&id!==String(u.email).toLowerCase()&&(!/^\d{10}$/.test(phone(id))||phone(id)!==phone(u.phone)))throw Error('DIFFERENT');
        window.cbSetSavedAuth(u);
@@ -10839,10 +10860,14 @@ if(home)for(const [id,label,icon,v] of [['v114StockAction','Stock & Suppliers','
      }
      return false;
    }
-   finally{busy=false;if(login)submit.disabled=false;render();}
+   finally{
+     if(login){fields.forEach((x,i)=>x.disabled=wasDisabled[i]);gate.removeAttribute('aria-busy');}
+     busy=false;render();
+   }
  }
  window.v106RefreshSecurityBadges=render;
  window.cbPhoneAccess={enable,disable,verify,loginReady,lockReady:()=>enrolled()||legacy(),render};
+ for(const field of [$('cbLoginEmail'),$('cbLoginPassword')])field.addEventListener('input',()=>{if(!busy&&loginScreen())tell(message,'');});
  const fallback=document.createElement('button');
  fallback.type='button';fallback.className='btn btn-link text-info w-100 mt-2';fallback.textContent='Sign out and use password';
  fallback.onclick=()=>{if(!busy&&confirm('Sign out of this session?'))window.logoutCurrentUserSession();};
@@ -11871,7 +11896,7 @@ html[data-platform] body.cb-desk .app-shell .header-icon-btn:focus-visible, html
   wordmark.textContent = 'My Cashbook ';
   wordmark.append(pro);
   const version = document.createElement('small');
-  version.textContent = 'V116';
+  version.textContent = 'V117';
   wordmark.append(version);
   rail.querySelector('.side-wallet-logo').setAttribute('aria-hidden', 'true');
   // Keep the live connectivity indicator and the actual month and PIN controls.
@@ -12199,7 +12224,7 @@ const key=k=>'v115:'+statementContextKey('')+':'+k;
 function get(k,fallback){try{return JSON.parse(cb83Storage.getItem(key(k))||'null')??fallback;}catch{return fallback;}}
 function put(k,v){if(!ctx())throw Error('Sign in first.');cb83Storage.setItem(key(k),JSON.stringify(v));}
 function drop(k){try{cb83Storage.removeItem(key(k));}catch{}}
-let owner='',summary=null,job=0,failed=false,bankPending=null,summaryError='',lastFetch=0,sessionMonth='',cached=null,viewNo=0;
+let bankRevision=0,owner='',summary=null,job=0,failed=false,bankPending=null,summaryError='',lastFetch=0,sessionMonth='',cached=null,viewNo=0;
 const grid=one('.v102-actions>.cb64-grid',home)||one('.cb64-grid',home),more=one('.v112-more .cb64-grid',home);
 const copyright=el('small','s115-copyright','© 2026 Satnam Kait. All rights reserved.|V114.0.');
 one('.cb-auth-shell',gate).append(copyright);
@@ -12215,6 +12240,7 @@ function launch(fn){dialog.close();setTimeout(()=>{if(ready())fn();},30);}
 const palettes=[['ocean','Ocean blue','#0084ff'],['jade','Emerald','#04ab91'],['violet','Violet','#8956f6'],['royal','Royal indigo','#536eef'],['light','Light','#f3f7fc']];
 const original=Array.from(grid.children),others=Array.from(more.children),actions=[...original,...others].map((node,i)=>({node,id:node.id||'tile'+i,label:node.querySelector('span')?.textContent.trim()||node.textContent.trim()}));
 const defaults=actions.slice(0,original.length).map(a=>a.id);
+if(actions.some(a=>a.id==='v107BankAction')&&!defaults.includes('v107BankAction'))defaults.splice(5,0,'v107BankAction');
 const byAction=id=>actions.find(x=>x.id===id);
 function loadPrefs(){
  const p=get('prefs',{}),darkKey=desk?'cb114_desktop_theme':'cb114_android_theme';
@@ -12293,13 +12319,13 @@ one('.v102-home-grid',home).before(line);
 const pref=el('section','s115-ui s115-settings card');
 pref.append(el('h3','','Home & appearance'),bar(tool('star','Custom Home',customize),tool('bell','Notifications',()=>alerts())),el('small','s115-hint','Shortcuts, theme colours and sync status'));
 one('[data-cb78-panel="settings"]').prepend(pref);
-const bg=inp('Lock on leaving app','checkbox'),bgRow=el('label','s115-select s115-ui');
+const bg=inp('Lock on leaving app','checkbox'),bgRow=el('label','s115-select s115-ui v117-bg');
 bgRow.append(bg,'Lock when switching apps or tabs');
 bg.onchange=()=>{if(bg.checked&&!window.v115CanLock()){bg.checked=false;alert('Set a 6-digit PIN or enable biometric lock first.');return;}cb83Storage.setItem('v115_lock_background',bg.checked?'yes':'no');window.v115ResetLock();};
 $('cb77Auto').after(bgRow,el('small','s115-hint','Set up a PIN or fingerprint first. The inactivity timer also checks elapsed time when you return.'));
 function saveBrief(month,d){
  const now=day();let plus=0,minus=0;
- for(const x of d.entries||[])if(x.rawDate===now&&!/opening balance/i.test(x.category)){plus+=escMoney(x.credit);minus+=escMoney(x.debit);}
+ for(const x of d.entries||[])if(x.rawDate===now&&!v117Opening(x)){plus+=escMoney(x.credit);minus+=escMoney(x.debit);}
  const v={at:Date.now(),now,month,credit:d.totalCredit,debit:d.totalDebit,net:d.totalBalance,plus,minus};
  if(![v.credit,v.debit,v.net].every(Number.isFinite))return;
  cached=v;failed=false;sessionMonth=month;try{put('brief',v);}catch{}draw();
@@ -12307,7 +12333,7 @@ function saveBrief(month,d){
 function preview(month){
  if(!ctx()||visible(gate)||visible(lock))return false;
  let v=get('brief',null);
- if(!v||v.month!==month||Date.now()-v.at>2*86400000||![v.at,v.credit,v.debit,v.net].every(Number.isFinite))return false;
+ if(!v||v.month!==month||Date.now()<v.at||Date.now()-v.at>2*86400000||![v.at,v.credit,v.debit,v.net].every(Number.isFinite))return false;
  for(let [id,x] of [['totalCredit',v.credit],['totalDebit',v.debit],['netBalance',v.net]])setText(id,fmtINR(x));
  statementStatus('Saved totals · '+new Date(v.at).toLocaleString('en-IN')+' · refreshing…');
  cached=v;sessionMonth=month;draw();return true;
@@ -12328,11 +12354,20 @@ function draw(){
 async function refresh(force=false){
  if(!ready()||!owner||owner!==ctx()||(!force&&Date.now()-lastFetch<90000))return;
  const who=owner,i=++job;lastFetch=Date.now();
+ let bankJob;const seen=bankRevision;
+ if(navigator.onLine&&!document.hidden&&!$('v116Bank')?.open){
+   // Fetch only the authenticated, read-only list. Never trigger import or posting from Home.
+   bankJob=rpc({op:'list',filter:{view:'pending'},offset:0},'v116Banking').then(x=>{
+     if(ctx()!==who||job!==i||!ready()||seen!==bankRevision||$('v116Bank')?.open)return;
+     const p=x?.counts?.pending,f=x?.counts?.failed;
+     if(Number.isSafeInteger(p)&&p>=0&&Number.isSafeInteger(f)&&f>=0)window.v111UpdateBankBadge?.(who,p+f);
+   }).catch(()=>{if(ctx()===who&&job===i&&seen===bankRevision){bankPending=null;draw();const badge=$('v107BankAction')?.querySelector('.v111-badge');if(badge)badge.hidden=true;}});
+ }
  try{
   const r=await rpc({op:'summary'});if(i!==job||who!==ctx())return;
   summary=r;summaryError='';fillClients();
  }catch(e){if(i!==job||who!==ctx())return;summaryError=e.message;}
- draw();
+ draw();if(force&&bankJob)await bankJob;
 }
 
 function alerts(){
@@ -12355,7 +12390,8 @@ function alerts(){
   if(unpaid.length)item('Udhaar due · '+unpaid.length,unpaid.slice(0,3).map(x=>x.party+' '+money(escMoney(x.amount))).join(' · '),()=>v112OpenSmart('udhaar'));
   if(p?.work)item('Work Tracker · '+p.work+' open',p.ready+' ready for delivery',()=>v112OpenSmart('customers'));
   if(p?.low)item('Low stock · '+p.low,p.products.join(' · '),()=>v114OpenBusiness('stock'));
-  if(bankPending)item('Bank alerts · '+bankPending+' pending','Review pending alerts and check UPI matches.',()=>window.v116BankOpen());
+  if(bankPending)item('Bank alerts · '+bankPending+' to review','Check pending alerts, failed sync and UPI matches.',()=>window.v116BankOpen());
+  if(bankPending==null)panel.append(el('small','s115-hint','Bank alert count unavailable. Open Bank inbox to check.'));
   if(!one('.s115-notice',panel))panel.append(el('p','s115-hint',p?'No outstanding items found in loaded data.':'Checking your records…'));
   const g=p?.gmail;
   const box=el('section','s115-box');
@@ -12601,7 +12637,7 @@ function session(){
   }
  }
  if(!ready())return;
- if(!cached)preview(ensureCurrentMonthSelected());
+ if(!cached&&statementLoadedKey!==statementContextKey(ensureCurrentMonthSelected()))preview(ensureCurrentMonthSelected());
  draw();refresh();
 }
 function shortcut(e){
@@ -12614,13 +12650,20 @@ new MutationObserver(()=>{if(!ready()){if(dialog.open)dialog.close();}else draw(
 new MutationObserver(lockState).observe(lock,{attributeFilter:['style','class']});
 new MutationObserver(session).observe(gate,{attributeFilter:['style','class']});
 new MutationObserver(()=>{if(visible(home)&&ready()){draw();refresh();}}).observe(home,{attributeFilter:['class','style']});
+new MutationObserver(draw).observe($('cb65SaveStatus'),{childList:true,attributes:true,attributeFilter:['hidden']});
 new MutationObserver(draw).observe($('cb64UdhaarStatus'),{childList:true,subtree:true,characterData:true});
 window.addEventListener('online',()=>{draw();refresh(true);});
 window.addEventListener('offline',draw);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)session();});
 window.addEventListener('focus',session);
 window.addEventListener('change',e=>{if(e.target.id==='monthFilter')draw();});
-window.cash115={preview,synced:saveBrief,failed:()=>{failed=true;draw();},bankCount:n=>{bankPending=n;draw();},counter,profit,clearReceipt,restore};
+function confirmedRows(month,rows){
+ if(!ctx()||ctx()!==owner||statementLoadedKey!==statementContextKey(month)||ensureCurrentMonthSelected()!==month)return;
+ let c=0,d=0;for(const x of rows){c+=escMoney(x.credit);d+=escMoney(x.debit);}
+ saveBrief(month,{entries:rows,totalCredit:c/100,totalDebit:d/100,totalBalance:(c-d)/100});
+ window.cbRefreshStripCards?.();
+}
+window.cash115={preview,synced:saveBrief,confirmedRows,failed:()=>{failed=true;draw();},bankCount:n=>{bankRevision++;bankPending=n;draw();},counter,profit,clearReceipt,restore};
 session();
 })();
 
@@ -12988,26 +13031,30 @@ function describe(){
 function stats(){
  const t=page.totals;
  overview.replaceChildren();
- for(const [k,name,val,suffix] of [['credit','Total credit',money(t.credit),t.credits+' alerts'],['debit','Total debit',money(t.debit),t.debits+' alerts'],['pending','Pending',String(t.pending),'Awaiting review'],['failed','Failed sync',String(t.failed),'Check & retry']]){
+ for(const [k,name,val,suffix] of [['credit','Total credit',money(t.credit),t.credits+(t.credits===1?' alert':' alerts')],['debit','Total debit',money(t.debit),t.debits+(t.debits===1?' alert':' alerts')],['pending','Pending',String(t.pending),'Awaiting review'],['failed','Failed sync',String(t.failed),'Check & retry']]){
   const a=btn('',()=>{if(k==='credit'||k==='debit'){filter.type=filter.type===k.toUpperCase()?'':k.toUpperCase();offset=0;filters();refresh();}else navigate(k,filter.bank);},'','b-card '+k);
   const values=['credit','debit'].includes(k);
   if(values)a.setAttribute('aria-pressed',String(filter.type===k.toUpperCase()));
   a.append(div('b-label',div('b-spot',icon(k)),name),el('strong','',val),hint(suffix));overview.append(a);
  }
  const net=t.credit-t.debit;
- totals.replaceChildren(hint('Alert totals exclude ignored items'),el('b',net<0?'b-spend':'b-earn','Net '+money(net)));
+ totals.replaceChildren(hint('Alerts only · includes unposted items, excludes ignored ones'),el('b',net<0?'b-spend':'b-earn','Net '+money(net)));
 }
 function filters(){
  const q=input('Search name, amount, last 4','search',filter.q||'');q.maxLength=60;
  const dir=select('Direction',{'':'All types',CREDIT:'Credit',DEBIT:'Debit'},filter.type||'');
  const more=btn('Filters',()=>{openFilters=!openFilters;filters();},'filter',openFilters?'selected':'');
  const h=div('b-title',el('h3','','Transactions'));
- const active=['bank','source','status','from','to','min','max','sort','type','q'].filter(k=>filter[k]).length;
- if(active)h.append(btn('Reset ('+active+')',()=>navigate(filter.view),'','b-text'));
+ const reset=btn('',()=>navigate(filter.view),'','b-text');
+ function showReset(){
+  const active=['bank','source','status','from','to','min','max','sort','type','q'].filter(k=>filter[k]).length;
+  reset.textContent='Reset ('+active+')';reset.hidden=!active;
+ }
+ h.append(reset);showReset();
  bar.replaceChildren(h,div('b-find',div('b-search',icon('search'),q),dir,more));
- q.oninput=()=>{filter.q=q.value;offset=0;clearTimeout(timer);listSeq++;timer=setTimeout(()=>refresh(),380);};
+ q.oninput=()=>{filter.q=q.value;showReset();offset=0;clearTimeout(timer);listSeq++;timer=setTimeout(()=>refresh(),380);};
  q.onkeydown=e=>{if(e.key==='Enter'){clearTimeout(timer);refresh();}};
- dir.onchange=()=>{filter.type=dir.value;offset=0;refresh();};
+ dir.onchange=()=>{filter.type=dir.value;showReset();offset=0;refresh();};
  tools.replaceChildren();tools.hidden=!openFilters;
  if(!openFilters)return;
  const banks={'':'All banks',HDFC:'HDFC',SBI:'SBI'};for(const name of Object.keys(page?.banks||{}))banks[name]=name;
@@ -13257,6 +13304,1924 @@ window.addEventListener('offline',()=>{if(root.open&&!demo())tell('Offline. Reco
 window.addEventListener('online',()=>{if(valid(session)&&!demo()&&!writing)refresh();});
 setInterval(()=>{if(root.open)guard();},2000);
 })();
+</script>
+<style id="v117-screen">
+@media screen{
+ #v100Filtered[hidden],#cbV39ClosingSnapshotBar[hidden],#v117Current[hidden],#cb71Body [hidden],#cbReminder62 [hidden]{display:none!important}
+ #v117Current,.v117-sub,.v117-bill-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ #v117Current{margin:6px 0 9px;padding:6px 10px;border-radius:11px;background:var(--s115-tint);border:1px solid var(--s115-edge);color:var(--s115-muted);font-size:12px}
+ #v117Current span{min-width:0;overflow-wrap:anywhere}
+ #v117Reset,.v117-math button{border:1px solid var(--s115-edge);border-radius:10px;background:var(--s115-bg);color:var(--s115-accent);font:inherit;font-weight:700;cursor:pointer}
+ #v117Reset{flex:none;padding:8px 10px;min-height:36px}
+ #v117Current span::first-letter{text-transform:uppercase}
+ #v117Back{margin-top:8px!important}
+ #v117BusinessSettings label{margin:5px 0;font-weight:650;text-transform:capitalize}
+ #v117BusinessSettings h5{font-size:1.08rem;font-weight:740}
+ #cb64Home .v117-pending{color:var(--s115-accent)!important;font-weight:650}
+ #cbLoginGateOverlay[aria-busy=true] #cbLoginForm input{opacity:.74}
+ #cbLoginGateOverlay[aria-busy=true] #cb114PhoneMessage{color:#8ce8ff}
+ #cb71Body{overflow:auto;max-height:calc(90vh - 82px)}
+ .v117-bills{display:grid;gap:10px}
+ .v117-sub{color:var(--s115-muted);font-size:13px;margin:12px 0;font-weight:640;flex-wrap:wrap}
+ .v117-bill,.v117-metric{color:var(--s115-ink);background:var(--s115-tint);border:1px solid var(--s115-edge);border-radius:14px;padding:12px;overflow-wrap:anywhere;min-width:0;font-size:14px}
+ .v117-bill{display:grid;gap:7px;text-align:left;cursor:pointer;line-height:1.35;width:100%}
+ .v117-bill:hover,.v117-bill:focus-visible{border-color:var(--s115-accent)}
+ .v117-bill .v117-bill-line:first-child{font-size:15px}
+ .v117-bill b,.v117-bill-line:nth-child(3) span:first-child{color:var(--s115-accent);font-weight:750}
+ .v117-bill-line:nth-child(3){border-top:1px solid var(--s115-edge);padding-top:7px}
+ .v117-bill-line span,.v117-bill small,.v117-note,.v117-metric small{color:var(--s115-muted);font-size:12.5px}
+ .v117-note{line-height:1.5}
+ .v117-bill b{font-variant-numeric:tabular-nums;text-align:right}
+ .v117-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .v117-metric strong,.v117-metric small{display:block}
+ .v117-metric strong{font-size:17px;margin-top:3px}
+ .v117-big{grid-column:1/-1;background:var(--s115-grad)}
+ .v117-big strong,.v117-big small{color:white}
+ .v117-big strong{font-size:24px}
+ .v117-paid strong{color:var(--s115-positive)}.v117-due strong{color:var(--s115-negative)}
+ #cbReminder62 .v117-reminder{font:inherit;font-size:14px;line-height:1.4;white-space:pre-line!important;overflow-wrap:anywhere;margin-top:12px;color:var(--s115-ink)}
+ #cbReminder62 [role=status]{text-align:center;color:var(--s115-accent);overflow-wrap:anywhere}
+ .v117-qr,.v117-code{text-align:center;margin:auto}
+ .v117-code,.v117-qr img{width:min(244px,100%);height:auto!important;aspect-ratio:1;image-rendering:pixelated;display:block;margin:auto;border-radius:10px}
+ #cbReminder62 .modal-footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px}
+ #cbReminder62 .modal-footer .btn{margin:0!important;min-height:42px;font-size:13px;line-height:1.25}
+ #cbReminder62 .modal-body{overflow:auto;max-height:56vh}
+ #cbV56QrModal input,#cb71Body input{min-width:0}
+ .v117-math{display:flex;align-items:center;justify-content:space-between;margin-top:7px;gap:6px;flex-wrap:wrap}
+ .v117-math:empty{display:none}
+ .v117-math button{font-size:18px;min-width:36px;min-height:36px;margin-right:4px;line-height:1.2}
+ .v117-math output{font-size:13px;font-weight:720;color:var(--s115-positive);overflow-wrap:anywhere}
+ .v117-math .v117-error{color:var(--s115-negative)}
+ #cb64Home [data-cb64-source=cbStripTodayVal] span{display:inline-block;white-space:nowrap}
+ #cb64Home [data-cb64-source=cbStripTodayVal]{font-size:clamp(13px,3.45vw,16px);line-height:1.5;overflow-wrap:anywhere}
+ #cb64Home .cb67-summary strong,#cb64Home .cb64-tile strong{font-variant-numeric:tabular-nums}
+ body.cb-v56-privacy-blur .v117-bills,body.cb-v56-privacy-blur #cbReminder62 .modal-body,body.cb-v56-privacy-blur .v117-math output,body.cb-v56-privacy-blur #cbV56QrBox,body.cb-v56-privacy-blur #v117Current{visibility:hidden!important}
+}
+@media screen and (max-width:800px),screen and (max-height:550px){
+ html[data-platform] body #newEntryModal.show,html[data-platform] body #editModal.show{
+  top:var(--y117,0)!important;height:var(--h117,100vh)!important;max-height:var(--h117,100vh)!important;overflow-y:auto!important}
+ html[data-platform] body #newEntryModal.show .modal-dialog,html[data-platform] body #editModal.show .modal-dialog{min-height:calc(var(--h117,100vh) - 16px)!important;align-items:center!important;margin:8px auto!important;width:calc(100% - 16px)}
+ #newEntryModal .modal-content,#editModal .modal-content{max-height:calc(var(--h117,100vh) - 18px)!important;overflow:hidden}
+ html[data-platform] body #newEntryModal .modal-body,html[data-platform] body #editModal .modal-body{overflow:auto!important;overscroll-behavior:contain;min-height:0;scroll-padding:26px 0 50px;padding:12px!important}
+ html[data-platform] body .modal.show .v106-entry-actions{position:static!important;margin-top:10px!important}
+ #newEntryForm .mb-3,#editForm .mb-3{margin-bottom:9px!important}
+ #newEntryForm input,#editForm input{scroll-margin-block:22px 44px}
+ #cb64Home .cb67-secondary [data-cb64-source=cbStripTodayVal]{display:flex;flex-flow:row wrap;column-gap:5px}
+ html[data-platform] body #statementSection .v104-filter-main{grid-template-columns:minmax(0,1fr) auto!important;align-items:end}
+ html[data-platform] body #statementSection .v104-filter-main>label:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px}
+ #statementSection .v104-filter-main #v89Category{grid-column:1}
+ #statementSection .v104-filter-main .v106-cat-find{width:auto;min-width:43px}
+ html[data-platform] body #quickTypeFilterGroup .btn{min-height:38px}
+ #cb71Body .v117-bills{grid-template-columns:minmax(0,1fr)}
+ #cbReminder62 .modal-body{max-height:calc(100vh - 220px)}
+ #cb64Home .v102-report-table{font-variant-numeric:tabular-nums}
+ #cb64Home .v102-report-table td{vertical-align:middle!important}
+}
+@media screen and (max-width:370px){
+ html[data-platform] body #cb64Home .cb67-card:not(.cb67-balance) .cb67-icon{display:none!important}
+ html[data-platform] body #cb64Home .cb67-summary .cb67-copy{min-width:0}
+ .v117-metric strong{font-size:15px}
+ .v117-metric{padding:9px}
+}
+@media print{#v117Current,.v117-math{display:none!important}}
+@media screen {
+ #profilePageSection .v117-bg{display:flex;align-items:center;margin:9px 0 4px!important;cursor:pointer;min-height:36px}
+ #profilePageSection .v117-bg input{margin-right:8px}
+ #profilePageSection .v117-bg+.s115-hint{display:block;margin-bottom:6px}
+ html[data-platform] body #v100Filtered{gap:4px 12px}
+ html[data-platform] body #v100Filtered span{margin:1px 6px 1px 0}
+ #cbLoginGateOverlay[aria-busy=true] #cbLoginForm button{pointer-events:none}
+ #cbReminder62 .v117-code{max-width:208px}
+}
+@media screen and (max-width:520px){
+ #profilePageSection .v117-pin{display:grid!important;grid-template-columns:1fr auto;gap:5px}
+ #profilePageSection .v117-pin .btn,#profilePageSection .v117-pin input{margin:0!important;border-radius:9px!important;min-height:39px}
+ #profilePageSection .v117-pin #cbPagePinInput{grid-column:1/-1;width:100%!important}
+ html[data-platform] body #statementSection .v117-duplicate{display:none!important}
+ html[data-platform] body #statementSection .v117-date-button{width:100%!important;flex:1 0 100%!important}
+ #statementSection .v117-date-button button{font-size:13px}
+ html[data-platform] body #v100Filtered{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px}
+ html[data-platform] body #v100Filtered strong{grid-column:1/-1}
+ html[data-platform] body #v100Filtered span{overflow-wrap:anywhere}
+}
+
+</style>
+<script id="v117-qr">
+(function(){
+/*
+QRCode for JavaScript
+Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Packaged for the browser from the qrcode-terminal vendor/QRCode modules.
+The enclosing package license follows.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of 
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+
+*/
+const modules=Object.create(null),cache=Object.create(null);
+modules["QR8bitByte"]=function(module,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+modules["QRBitBuffer"]=function(module,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+modules["QRErrorCorrectLevel"]=function(module,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+modules["QRMaskPattern"]=function(module,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+modules["QRMath"]=function(module,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+modules["QRMode"]=function(module,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+modules["QRPolynomial"]=function(module,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+modules["QRRSBlock"]=function(module,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+modules["QRUtil"]=function(module,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+modules["index"]=function(module,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+function get(id){
+ const k=id.replace(/^\.\//,'');
+ if(!cache[k]){cache[k]={exports:{}};modules[k](cache[k],get);}
+ return cache[k].exports;
+}
+// One local QR renderer for the counter, download and reminder attachment.
+// The payment URI is already encoded ASCII. Keep a four-module quiet zone.
+window.v117QrCanvas=function(uri){
+ if(!/^upi:\/\/pay\?pa=[!-~]+$/.test(uri)||uri.length>1200)throw Error('Invalid UPI payment request');
+ const code=new (get('index'))(-1,get('QRErrorCorrectLevel').M);
+ code.addData(uri);code.make();
+ const n=code.getModuleCount(),scale=Math.max(6,Math.ceil(540/(n+8)));
+ const canvas=document.createElement('canvas');
+ canvas.width=canvas.height=(n+8)*scale;canvas.className='v117-code';
+ canvas.setAttribute('role','img');canvas.setAttribute('aria-label','UPI payment QR');
+ const c=canvas.getContext('2d');
+ c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.width);
+ c.fillStyle='#000';
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(code.isDark(i,j))
+   c.fillRect((j+4)*scale,(i+4)*scale,scale,scale);
+ return canvas;
+};
+
+})();
+</script>
+<script id="v117-receipts">
+(function(){
+'use strict';
+const $=k=>document.getElementById(k);
+const money=p=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2}).format(p/100);
+const dates=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'});
+function billData(r){
+ let f=r?.fields||{},date=new Date(r?.date),d=r?.date&&Number.isFinite(date.getTime())?dates.format(date):'';
+ const paise=(v,optional=false)=>{
+   if(optional&&(v==null||v===''))return 0;
+   if(!/^\d+(?:\.\d{1,2})?$/.test(String(v??'').trim()))return NaN;
+   return Math.round(Number(v)*100);
+ };
+ const base=paise(f.cbV55RecAmt),fee=paise(f.cbV63Fee,true),discount=paise(f.cb70Discount,true),net=base+fee-discount;
+ const valid=[base,fee,discount,net].every(n=>Number.isSafeInteger(n)&&n>=0);
+ let cash=0,upi=0,due=0,other=0;
+ if(valid){
+   if(r.checkout){
+     let x=r.checkout;
+     if([x.cash,x.upi,x.due].every(v=>Number.isSafeInteger(v)&&v>=0)&&x.cash+x.upi+x.due===net)
+       ({cash,upi,due}=x);
+     else other=net;
+   }else if(f.cbV55RecMode==='Cash Paid')cash=net;
+   else if(f.cbV55RecMode==='UPI / Online Paid')upi=net;
+   else if(f.cbV55RecMode==='Udhaar / Pending')due=net;
+   else other=net;
+ }
+ let label=String(window.v94BillLabel(String(r?.bill||''))||'Receipt');
+ let title=String(f.cbV55RecCust||'Walk-in customer'),details=String(f.cbV55RecWork||'Service');
+ let mobile=String(f.cbV63Mobile||'');
+ return {label,date:d,title,details,mobile,bill:r?.bill,mode:String(f.cbV55RecMode||''),valid,net,base,discount,fee,cash,upi,due,other};
+}
+function summarizeBills(items,prefix){
+ const sum={base:0,discount:0,fee:0,cash:0,upi:0,due:0,other:0,net:0};
+ let count=0,skipped=0;
+ for(const x of items){
+   if(!x.date||!x.date.startsWith(prefix))continue;
+   if(!x.valid){skipped++;continue;}
+   for(const k of Object.keys(sum))sum[k]+=x[k];
+   count++;
+ }
+ return {count,skipped,...sum};
+}
+function node(t,cls,text){
+ const x=document.createElement(t);x.className=cls;
+ if(text!=null)x.textContent=text;return x;
+}
+function metric(box,label,val,cls=''){
+ const cell=node('div','v117-metric '+cls);
+ cell.append(node('small','',label),node('strong','',money(val)));box.append(cell);
+}
+function report(b,rows,monthly,ok){
+ const f=node('input','form-control');f.type=monthly?'month':'date';
+ f.setAttribute('aria-label',monthly?'Receipt month':'Receipt date');
+ f.value=dates.format(new Date()).slice(0,monthly?7:10);
+ const out=node('div','v117-bills');out.setAttribute('aria-live','polite');b.append(f,out);
+ function draw(){
+   out.replaceChildren();if(!ok())return;
+   if(!f.value){out.textContent='Choose a period.';return;}
+   const x=summarizeBills(rows,f.value);
+   out.append(node('strong','v117-sub',x.count+' receipts · '+f.value));
+   const stats=node('div','v117-metrics');
+   metric(stats,'Bill value',x.net,'v117-big');
+   metric(stats,'Paid on receipt',x.cash+x.upi,'v117-paid');
+   metric(stats,'Udhaar at billing',x.due,'v117-due');
+   metric(stats,'Cash',x.cash);metric(stats,'UPI / online',x.upi);
+   if(x.other)metric(stats,'Unclassified',x.other);
+   if(x.discount||monthly)metric(stats,'Discounts',x.discount);
+   if(x.fee||monthly)metric(stats,'Service fees',x.fee);
+   out.append(stats,node('p','v117-note','Includes discounts and any separate fees. Based on saved receipts at billing time. Later collections, statement balances and profit are separate.'));
+   const bad=rows.filter(x=>!x.date).length;
+   if(x.skipped||bad)out.append(node('p','v117-note',x.skipped+' invalid amounts in this period and '+bad+' undated receipts excluded.'));
+ }
+ f.onchange=draw;draw();
+}
+window.v117Bills=function(mode,b,bills){
+ const owner=window.v106ReceiptContext?.();
+ const ok=()=>!!owner&&owner===window.v106ReceiptContext?.()&&!document.body.classList.contains('cb-v56-privacy-blur')&&
+   ['cbLoginGateOverlay','pinLockOverlay'].every(k=>!$(k)||getComputedStyle($(k)).display==='none');
+ b.replaceChildren();
+ if(!ok()){b.textContent='Unlock and turn off privacy mode to review receipts.';return;}
+ const rows=bills.map(billData).reverse().sort((a,b)=>b.date.localeCompare(a.date));
+ const modal=$('cb71Modal');
+ const tidy=()=>{guard.disconnect();b.replaceChildren();modal.removeEventListener('hidden.bs.modal',tidy);};
+ const guard=new MutationObserver(()=>{if(!ok()){tidy();bootstrap.Modal.getOrCreateInstance(modal).hide();}});
+ for(const x of [document.body,$('cbLoginGateOverlay'),$('pinLockOverlay')])if(x)guard.observe(x,{attributes:true,attributeFilter:['class','style','hidden']});
+ modal.addEventListener('hidden.bs.modal',tidy,{once:true});
+ if(mode!=='customers')return report(b,rows,mode==='monthly',ok);
+ const input=node('input','form-control');input.type='search';input.placeholder='Name, mobile, service or bill';
+ input.setAttribute('aria-label','Search receipts');
+ const summary=node('div','v117-sub');summary.setAttribute('role','status');
+ const out=node('div','v117-bills'),more=node('button','btn btn-outline-primary w-100','Show more');
+ more.type='button';b.append(input,summary,out,more);let limit=20;
+ function draw(){
+   out.replaceChildren();if(!ok())return;
+   const q=input.value.trim().toLowerCase();
+   const list=rows.filter(x=>[x.label,x.date,x.title,x.mobile,x.details,x.bill].join(' ').toLowerCase().includes(q));
+   const sum=list.reduce((s,x)=>s+(x.valid?x.net:0),0);
+   summary.replaceChildren(node('span','',list.length+' receipts'),node('span','','Bill value '+money(sum)));
+   if(!list.length)out.append(node('p','v117-note','No matching receipts on this device.'));
+   list.slice(0,limit).forEach(x=>{
+     const card=node('button','v117-bill');card.type='button';
+     const top=node('span','v117-bill-line'),bottom=node('span','v117-bill-line');
+     top.append(node('strong','',x.title),node('b','',x.valid?money(x.net):'Check bill'));
+     bottom.append(node('span','',x.label),node('span','',x.date?x.date.split('-').reverse().join('/'):'No date'));
+     card.append(top,node('span','v117-details',x.details),bottom);
+     const phone=x.mobile?'•••• '+x.mobile.slice(-4)+'  ·  ':'';
+     card.append(node('small','',phone+(x.mode||'View receipt')+'  ›'));
+     card.onclick=()=>{
+       if(!ok()||!x.bill)return;
+       modal.addEventListener('hidden.bs.modal',()=>{
+         if(!ok()||!window.cb71Bills().bills.some(r=>r.bill===x.bill))return;
+         window.cbV55OpenReceiptModal();window.cb70Restore(x.bill);
+       },{once:true});
+       bootstrap.Modal.getOrCreateInstance(modal).hide();
+     };
+     out.append(card);
+   });
+   more.hidden=list.length<=limit;
+ }
+ input.oninput=()=>{limit=20;draw();};more.onclick=()=>{limit+=20;draw();};draw();
+};
+})();
+</script>
+<script id="v117-ui">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const now=()=>cbLocalDateKey().slice(0,7);
+const previous=()=>{let [y,m]=now().split('-').map(Number);return new Date(Date.UTC(y,m-2,1)).toISOString().slice(0,7);};
+function mark(month){
+ const custom=!!($('fromDateFilter').value||$('toDateFilter').value);
+ for(const [id,active] of [['btnRangeMonth',month===now()],['btnRangeLastMonth',month===previous()]]){
+   $(id).classList.toggle('active-range',active&&!custom);
+   $(id).setAttribute('aria-pressed',String(active&&!custom));
+ }
+}
+window.v117MarkMonth=mark;
+function clear(category){
+ clearTimeout(cbSearchTimer);
+ for(const id of ['fromDateFilter','toDateFilter','searchInput','v89Category','cbV39ModeFilter','cbV39CatFilter']){
+   const x=$(id);if(!x)continue;
+   x.value='';x.removeAttribute('data-selected');
+ }
+ if(category)window.v102SetCategory('v89Category',category);
+ const fold=document.querySelector('.v106-visible-filters');
+ if(fold){fold.open=false;fold.querySelector('summary').textContent='Payment mode & category';}
+ $('dateRangeBar').style.display='none';
+ showAllEntries=false;
+ setQuickFilter('ALL');
+}
+window.v117ClearFilters=clear;
+// Both controls select one category. Do not stack contradictory hidden filters.
+document.addEventListener('change',e=>{
+ const field=e.target;
+ if(field.id==='cbV39CatFilter'){
+   if(field.value)window.v102SetCategory('v89Category',field.value);
+   else $('v89Category').value='';
+ }else if(field.id==='v89Category'){
+   const nested=$('cbV39CatFilter');
+   if(!nested)return;
+   nested.value='';nested.removeAttribute('data-selected');
+   const label=document.querySelector('.v106-visible-filters summary');
+   if(label)label.textContent='Payment mode & category'+($('cbV39ModeFilter')?.value?' · active':'');
+ }
+},true);
+const clearBtn=document.createElement('button');
+clearBtn.type='button';clearBtn.id='v117Reset';clearBtn.className='no-print';
+clearBtn.textContent='Clear filters';clearBtn.onclick=()=>clear();
+const hint=document.createElement('div');hint.id='v117Current';hint.className='no-print';
+const description=document.createElement('span');hint.append(description,clearBtn);
+$('v100Filtered').after(hint);
+function status(rows,a){
+ let month=ensureCurrentMonthSelected();mark(month);
+ let active=[a.q&&'Search',a.type==='ALL'?'':a.type==='DEBIT'?'Debit':'Credit',a.selectedCategory,a.byMode?.slice(1,-1),a.byCategory!==a.selectedCategory?a.byCategory:'',
+   a.fDate||a.tDate?(a.fDate||'Start')+' – '+(a.tDate||'End'):''].filter(Boolean);
+ hint.hidden=!active.length;description.textContent=(rows.length?'':'No matches · ')+active.join(' · ');
+ if(statementLoadedKey!==statementContextKey(month))return;
+ const today=cbLocalDateKey(),days=new Set();let debit=0,todayDr=0;
+ for(const r of rows){
+   if(v117Opening(r)||!(Number(r.debit)>0))continue;
+   const d=Math.round(Number(r.debit)*100);debit+=d;
+   if(r.rawDate)days.add(r.rawDate);
+   if(r.rawDate===today)todayDr+=d;
+ }
+ const label=month===today.slice(0,7)?'Today debit '+fmtINR(todayDr/100)+' · ':'';
+ $('ledgerMetaSummary').textContent=rows.length?label+'Avg / debit day '+fmtINR(days.size?debit/100/days.size:0):'';
+ const empty=$('tableBody').querySelector('td[colspan="8"]');
+ if(!rows.length&&empty&&active.length){
+   empty.textContent='No matches in '+month+'. ';
+   let reset=clearBtn.cloneNode(true);reset.removeAttribute('id');reset.className='btn btn-sm btn-outline-primary no-print';reset.onclick=()=>clear();empty.append(reset);
+ }
+}
+window.v117FilterStatus=status;
+mark(ensureCurrentMonthSelected());hint.hidden=true;
+$('v117Back')&&$('profilePageSection').append($('v117Back'));
+const login=$('cbLoginGateOverlay'),lock=$('pinLockOverlay');
+function syncNotice(){
+ const pending=$('cb65SaveStatus'),badges=document.querySelectorAll('#cb64Home [data-cb64-source="statementSyncStatus61"]');
+ for(const badge of badges){
+   const t=$('statementSyncStatus61').textContent;
+   let n=0;
+   if(pending&&!pending.hidden)n=Number.parseInt(pending.textContent,10)||0;
+   const next=n?n+' awaiting confirmation · '+t:t;
+   if(badge.textContent!==next)badge.textContent=next;
+   badge.classList.toggle('v117-pending',n>0||/failed|saved totals/i.test(t));
+ }
+}
+for(const target of [$('cb65SaveStatus'),$('statementSyncStatus61')]){
+ if(target)new MutationObserver(syncNotice).observe(target,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true,characterData:true});
+}
+syncNotice();
+const amount=$('newAmount');
+if(amount){
+ amount.setAttribute('inputmode','decimal');
+ const line=document.createElement('div');line.className='v117-math';
+ const total=document.createElement('output');total.setAttribute('aria-label','Calculated amount');
+ const controls=document.createElement('div');controls.setAttribute('aria-label','Amount operators');
+ for(const [sign,op,name] of [['+','+','Add'],['−','-','Subtract'],['×','*','Multiply'],['÷','/','Divide']]){
+   const b=document.createElement('button');b.type='button';b.textContent=sign;b.setAttribute('aria-label',name);
+   b.addEventListener('mousedown',e=>e.preventDefault());
+   b.onclick=()=>{
+     if(amount.type!=='text')return;
+     const i=amount.selectionStart??amount.value.length,j=amount.selectionEnd??i;
+     if(amount.value.length<96&&i>0&&/[\d)]/.test(amount.value[i-1])){
+       amount.setRangeText(op,i,j,'end');amount.dispatchEvent(new Event('input',{bubbles:true}));
+     }
+     amount.focus();
+   };
+   controls.append(b);
+ }
+ line.append(controls,total);amount.after(line);
+ function update(){
+   const v=window.evalQuickAmount(amount.value);
+   total.textContent=!amount.value?'':v?fmtINR(v):'Check amount';
+   total.classList.toggle('v117-error',!!amount.value&&!v);
+ }
+ amount.addEventListener('input',update);amount.addEventListener('focus',update);
+ $('newEntryModal').addEventListener('shown.bs.modal',update);
+ $('newEntryForm').addEventListener('reset',()=>setTimeout(update,0));
+}
+const isMobile=()=>document.documentElement.dataset.platform==='android'||innerWidth<=680;
+let timer;
+function adjust(){
+ const field=document.activeElement;
+ if(!field?.closest?.('#newEntryForm,#editForm')||!isMobile()||!field.matches('input,select,textarea'))return;
+ const scroller=field.closest('.modal-body'),vv=window.visualViewport,top=vv?.offsetTop||0;
+ const height=vv?.height||innerHeight;
+ document.body.style.setProperty('--h117',height+'px');
+ document.body.style.setProperty('--y117',top+'px');
+ if(!scroller)return;
+ requestAnimationFrame(()=>{
+   if(field!==document.activeElement)return;
+   const rect=field.getBoundingClientRect(),box=scroller.getBoundingClientRect();
+   const start=Math.max(box.top,top)+9, end=Math.min(box.bottom,top+height)-10;
+   const extra=field.id==='newAmount'&&end-start>128?48:0;
+   if(rect.top<start+20)scroller.scrollTop-=start+20-rect.top;
+   else if(rect.bottom+extra>end)scroller.scrollTop+=rect.bottom+extra-end;
+ });
+}
+function resize(){
+ const vv=window.visualViewport;
+ document.body.style.setProperty('--h117',(vv?.height||innerHeight)+'px');
+ document.body.style.setProperty('--y117',(vv?.offsetTop||0)+'px');
+ clearTimeout(timer);timer=setTimeout(adjust,70);
+}
+window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);
+window.visualViewport?.addEventListener('scroll',resize);
+document.addEventListener('focusin',e=>{if(e.target.closest?.('#newEntryForm,#editForm'))resize();});
+resize();
+// Remove a payment preview and its file if the app locks or changes account.
+function closePreview(){
+ if(document.body.classList.contains('cb-v56-privacy-blur')||[login,lock].some(e=>e&&getComputedStyle(e).display!=='none')){
+   for(const id of ['cbReminder62','cbV56QrModal']){
+     let modal=$(id);if(modal?.classList.contains('show'))bootstrap.Modal.getOrCreateInstance(modal).hide();
+   }
+ }
+}
+for(const x of [login,lock,document.body])if(x)new MutationObserver(closePreview).observe(x,{attributes:true,attributeFilter:['class','style','hidden']});
+})();
+window.addEventListener('DOMContentLoaded',()=>{
+ if(document.getElementById('quickTypeFilterGroup')){
+  document.getElementById('typeQuickSelect')?.parentElement.classList.add('v117-duplicate');
+  document.querySelector('#statementSection [onclick="toggleDateRangeBar()"]')?.parentElement.classList.add('v117-date-button');
+ }
+});
 </script>
 </body>
 </html>
