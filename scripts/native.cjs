@@ -4,8 +4,9 @@ m=m.replace(/<activity\b[^>]*android:name\s*=\s*["'](?:\.MainActivity|com\.mycas
 if(!found)throw Error('MainActivity manifest entry missing; cannot install share filter');
 fs.writeFileSync(p+'AndroidManifest.xml',m);if(!fs.readFileSync('android/app/build.gradle','utf8').includes('androidx.biometric:biometric')) fs.appendFileSync('android/app/build.gradle',"\ndependencies { implementation 'androidx.biometric:biometric:1.1.0' }\n");
 
-if(!fs.readFileSync('android/app/build.gradle','utf8').includes('com.google.mlkit:text-recognition'))fs.appendFileSync('android/app/build.gradle',"\ndependencies { implementation 'com.google.mlkit:text-recognition:16.0.1' }\n");
-// Bundled ML Kit text recognition requires API 23 or newer.
+if(!fs.readFileSync('android/app/build.gradle','utf8').includes('com.google.android.gms:play-services-mlkit-text-recognition'))fs.appendFileSync('android/app/build.gradle',"\ndependencies { implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.2' }\n");
+// Let Play services download OCR and QR modules only when needed.
+if(!fs.readFileSync('android/app/build.gradle','utf8').includes('com.google.android.gms:play-services-code-scanner'))fs.appendFileSync('android/app/build.gradle',"\ndependencies { implementation 'com.google.android.gms:play-services-code-scanner:16.1.0' }\n");
 if(fs.existsSync('android/variables.gradle')){
  let v=fs.readFileSync('android/variables.gradle','utf8');
  v=v.replace(/(minSdkVersion\s*=\s*)(\d+)/,(m,p,n)=>p+Math.max(23,Number(n)));

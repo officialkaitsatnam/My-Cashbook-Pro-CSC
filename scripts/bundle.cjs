@@ -6,7 +6,7 @@ module.exports=function bundle(dist,platform){
  const modules=path.join(root,'node_modules');
  fs.rmSync(dist,{recursive:true,force:true});
  fs.mkdirSync(dist,{recursive:true});
- for(const file of ['manifest.json','icon.png','icon-192.png','icon-512.png','stamp.png']){
+ for(const file of ['manifest.json','icon-192.png','icon-512.png','stamp.png']){
    fs.copyFileSync(path.join(root,file),path.join(dist,file));
  }
  let html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace('data-platform="web"','data-platform="'+platform+'"');
