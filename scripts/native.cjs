@@ -4,7 +4,18 @@ m=m.replace(/<activity\b[^>]*android:name\s*=\s*["'](?:\.MainActivity|com\.mycas
 if(!found)throw Error('MainActivity manifest entry missing; cannot install share filter');
 fs.writeFileSync(p+'AndroidManifest.xml',m);if(!fs.readFileSync('android/app/build.gradle','utf8').includes('androidx.biometric:biometric')) fs.appendFileSync('android/app/build.gradle',"\ndependencies { implementation 'androidx.biometric:biometric:1.1.0' }\n");
 
-if(!fs.readFileSync('android/app/build.gradle','utf8').includes('com.google.android.gms:play-services-mlkit-text-recognition'))fs.appendFileSync('android/app/build.gradle',"\ndependencies { implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.2' }\n");
+// Keep Android 6 support. The newer Play services OCR manifest requires API 24.
+// Gradle's strict version notation prevents a transitive upgrade on API 23.
+const gradlePath = 'android/app/build.gradle';
+const ocr = 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.1!!';
+let gradle = fs.readFileSync(gradlePath, 'utf8');
+const previousOcr = /(\bimplementation[ \t]*\(?[ \t]*['"])(?:com\.google\.android\.gms:play-services-mlkit-text-recognition|com\.google\.mlkit:text-recognition):[^'"\r\n]+(?=['"])/g;
+if (gradle.search(previousOcr) >= 0) {
+  gradle = gradle.replace(previousOcr, (_, start) => start + ocr);
+} else {
+  gradle += "\ndependencies { implementation '" + ocr + "' }\n";
+}
+fs.writeFileSync(gradlePath, gradle);
 // Let Play services download OCR and QR modules only when needed.
 if(!fs.readFileSync('android/app/build.gradle','utf8').includes('com.google.android.gms:play-services-code-scanner'))fs.appendFileSync('android/app/build.gradle',"\ndependencies { implementation 'com.google.android.gms:play-services-code-scanner:16.1.0' }\n");
 if(fs.existsSync('android/variables.gradle')){
