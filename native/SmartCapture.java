@@ -46,7 +46,7 @@ public class SmartCapture extends Plugin {
                     out.put("text", text.substring(0, Math.min(text.length(), 12000)));
                     call.resolve(out);
                 })
-                .addOnFailureListener(e -> call.reject("Bill scan could not read the text"))
+                .addOnFailureListener(e -> call.reject("Check the image. First scan may need an internet connection and Google Play services."))
                 .addOnCompleteListener(task -> { reader.close(); bitmap.recycle(); });
         } catch (RuntimeException e) { reader.close(); bitmap.recycle(); call.reject("Bill scan unavailable"); }
     }

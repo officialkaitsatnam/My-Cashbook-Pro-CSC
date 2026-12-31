@@ -45,12 +45,56 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(BankShare.class);
         registerPlugin(SmartCapture.class);
         registerPlugin(PhoneLogin.class);
+        registerPlugin(BankTools.class);
         BankShare.accept(getIntent());
         super.onCreate(state);
     }
     @Override public void onNewIntent(Intent intent) {
         BankShare.accept(intent);
         super.onNewIntent(intent);
+    }
+
+    // No payment status is inferred from opening an external app or scanning a QR.
+    @CapacitorPlugin(name = "BankTools")
+    public static final class BankTools extends Plugin {
+        @PluginMethod public void scan(PluginCall call) {
+            getActivity().runOnUiThread(() -> {
+                try {
+                    com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions options =
+                        new com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions.Builder()
+                        .setBarcodeFormats(com.google.mlkit.vision.barcode.common.Barcode.FORMAT_QR_CODE).build();
+                    com.google.mlkit.vision.codescanner.GmsBarcodeScanning.getClient(getActivity(), options)
+                        .startScan().addOnSuccessListener(code -> {
+                            String raw = code.getRawValue();
+                            if (raw == null || raw.length() > 2048) { call.reject("Unsupported QR"); return; }
+                            JSObject result = new JSObject();
+                            result.put("value", raw);
+                            call.resolve(result);
+                        }).addOnCanceledListener(() -> call.reject("Scan cancelled"))
+                          .addOnFailureListener(e -> call.reject("Scanner unavailable. Check Play services or type a UPI ID."));
+                } catch (RuntimeException e) { call.reject("Use a UPI ID instead."); }
+            });
+        }
+        @PluginMethod public void openUpi(PluginCall call) {
+            String pa = call.getString("pa", ""), pn = call.getString("pn", "");
+            String am = call.getString("am", "");
+            if (!pa.matches("[A-Za-z0-9][A-Za-z0-9._-]{1,63}@[A-Za-z][A-Za-z0-9.-]{1,31}") ||
+                !pn.matches("[\\p{L}\\p{M}\\p{N} .'-]{1,60}") || pn.trim().isEmpty() ||
+                !am.matches("(0|[1-9][0-9]{0,7})\\.[0-9]{2}") || am.equals("0.00")) {
+                call.reject("Invalid UPI details"); return;
+            }
+            Uri uri = new Uri.Builder().scheme("upi").authority("pay")
+                .appendQueryParameter("pa", pa).appendQueryParameter("pn", pn)
+                .appendQueryParameter("am", am).appendQueryParameter("cu", "INR").build();
+            getActivity().runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                    intent.addCategory(Intent.CATEGORY_BROWSABLE);
+                    getActivity().startActivity(Intent.createChooser(intent, "Check recipient in your UPI app"));
+                    call.resolve();
+                } catch (RuntimeException e) { call.reject("Use your bank or UPI app to pay."); }
+            });
+        }
     }
 
     // Kept with MainActivity so the existing Capacitor project generator copies
