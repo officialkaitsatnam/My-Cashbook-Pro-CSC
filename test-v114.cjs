@@ -131,6 +131,6 @@ t('Reconciliation isolated by authenticated workbook; no master data or auto-pos
 t('Frontend functions have explicit confirmation, scoped print and existing identity guards',()=>{
  let ui=html.match(/<script id="v114-ui">([\s\S]*?)<\/script>/)[1],style=html.match(/<style id="v114-screen">([\s\S]*?)<\/style>/)[1];
  assert.match(ui,/confirm\(question\)/);assert.match(ui,/context\(\)===w/);assert.match(ui,/J114-/);assert.match(ui,/v114StockAction/);assert.match(ui,/v114BankAction/);assert.match(ui,/v114ReportAction/);
- assert.match(style,/@media print\{#v114Dialog/);assert.doesNotMatch(style,/cbV55ReceiptModal|v92Receipt/);assert.equal(require('./package.json').version,'117.0.0');
+ assert.match(style,/@media print\{#v114Dialog/);assert.doesNotMatch(style,/cbV55ReceiptModal|v92Receipt/);assert.equal(require('./package.json').version,'118.0.0');
 });
 console.log(count+' V114 mock/static tests passed.');

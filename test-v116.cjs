@@ -124,6 +124,6 @@ t('Dashboard renderer and Apps Script share identical filters. No raw HTML sink 
  const ui=h.split('<script id="v116-ui">')[1].split('</script>')[0];
  assert.doesNotMatch(ui,/innerHTML|READ_SMS|RECEIVE_SMS|localStorage|console\.log/);
  assert.match(ui,/demo\(\)/);assert.match(ui,/v114Reconcile/);assert.match(ui,/v116Banking/);
- assert.equal(require('./package.json').version,'117.0.0');
+ assert.equal(require('./package.json').version,'118.0.0');
 });
 console.log(count+' V116 groups passed. Isolated fixtures only.');

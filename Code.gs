@@ -409,24 +409,26 @@ function ensureUdhaarSheet_(ss) {
   return sh;
 }
 
-function formatUdhaarSheetRows_(sh, changedRow) {
-  var n = sh.getLastRow() - 5, lena = 0, dena = 0, count = 0;
+function formatUdhaarSheetRows_(sh, changedRow, snapshot118) {
+  var n = snapshot118?snapshot118.length:sh.getLastRow() - 5, lena = 0, dena = 0, count = 0;
   if (n > 0) {
-    var range = sh.getRange(6, 1, n, 9), rows = range.getValues();
+    var range = snapshot118?null:sh.getRange(6, 1, n, 9), rows = snapshot118||range.getValues();
+    var single118=changedRow && changedRow >= 6 && changedRow < 6+n;
     var serial = [], amounts = [], backgrounds = [], colors = [], weights = [];
     rows.forEach(function(r, i) {
       var a = parseMoney_(r[4]), b = parseMoney_(r[5]);
       var valid = !!String(r[2] || "").trim() || a !== 0 || b !== 0;
       var settled = String(r[6] || "").toLowerCase().indexOf("settled") !== -1;
-      if (valid) { count++; if (!settled) { lena += a; dena += b; } }
+      if (valid) { count++; if (!settled) { lena += v102Paise_(a); dena += v102Paise_(b); } }
+      if(single118 && i!==changedRow-6)return;
       serial.push([valid ? count : r[0]]);
       amounts.push(valid ? [a,b,settled ? "✅ SETTLED" : "⏳ PENDING"] : [r[4],r[5],r[6]]);
       backgrounds.push(Array(9).fill(settled ? "#f1f5f9" : (i % 2 ? "#f8fafc" : "#ffffff")));
       colors.push(["#334155","#334155","#0f172a","#1e293b",a>0?"#15803d":"#94a3b8",b>0?"#dc2626":"#94a3b8",settled?"#475569":"#b45309",settled?"#15803d":"#64748b","#64748b"]);
       weights.push(["bold","normal","bold","normal",a>0?"bold":"normal",b>0?"bold":"normal","bold",settled?"bold":"normal","normal"]);
     });
-    if (changedRow && changedRow >= 6 && changedRow < 6+n) {
-      var j = changedRow-6;
+    if (single118) {
+      var j = 0;
       sh.getRange(changedRow,1).setValue(serial[j][0]).setHorizontalAlignment("center");
       sh.getRange(changedRow,5,1,3).setValues([amounts[j]]);
       sh.getRange(changedRow,1,1,9).setBackgrounds([backgrounds[j]]).setFontColors([colors[j]]).setFontWeights([weights[j]]).setVerticalAlignment("middle");
@@ -443,9 +445,9 @@ function formatUdhaarSheetRows_(sh, changedRow) {
     sh.getRange(6,9,n,1).setFontSize(9);
     }
   }
-  sh.getRange("A3").setValue(lena);
-  sh.getRange("C3").setValue(dena);
-  sh.getRange("E3").setValue(lena-dena);
+  sh.getRange("A3").setValue(lena/100);
+  sh.getRange("C3").setValue(dena/100);
+  sh.getRange("E3").setValue((lena-dena)/100);
   sh.getRange("H3").setValue(count);
 }
 
@@ -579,15 +581,15 @@ function recalculateMonthSheet_(sh, headerRow) {
 }
 
 
-function getDashboardDataUncached_(monthKey) {
+function getDashboardDataUncached_(monthKey,snapshot) {
   try {
-    var ss = getTargetSpreadsheet_();
-    var tz = ss.getSpreadsheetTimeZone() || "Asia/Kolkata";
+    var ss = snapshot?null:getTargetSpreadsheet_();
+    var tz = snapshot?snapshot.tz:ss.getSpreadsheetTimeZone() || "Asia/Kolkata";
     var targetMonth = String(monthKey || Utilities.formatDate(new Date(), tz, "yyyy-MM")).trim();
     var tabName = monthKeyToTabName_(targetMonth);
-    var sh = ss.getSheetByName(tabName);
+    var sh = snapshot?null:ss.getSheetByName(tabName);
 
-    if (!sh) {
+    if (!sh&&!snapshot) {
       return {
         ok: true,
         month: targetMonth,
@@ -601,9 +603,9 @@ function getDashboardDataUncached_(monthKey) {
       };
     }
 
-    var headerRow = findHeaderRow_(sh);
+    var headerRow = snapshot?snapshot.header:findHeaderRow_(sh);
     var dataStart = headerRow + 1;
-    var lastRow = sh.getLastRow();
+    var lastRow = snapshot?headerRow+snapshot.values.length:sh.getLastRow();
     if (lastRow < dataStart) {
       return {
         ok: true,
@@ -618,8 +620,8 @@ function getDashboardDataUncached_(monthKey) {
       };
     }
 
-    var numCols = Math.min(9,sh.getMaxColumns()); // Include stable sync marker for Smart review.
-    var values = sh.getRange(dataStart, 1, lastRow - dataStart + 1, numCols).getValues();
+    var numCols = snapshot?9:Math.min(9,sh.getMaxColumns()); // Include stable sync marker for Smart review.
+    var values = snapshot?snapshot.values:sh.getRange(dataStart, 1, lastRow - dataStart + 1, numCols).getValues();
     var runningBalance = 0;
     var totalCredit = 0;
     var totalDebit = 0;
@@ -635,7 +637,7 @@ function getDashboardDataUncached_(monthKey) {
       var cr = parseMoney_(r[3]);
       var dr = parseMoney_(r[4]);
       var cat = String(r[6] || "").trim() || "General";
-      var rawD = normalizeRawDate_(dateCell, tz);
+      var formatted=v118Date_(dateCell,tz),rawD=formatted[0];
 
       if (!desc && cr === 0 && dr === 0) continue;
 
@@ -653,7 +655,7 @@ function getDashboardDataUncached_(monthKey) {
       entries.push({
         rowIndex: sheetRowNum,
         v112Key: v112RowKey_(r),
-        date: formatDisplayDate_(dateCell, tz),
+        date: formatted[1],
         rawDate: rawD,
         description: desc,
         category: cat,
@@ -730,12 +732,29 @@ function saveTransaction_(payload, heldLock, checkout) {
         if (sh.getLastColumn() >= 9) throw Error("Column I is occupied; sync ID cannot be stored safely");
         marker.setValue("CB Sync ID");
       }
-      var found = cb80Find_(sh,headerRow+1,9,requestId);
+      var fast=!checkout&&!heldLock&&payload.snapshot118===true&&/^CB80-(?:[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}|\d{13}-[a-z0-9]+)$/i.test(requestId)
+        &&(cr>0)!==(dr>0)&&!/^=/.test(desc)&&!/^=/.test(cat)&&/^\d{4}-\d{2}-\d{2}$/.test(rawDateStr);
+      var prior,found;
+      if(fast){
+        var n=sh.getLastRow()-headerRow;
+        prior=n>0?sh.getRange(headerRow+1,1,n,9).getValues():[];
+        var idx=prior.findIndex(function(r){return String(r[8]).toLowerCase()===requestId.toLowerCase();});
+        found=idx<0?0:idx+headerRow+1;
+      }else found=cb80Find_(sh,headerRow+1,9,requestId);
       if (found) {
         var old=sh.getRange(found,2,1,7).getValues()[0];
         var oldDate=old[0] instanceof Date ? Utilities.formatDate(old[0],tz,"yyyy-MM-dd") : String(old[0]).slice(0,10);
         if(oldDate!==rawDateStr || String(old[1])!==desc || Number(old[2]||0)!==cr || Number(old[3]||0)!==dr || String(old[5])!==cat) throw Error("Sync ID conflict. Refresh and review the existing entry before retrying.");
+        if(fast){
+          recalculateMonthSheet_(sh,headerRow);
+          SpreadsheetApp.flush();
+          try {cbCacheRemoveLarge_("cb_dash_v17_"+monthKey);} catch(cacheError){}
+        }
         return {ok:true,rowIndex:found,monthKey:monthKey};
+      }
+      if(fast) {
+        var saved118=v118Append_(sh,headerRow,prior,[0,dateObj,desc,cr,dr,0,cat,typeTag,requestId],monthKey,ss.getSpreadsheetTimeZone()||tz);
+        if(saved118)return saved118;
       }
     }
     var savedRowIndex = rowIndex;
@@ -876,9 +895,9 @@ function saveUdhaarEntry_(item) {
     var noteStr = String((item && item.note) || "").trim();
     var dtInfo = parseDateTimeInput_((item && (item.dateTimeInput || item.dateTime || item.month)) || "", ss.getSpreadsheetTimeZone());
 
-    var updated = false, changedRow = 0;
-    if (targetId && sh.getLastRow() >= 6) {
-      var dataRows = sh.getRange(6, 1, sh.getLastRow() - 5, 9).getValues();
+    var updated = false, changedRow = 0, last118=sh.getLastRow(), snapshot118=null;
+    var dataRows=last118>=6?sh.getRange(6, 1, last118 - 5, 9).getValues():[];
+    if (targetId && dataRows.length) {
       for (var i = 0; i < dataRows.length; i++) {
         var rowId = String(dataRows[i][8] || "").trim();
         if (rowId && rowId === targetId) {
@@ -890,17 +909,20 @@ function saveUdhaarEntry_(item) {
     }
 
     if (!updated) {
-      var nextRow = Math.max(6, sh.getLastRow() + 1);
+      var nextRow = Math.max(6, last118 + 1);
+      v115Capacity_(sh,nextRow);
       changedRow = nextRow;
       var serial = nextRow - 5;
       var newId = targetId || ("UDH-" + Date.now() + "-" + Math.floor(Math.random() * 1000));
-      sh.getRange(nextRow, 1, 1, 9).setValues([[
-        serial, dtInfo.displayStr, partyStr, noteStr, lenaVal, denaVal, "⏳ PENDING", "", newId
-      ]]);
+      var add118=[serial,dtInfo.displayStr,partyStr,noteStr,lenaVal,denaVal,"⏳ PENDING","",newId];
+      sh.getRange(nextRow,1,1,9).setValues([add118]);
+      if(!/^=/.test(partyStr)&&!/^=/.test(noteStr)){
+        dataRows.push(add118);snapshot118=dataRows;
+      }
     }
-
-    formatUdhaarSheetRows_(sh, changedRow);
-    try { cbCacheBustAll_(""); } catch (eCb) {}
+    formatUdhaarSheetRows_(sh,changedRow,snapshot118);
+    SpreadsheetApp.flush();
+    try { cbCacheRemoveLarge_("cb_udh_v17_all"); } catch (eCb) {}
     return { ok: true, updated: updated, dateTime: dtInfo.displayStr, dateTimeInput: dtInfo.isoLocal };
   } catch (err) {
     return { ok: false, error: err && err.message ? err.message : String(err) };
@@ -1342,6 +1364,8 @@ function handleBridgeRequest_(e) {
       result=cb114ManagePhone_(parsedPost);
     } else if (["v107GmailIngest","v107Import","v107List","v107Review","v107Key"].indexOf(action)>=0) {
       result=v107Bank_(params,action);
+    } else if (action === "v118Bank") {
+      result=v118Bank_(params);
     } else if (action === "v116Banking") {
       result=v116Banking_(params);
     } else if (action === "v115Service") {
@@ -1612,7 +1636,7 @@ function cbCacheBustAll_(monthKey) {
     // Remove chunked v17 cache entries, including all their data chunks.
     cbCacheRemoveLarge_("cb_udh_v17_all");
     cbCacheRemoveLarge_("cb_dash_v17_" + curMk);
-    if (cleanMonth) cbCacheRemoveLarge_("cb_dash_v17_" + cleanMonth);
+    if (cleanMonth && curMk!==cleanMonth) cbCacheRemoveLarge_("cb_dash_v17_" + cleanMonth);
 
     // Also clear legacy v16 keys left by earlier app versions.
     var legacyKeys = ["cb_udh_v16_all", "cb_dash_v16_" + curMk];
@@ -1940,8 +1964,8 @@ function v107Normalize_(x,source) {
   var sourceHash=v107Hash_(source+'|'+sid);
   return {id:'B107-'+sourceHash,bank:bank,date:v107Date_(x.date),direction:x.direction,paise:x.paise,last4:last4,refHash:ref?v107Hash_(ref):'',refEnd:ref.slice(-4),origins:[{type:source,hash:sourceHash}],status:'pending',created:Date.now()};
 }
-function v107Sheet_(create){
-  var ss=getTargetSpreadsheet_(),sh=ss.getSheetByName('Bank_Sync_V107');
+function v107Sheet_(create,sourceBook){
+  var ss=sourceBook||getTargetSpreadsheet_(),sh=ss.getSheetByName('Bank_Sync_V107');
   if(!sh&&create){sh=ss.insertSheet('Bank_Sync_V107');sh.getRange(1,1).setValue('Bank Sync records V107');sh.hideSheet();}
   if(sh&&sh.getRange(1,1).getValue()!=='Bank Sync records V107')throw Error('Bank Sync sheet name is occupied');
   return sh;
@@ -2205,16 +2229,37 @@ function v112UdhaarGuard_(ss,id,kind){
   if(p.some(function(a){return a.data.status!=='done';}))throw Error('Partial payment awaiting confirmation. Retry it in Smart Tools.');
   if(p.length&&kind!=='settle')throw Error('This Udhaar has partial payment history. Edit/delete blocked to protect accounting.');
 }
-function v112AccountData_(ss,records){
+function v112AccountData_(ss,records,history){
   var ar=v111AccountRows_(ss.getSheetByName('Accounts_V111')),snap=v111Snapshot_(ar),links=v112ActiveLinks_(records),map=Object.create(null),cache=Object.create(null);
   snap.accounts.forEach(function(a){a.linkedNet=0;a.linkedCount=0;map[a.id]=a;});
   var review=[];
+  if(history){
+    ar.forEach(function(move,i){
+      if(move.type==='adjustment'&&move.account===history.id){
+        history.rows.push({date:move.date,order:i,paise:move.paise,kind:'Adjustment',label:move.note||'Balance correction'});
+      }else if(move.type==='transfer'&&(move.from===history.id||move.to===history.id)){
+        var incoming=move.to===history.id;
+        history.rows.push({date:move.date,order:i,kind:'Transfer',paise:incoming?move.paise:-move.paise,
+          label:(incoming?'From ':'To ')+map[incoming?move.from:move.to].name});
+      }
+    });
+    links=links.filter(function(l){return l.account===history.id;});
+  }
+  var zone118=links.length?(ss.getSpreadsheetTimeZone()||'Asia/Kolkata'):'';
   links.forEach(function(l){var a=map[l.account];if(!a){review.push({id:l.id,reason:'Account missing'});return;}
-    var book=cache[l.month]||(cache[l.month]=v112LedgerRows_(ss,l.month)),r=book.rows.filter(function(z){return z.key===l.key;});
+    var index=cache[l.month];
+    if(!index){
+      index=cache[l.month]=Object.create(null);
+      v112LedgerRows_(ss,l.month).rows.forEach(function(z){(index[z.key]||(index[z.key]=[])).push(z);});
+    }
+    var r=index[l.key]||[];
     if(r.length!==1){review.push({id:l.id,month:l.month,reason:'Entry edited, missing or ambiguous'});return;}
-    var row=r[0].r,d=normalizeRawDate_(row[1],ss.getSpreadsheetTimeZone()||'Asia/Kolkata');
+    var row=r[0].r,d=v118Date_(row[1],zone118)[0];
     if(d<a.date){review.push({id:l.id,reason:'Before opening date'});return;}
-    a.linkedNet+=v102Paise_(parseMoney_(row[3]))-v102Paise_(parseMoney_(row[4]));a.linkedCount++;
+    var amount=v102Paise_(parseMoney_(row[3]))-v102Paise_(parseMoney_(row[4]));
+    a.linkedNet+=amount;a.linkedCount++;
+    if(history)history.rows.push({date:d,order:ar.length+r[0].row,kind:'Linked entry',paise:amount,
+      label:String(row[2]||row[6]||'Entry').slice(0,120)});
   });
   snap.accounts.forEach(function(a){a.combinedTracked=a.balance+a.linkedNet;});
   return {accounts:snap.accounts,transfers:ar.filter(function(x){return x.type==='transfer';}).slice(-100).reverse(),links:links,linkReview:review};
@@ -2479,7 +2524,7 @@ function v113EpochKey_(id){return 'V113_SESSION_EPOCH_'+id;}
 function v113Epoch_(id){return PropertiesService.getScriptProperties().getProperty(v113EpochKey_(id))||'';}
 function v113Security_(p){
   if(!cb83Account_)throw Error('Authentication required');
-  if(p.op==='status')return {ok:true,version:'114.0.0',revocation:true};
+  if(p.op==='status')return {ok:true,version:'118.0.0',revocation:true};
   if(p.op!=='revokeOthers')throw Error('Unknown security action');
   var lock=LockService.getScriptLock();lock.waitLock(10000);
   try{
@@ -2758,22 +2803,27 @@ function v115Checkout_(ss,p,lock){
   record.status='done';ss.getSheetByName(j.name).getRange(old+2,1).setValue(JSON.stringify(record));SpreadsheetApp.flush();
   return result();
 }
-function v115Summary_(ss){
+function v115Summary_(ss,counts118){
   var accounts=v113State_(v113Rows_(ss)),journal=v115Journal_(ss),inventory=v114StockState_(v114BusinessJournal_(ss).rows);
   var work=v113Sources_(ss,'work').filter(function(w){return ['Pending','Under Process','Completed'].includes(w.status);});
   var pending=journal.rows.filter(function(x){return x.status==='pending';}).map(function(x){return {uuid:x.id.slice(5),party:x.party,total:x.total,date:x.date};});
   var products=v114Values_(inventory.products).filter(function(x){return !x.archived&&x.qty<=x.low;});
   var due=Object.create(null);
-  v112Records_(ss).forEach(function(a){var x=a.data;if(x.type==='due')due[x.udhaarId]=x.date;});
+  var smart=v112Records_(ss),alerts118;
+  smart.forEach(function(a){var x=a.data;if(x.type==='due')due[x.udhaarId]=x.date;});
+  if(counts118){
+    try{alerts118=v118Counts_(v112BankView_(ss,v107Records_(v107Sheet_(false,ss)),smart));}
+    catch(inboxError){alerts118=null;}
+  }
   return {ok:true,work:work.length,ready:work.filter(function(w){return w.status==='Completed';}).length,low:products.length,
-    products:products.slice(0,8).map(function(x){return x.name;}),due:due,pending:pending,
+    alerts118:alerts118,products:products.slice(0,8).map(function(x){return x.name;}),due:due,pending:pending,
     gmail:JSON.parse(PropertiesService.getScriptProperties().getProperty('GMAIL_RUN_115_'+cb83Account_.id)||'null'),
     customers:v114Values_(accounts.customers).filter(function(x){return !x.archived;}).map(function(x){return {key:x.key,name:x.name,mobile:x.mobile};})};
 }
 function v115Service_(p){
   if(!cb83Account_)throw Error('Authentication required');
   var ss=getTargetSpreadsheet_();
-  if(p.op==='summary')return v115Summary_(ss);
+  if(p.op==='summary')return v115Summary_(ss,p.counts118===true);
   if(p.op==='search')return v115Search_(ss,p);
   if(!['checkout','resume','check'].includes(p.op))throw Error('Unknown checkout operation');
   var lock=LockService.getScriptLock();lock.waitLock(18000);
@@ -2971,6 +3021,85 @@ function v111Snapshot_(rows){
   });
   return {ok:true,accounts:accounts,movements:moves.slice(-100).reverse(),movementCount:moves.length};
 }
+// V118. Fast path only for an ordinary journalled append under saveTransaction_'s lock.
+// Keep financial totals in integer paise. Do not trust cached or client running totals.
+function v118Append_(sh,header,values,row,month,tz) {
+  var credit=0,debit=0,count=0;
+  for(var i=0;i<values.length;i++){
+    var v=values[i],c=parseMoney_(v[3]),d=parseMoney_(v[4]);
+    if(!String(v[2]||'').trim()&&!c&&!d)continue;
+    credit+=v102Paise_(c);debit+=v102Paise_(d);count++;
+    if(v[0]!==count||v[5]!==(credit-debit)/100)return null;
+  }
+  credit+=v102Paise_(row[3]);debit+=v102Paise_(row[4]);
+  if(![credit,debit,credit-debit].every(Number.isSafeInteger))throw Error("Amount outside supported range.");
+  var next=header+values.length+1;
+  row[0]=++count;row[5]=(credit-debit)/100;
+  v115Capacity_(sh,next);
+  sh.getRange(next,1,1,9).setValues([row]);
+  if(header===5)sh.getRange("A3:G3").setValues([[credit/100,"",debit/100,"",row[5],"",count]]);
+  SpreadsheetApp.flush();
+  try {cbCacheRemoveLarge_("cb_dash_v17_"+month);} catch(cacheError){}
+  var result={ok:true,rowIndex:next,monthKey:month};
+  // A single consistent snapshot avoids a second HTTP round trip on ordinary months.
+  if(next<=3005){
+    var dash=getDashboardDataUncached_(month,{values:values.concat([row]),header:header,tz:tz});
+    if(dash.ok)result.dashboard=dash;
+  }
+  return result;
+}
+function v118Date_(val,tz){
+  if(val instanceof Date&&!isNaN(val.getTime())){
+    if(tz==='Asia/Kolkata'||tz==='Asia/Calcutta'){
+      var iso=new Date(val.getTime()+19800000).toISOString(),h=+iso.slice(11,13),m=iso.slice(14,16);
+      return [iso.slice(0,10),iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4)+
+        (h||+m?' '+('0'+(h%12||12)).slice(-2)+':'+m+(h<12?' AM':' PM'):'')];
+    }
+  }
+  return [normalizeRawDate_(val,tz),formatDisplayDate_(val,tz)];
+}
+// The account register and incoming alerts are independent. Never count an alert as a posting.
+function v118Counts_(inbox){
+  const counts={pending:0,failed:0};
+  for(const a of inbox)if(a.data.status==='pending')counts[a.data.postAttemptDate?'failed':'pending']++;
+  return counts;
+}
+// The last ten dated movements only. Opening and current balances use all book records.
+function v118Mini_(ss,journal,account){
+  if(typeof account!=='string'||!/^A111-[a-f0-9-]{36}$/i.test(account))throw Error('Choose a bank account.');
+  const history={id:account,rows:[]};
+  const result=v112AccountData_(ss,journal,history);
+  const a=result.accounts.find(x=>x.kind==='bank'&&x.id===account);
+  if(!a)throw Error('Bank account not found.');
+  history.rows.sort((a,b)=>b.date.localeCompare(a.date)||b.order-a.order);
+  return {ok:true,account:a.id,opening:a.opening,date:a.date,balance:a.combinedTracked,
+    count:history.rows.length,items:history.rows.slice(0,10).map(x=>({date:x.date,paise:x.paise,label:x.label,kind:x.kind}))};
+}
+
+
+function v118Bank_(p){
+  if(!cb83Account_)throw Error('Sign in again.');
+  const ss=getTargetSpreadsheet_(),journal=v112Records_(ss);
+  if(p.op==='mini')return v118Mini_(ss,journal,p.account);
+  const inbox=v112BankView_(ss,v107Records_(v107Sheet_(false,ss)),journal);
+  const today=Utilities.formatDate(new Date(),'Asia/Kolkata','yyyy-MM-dd');
+  const all=v110BankCandidates_(inbox), f=p.filter||{};
+  const filtered=inbox.map(a=>v116Row_(a,all));
+  const page=v116Page_(filtered,{filter:f,offset:p.offset,uncertain:p.uncertain},today);
+  if(p.op==='page')return page;
+  const book=v112AccountData_(ss,journal);
+  page.accounts=book.accounts.filter(a=>a.kind==='bank').map(a=>({
+    id:a.id,bank:a.bank,last4:a.last4,name:a.name,opening:a.opening,date:a.date,
+    linkedNet:a.linkedNet,linkedCount:a.linkedCount,combinedTracked:a.combinedTracked
+  }));
+  page.review=book.linkReview.length;
+  page.moves=book.transfers.slice(0,5).map(m=>({
+    date:m.date,paise:m.paise,from:(book.accounts.find(a=>a.id===m.from)||{}).name||'Account',
+    to:(book.accounts.find(a=>a.id===m.to)||{}).name||'Account'
+  }));
+  return page;
+}
+
 function v111Accounts_(p){
   if(!cb83Account_)throw Error('Authentication required');
   var lock=LockService.getScriptLock();lock.waitLock(p.op==='list'?6000:20000);
