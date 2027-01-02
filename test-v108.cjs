@@ -7,9 +7,9 @@ const cfg=JSON.parse(fs.readFileSync('capacitor.config.json'));
 const forbidden=/android\.permission\.(READ_SMS|RECEIVE_SMS|SEND_SMS|RECEIVE_MMS|RECEIVE_WAP_PUSH|READ_CALL_LOG|WRITE_CALL_LOG|PROCESS_OUTGOING_CALLS)/;
 t('Same Android identity; V108 web/package manifest version',()=>{
  assert.equal(cfg.appId,'com.mycashbook.pro');
- assert.equal(require('./package.json').version,'119.0.0');
- assert.match(html,/V119\.0\.0/);
- assert.match(fs.readFileSync('manifest.json','utf8'),/119/);
+ assert.equal(require('./package.json').version,'120.0.0');
+ assert.match(html,/V120\.0\.0/);
+ assert.match(fs.readFileSync('manifest.json','utf8'),/120/);
 });
 t('Native generation has no scanner on fresh or legacy Android trees',()=>{
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'cashbook-v108-'));

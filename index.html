@@ -272,10 +272,9 @@ var cb83Storage = (function(){
   // Decide before the account's first paint, using the existing account-scoped storage.
   const android = document.documentElement.dataset.platform === 'android';
   const key = android ? 'cb114_android_theme' : 'cb114_desktop_theme';
-  const web = document.documentElement.dataset.platform === 'web';
   let choice = '';
   try { choice = cb83Storage.getItem(key); } catch (_) {}
-  const sky = choice === 'sky' || (!web && (!choice || choice === 'blue'));
+  const sky = choice === 'sky' || !choice || choice === 'blue';
   const ocean = !sky && choice !== 'light';
   document.body.classList.toggle('cb-sky', sky);
   document.body.classList.toggle('cb-desk', !android);
@@ -788,7 +787,7 @@ var cb83Storage = (function(){
       <!-- FULL PAGE PROFILE SECTION (v29.0.0) -->
       <div id="profilePageSection" style="display:none;">
         <div class="cb78-hero rounded-4 p-3 mb-3">
-          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V119.0.0</span></div>
+          <div class="d-flex align-items-center gap-3"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:54px;height:54px;font-size:22px" id="cb77Initial">?</div><div class="flex-grow-1"><h6 id="cb77Name" class="mb-1 fw-bold">Account</h6><div id="cb77Email" class="small text-muted text-break"></div><div id="cb84Identity" class="small text-break"></div><div id="cb77Connection" class="small" role="status"></div></div><span class="badge bg-primary">V120.0.0</span></div>
         </div>
 <div class="cb78-tabs mb-3" role="group" aria-label="Profile sections"><button type="button" data-cb78-tab="account" aria-pressed="true"><i class="fa-solid fa-user"></i><span>Account</span></button><button type="button" data-cb78-tab="business" aria-pressed="false"><i class="fa-solid fa-store"></i><span>Business</span></button><button type="button" data-cb78-tab="security" aria-pressed="false"><i class="fa-solid fa-shield-halved"></i><span>Security</span></button><button type="button" data-cb78-tab="settings" aria-pressed="false"><i class="fa-solid fa-gear"></i><span>Settings</span></button></div><section data-cb78-panel="account">          <div class="col-12">
             <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100">
@@ -858,7 +857,7 @@ var cb83Storage = (function(){
               
             </div>
           </div>
-</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>Appearance & backup</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">For receipts and tasks saved on this device.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><small class="mt-3">My Cashbook Pro · V119.0.0</small></div></section><button id="v117Back" type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('HOME','navHomeBtn')">Return Home</button></div>
+</section><section data-cb78-panel="settings" hidden><div class="card rounded-4 p-3 mb-3"><h6>Appearance & backup</h6><button type="button" class="btn btn-outline-primary mb-2" onclick="cb72Open('backup')">Business backup / restore</button><small class="text-muted mb-3">For receipts and tasks saved on this device.</small><button type="button" class="btn btn-outline-secondary mb-2" onclick="toggleDarkMode()">Toggle dark mode</button><small class="mt-3">My Cashbook Pro · V120.0.0</small></div></section><button id="v117Back" type="button" class="btn btn-outline-secondary w-100 mt-3" onclick="switchView('HOME','navHomeBtn')">Return Home</button></div>
 
       <!-- FULL PAGE TOOLS SECTION (v29.0.0) -->
       <div id="toolsPageSection" style="display:none;">
@@ -907,7 +906,7 @@ var cb83Storage = (function(){
         </div>
       </div>
 
-      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V119.0.0</span><span id="offlineSyncStatusPill" class="badge bg-secondary-subtle text-secondary">Not checked</span></div>
+      <div class="footer-ribbon d-flex flex-wrap justify-content-center align-items-center gap-2"><span>&copy; 2026 <strong>Satnam Kait</strong>. All rights reserved.</span><span class="opacity-50">|</span><span class="badge bg-primary-subtle text-primary" id="appVersionBadge">V120.0.0</span><span id="offlineSyncStatusPill" class="badge bg-secondary-subtle text-secondary">Not checked</span></div>
     </main>
   </div>
 
@@ -3201,7 +3200,7 @@ function toggleSettleUdhaar(id) {
       "<h3>My Cashbook Pro — Udhaar Statement (" + (party || "All Parties") + ")</h3>" +
       "<div>Owner: kaitsatnam@gmail.com | Generated: " + new Date().toLocaleString("en-IN") + "</div>" +
       "<table><thead><tr><th>#</th><th>Date & Time</th><th>Party</th><th>Note</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody>" +
-      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V119.0.0</div></body></html>"
+      rowsHtml + "</tbody></table><div style='margin-top:12px;font-size:10px;color:#64748b;'>&copy; 2026 Satnam Kait &bull; V120.0.0</div></body></html>"
     );
     w.document.close();
     w.focus();
@@ -3258,7 +3257,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CASHBOOK_BASELINE_LOCK = Object.freeze({
     version: "27.0.0",
-    label: "V119.0.0",
+    label: "V120.0.0",
     lockedAt: "2026-11-30",
     status: "LOCKED_BASELINE"
   });
@@ -4128,7 +4127,7 @@ function toggleSettleUdhaar(id) {
 (function() {
   window.CB_LOCKED_BASELINE = Object.freeze({
     baseVersion: "v38.0.0",
-    currentVersion: "V119.0.0",
+    currentVersion: "V120.0.0",
     status: "LOCKED_SAFE"
   });
 
@@ -6810,7 +6809,7 @@ window.cbBuildProWhatsAppReminder41 = function(partyName, lenaAmt, denaAmt, note
   window.cbV55ExportJsonBackup = function() {
     var payload = {
       app: "My Cashbook Pro",
-      version: "V119.0.0",
+      version: "V120.0.0",
       exportedAt: new Date().toISOString(),
       upiId: getUpiId58(),
       statementEntries: Array.isArray(window.allEntries) ? window.allEntries : [],
@@ -7721,32 +7720,18 @@ html[data-platform] #profilePageSection .card{border-radius:12px!important}
 
 html[data-platform] .v102-shortcuts{display:none}
 
-/* Desktop: permanent left navigation, dense workbench, two-column Home. */
-html[data-platform=windows]{--v102-accent:#1758a3;--v102-canvas:#edf1f6}
+/* Shared desktop baseline for web and Windows. */
+html[data-platform]:not([data-platform=android]){--v102-accent:#1758a3;--v102-canvas:#edf1f6}
 
-html[data-platform=windows] .main-workspace{padding:14px 20px 20px}
-html[data-platform=windows] .top-ribbon{border-radius:7px;padding:10px 14px}
-html[data-platform=windows] #cb64Home .v102-home-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start}
-html[data-platform=windows] #cb64Home .v102-actions .cb64-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-html[data-platform=windows] #cb64Home .cb64-action{min-height:44px;flex-direction:row;justify-content:flex-start;font-size:.78rem;padding:10px;gap:9px;border-radius:7px}
-html[data-platform=windows] #cb64Home .cb64-action i{font-size:16px}
-html[data-platform=windows] #cb64Home .cb67-secondary{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;gap:8px}
-html[data-platform=windows] .v102-shortcuts{display:block;white-space:pre-line;font-size:.7rem;color:#bdd0e4;line-height:1.8;margin-top:16px}
-html[data-platform=windows] .ledger-table td{font-size:12px;padding:6px}
-
-/* Website: horizontal navigation, airy centred browser dashboard. */
-html[data-platform=web] .app-shell{display:block}
-
-html[data-platform=web] .side-rail>div:last-child,html[data-platform=web] .side-wallet-logo,html[data-platform=web] .v102-side-name{display:none}
-
-html[data-platform=web] .main-workspace{max-width:1380px;margin:auto;padding:22px 28px 32px}
-html[data-platform=web] .top-ribbon{border:0;padding:0;background:transparent!important}
-html[data-platform=web] #cb64Home .v102-home-grid{display:flex;flex-direction:column;gap:10px}
-html[data-platform=web] .v102-actions,html[data-platform=web] .v102-detail{width:100%}
-html[data-platform=web] #cb64Home .v102-actions .cb64-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
-html[data-platform=web] #cb64Home .v102-detail{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-html[data-platform=web] #cb64Home .v102-detail .v102-insights{margin:0}
-html[data-platform=web] #cb64Home .cb67-card{min-height:112px}
+html[data-platform]:not([data-platform=android]) .main-workspace{padding:14px 20px 20px}
+html[data-platform]:not([data-platform=android]) .top-ribbon{border-radius:7px;padding:10px 14px}
+html[data-platform]:not([data-platform=android]) #cb64Home .v102-home-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start}
+html[data-platform]:not([data-platform=android]) #cb64Home .v102-actions .cb64-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+html[data-platform]:not([data-platform=android]) #cb64Home .cb64-action{min-height:44px;flex-direction:row;justify-content:flex-start;font-size:.78rem;padding:10px;gap:9px;border-radius:7px}
+html[data-platform]:not([data-platform=android]) #cb64Home .cb64-action i{font-size:16px}
+html[data-platform]:not([data-platform=android]) #cb64Home .cb67-secondary{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;gap:8px}
+html[data-platform]:not([data-platform=android]) .v102-shortcuts{display:block;white-space:pre-line;font-size:.7rem;color:#bdd0e4;line-height:1.8;margin-top:16px}
+html[data-platform]:not([data-platform=android]) .ledger-table td{font-size:12px;padding:6px}
 
 /* Android: bottom navigation, prominent balance and touch-friendly actions. */
 html[data-platform=android]{--v102-accent:#164a92;--v102-canvas:#f1f5fb}
@@ -7770,12 +7755,10 @@ html[data-platform=android] #newEntryModal .modal-dialog,html[data-platform=andr
 html[data-platform=android] .cb-auth-shell{max-width:470px;grid-template-columns:1fr}
 html[data-platform=android] .cb-auth-brand-pane{display:none}
 html[data-platform=android] #cbLoginGateOverlay{background:#e6edf8}
-html[data-platform=web] #cbLoginGateOverlay{background:#e8f2f0}
-html[data-platform=web] .cb-auth-brand-pane{background:#14675f}
-html[data-platform=windows] #cbLoginGateOverlay{background:#112941}
-html[data-platform=windows] .cb-auth-brand-pane{background:#193c60}
-@media(max-width:1000px){html[data-platform=web] #cb64Home .v102-actions .cb64-grid{grid-template-columns:repeat(4,minmax(0,1fr))}html[data-platform=windows] #cb64Home .v102-home-grid{grid-template-columns:1fr}}
-@media(max-width:650px){html[data-platform=web] .main-workspace{padding:12px 10px 24px}html[data-platform=web] .side-rail{padding:5px 8px;position:relative}html[data-platform=web] .side-rail>div:first-child{flex-wrap:nowrap;overflow:auto}html[data-platform=web] .side-nav-btn{flex-shrink:0}html[data-platform=web] #cb64Home .v102-actions .cb64-grid{grid-template-columns:repeat(3,minmax(0,1fr))}html[data-platform=web] #cb64Home .v102-detail{display:block}html[data-platform=web] #cb64Home .v102-detail .v102-insights{margin-top:12px}html[data-platform] .v102-report-table{font-size:.73rem}}
+html[data-platform]:not([data-platform=android]) #cbLoginGateOverlay{background:#112941}
+html[data-platform]:not([data-platform=android]) .cb-auth-brand-pane{background:#193c60}
+@media(max-width:1000px){html[data-platform]:not([data-platform=android]) #cb64Home .v102-home-grid{grid-template-columns:1fr}}
+@media(max-width:650px){html[data-platform] .v102-report-table{font-size:.73rem}}
 }
 
 </style>
@@ -7873,13 +7856,13 @@ setTimeout(sync,1200);
 refresh();
 // Reorganize the existing home controls without replacing any old event handlers.
 let home=$('cb64Home'),head=node('div','v102-home-head'),intro=node('div'),online=node('span','v102-online');
-intro.append(node('h1','',platform==='windows'?'Business dashboard':platform==='android'?'Overview':'Business overview'),node('p','',labels[platform]+' · Select a month to view its ledger'));
+intro.append(node('h1','',platform==='android'?'Overview':'Business overview'),node('p','',labels[platform]+' · Select a month to view its ledger'));
 head.append(intro,online);home.prepend(head);
 function net(){online.textContent=navigator.onLine?'Internet connected':'Offline';online.dataset.offline=String(!navigator.onLine);}
 window.addEventListener('online',net);window.addEventListener('offline',net);net();
 document.querySelector('.brand-title-gold').textContent='My Cashbook Pro';
-document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V119';
-if(platform==='windows')document.querySelector('.main-workspace').append(node('div','v102-shortcuts no-print','Alt + H  Home    ·    Alt + C  Credit    ·    Alt + D  Debit    ·    Alt + S  Statement    ·    Alt + R  Receipt'));
+document.querySelector('.brand-subtitle-italic').textContent=labels[platform]+' • V120';
+if(platform!=='android')document.querySelector('.main-workspace').append(node('div','v102-shortcuts no-print','Alt + H  Home    ·    Alt + C  Credit    ·    Alt + D  Debit    ·    Alt + S  Statement    ·    Alt + R  Receipt'));
 let kids=Array.from(home.children),actionHeading=kids.find(e=>e.tagName==='H2'),actionGrid=actionHeading.nextElementSibling;
 let secondary=home.querySelector('.cb67-secondary'),udHeading=secondary.nextElementSibling,udGrid=udHeading.nextElementSibling;
 let layout=node('div','v102-home-grid'),actions=node('section','v102-actions'),detail=node('section','v102-detail'),balances=node('div','v102-balances');
@@ -7926,14 +7909,6 @@ draw();
 </script>
 <style id="v103-style">
 @media screen {
-html[data-platform=web] .main-workspace{padding-top:12px}
-html[data-platform=web] .top-ribbon .brand-title-gold{display:none}
-html[data-platform=web] .v102-home-head{margin:8px 0 12px}
-html[data-platform=web] #cb64Home .cb67-card{min-height:82px;padding:12px}
-html[data-platform=web] #cb64Home .v102-actions .cb64-grid{gap:8px}
-html[data-platform=web] #cb64Home .cb64-action{min-height:62px;padding:9px;gap:5px}
-html[data-platform=web] #cb64Home .cb64-action i{font-size:19px}
-html[data-platform=web] #cb64Home .v102-detail{align-items:start}
 .v103-controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:8px 0}
 .v103-controls input,.v103-controls select{flex:1 1 110px;min-width:0;font-size:.78rem}
 .v103-controls button{white-space:normal}
@@ -7960,7 +7935,7 @@ html[data-platform=web] #cb64Home .v102-detail{align-items:start}
 .v103-review-counts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .v103-review-counts span{padding:5px 8px;border:1px solid var(--v102-line);border-radius:6px;font-size:.75rem}
 .cb-v56-privacy-blur .v103-sensitive{display:none!important}
-@media(max-width:650px){html[data-platform=web] #cb64Home .v102-detail{grid-template-columns:1fr}.v103-reconcile-grid{grid-template-columns:1fr}.v103-recent-list li{font-size:.76rem}}
+@media(max-width:650px){.v103-reconcile-grid{grid-template-columns:1fr}.v103-recent-list li{font-size:.76rem}}
 }
 </style>
 <script id="v103-improvements">
@@ -11957,7 +11932,7 @@ function openPane(name){
  title.textContent=name;panel.replaceChildren();viewNo++;dialog.showModal();return true;
 }
 function launch(fn){dialog.close();setTimeout(()=>{if(ready())fn();},30);}
-const default119=document.documentElement.dataset.platform==='web'?'ocean':'sky';
+const default119='sky';
 const palettes=[['sky','Sky blue','#1287ed'],['ocean','Night blue','#082142'],['jade','Emerald','#04ab91'],['violet','Violet','#8956f6'],['royal','Royal indigo','#536eef'],['light','Light','#f3f7fc']];
 const original=Array.from(grid.children),others=Array.from(more.children),actions=[...original,...others].map((node,i)=>({node,id:node.id||'tile'+i,label:node.querySelector('span')?.textContent.trim()||node.textContent.trim()}));
 const defaults=actions.slice(0,original.length).map(a=>a.id);
@@ -15226,7 +15201,7 @@ let track='',seq=0,owner='',data=null,masked=true,view='all',filterBank='',perio
 const dialog=node('dialog','no-print');dialog.id='bankDialog118';dialog.setAttribute('aria-labelledby','b8Title');document.body.append(dialog);
 const ledgerTools=group('homeTools118 no-print',btn('Analytics',()=>switchView('ANALYTICS','navAnalyticsBtn'),'chart-pie'),btn('Tools',()=>switchView('TOOLS','navToolsBtn'),'screwdriver-wrench'));
 const actions=home?.querySelector('.v102-actions');
-if(actions&&platform==='windows')actions.prepend(ledgerTools);
+if(actions&&!android)actions.prepend(ledgerTools);
 else if(home?.querySelector('.v102-home-grid'))home.querySelector('.v102-home-grid').before(ledgerTools);
 else home?.append(ledgerTools);
 const live=()=>visible()&&owner&&owner===ctx()&&safe();
@@ -15717,31 +15692,10 @@ html[data-platform] body #cb64Home #balance119:hover{background:#0b3d9a99}
 }
 #cb64Home.masked119 .v102-money::after{padding:inherit}
 #cbV63Bill{display:none!important}
-/* Windows keeps the original seven destinations and their keyboard order. */
-html[data-platform=windows] body.cb-desk{--rail119:clamp(96px,9.4vw,132px);--desk-space:clamp(14px,2.6vw,46px)}
-html[data-platform=windows] body.cb-desk .app-shell{padding-right:var(--rail119)!important;box-sizing:border-box;width:100%}
-html[data-platform=windows] body.cb-desk .app-shell .main-workspace{padding-bottom:20px!important;width:100%;box-sizing:border-box}
-html[data-platform=windows] body.cb-desk #dock118.mobile-dock{
- top:0!important;left:auto!important;right:0!important;bottom:0!important;height:100vh!important;width:var(--rail119)!important;
- grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(7,minmax(65px,1fr));padding:12px 8px!important;
- border-left:1px solid var(--s115-edge);border-top:0;box-shadow:-4px 0 15px #105c9a0c;overflow:auto;gap:5px
-}
-html[data-platform=windows] body.cb-desk #dock118 button:not(.v104-add-entry){height:100%;max-height:87px;gap:8px!important;padding:6px 1px!important;border-radius:15px}
-html[data-platform=windows] body.cb-desk #dock118 button:not(.v104-add-entry) span{font-size:clamp(12px,.91vw,14px)!important;letter-spacing:-.015em}
-html[data-platform=windows] body.cb-desk #dock118 button.v104-add-entry{width:58px!important;height:58px!important}
-html[data-platform=windows] body.cb-desk #dock118 i.cb-line-icon svg{height:23px;width:23px}
-html[data-platform=windows] body.cb-desk #dock118 button.v104-add-entry span:last-child{font-size:12px}
-html[data-platform=windows] body.cb-desk #dock118 button.v104-add-entry .v105-sign{font-size:21px!important}
 html[data-platform=android] body.cb-sky #cb64Home .cb64-grid button.cb64-action i,
 html[data-platform=android] body.cb-sky #cb64UdhaarHome .cb64-grid button.cb64-action i{width:30px;height:30px;border-radius:10px}
 html[data-platform=android] body.cb-sky .top-ribbon{border:var(--edge119);background:#f4faff!important;color:#14437a;box-shadow:var(--glow119)}
 html[data-platform=android] body.cb-sky #cb64Home .cb67-summary .cb67-balance strong{font-size:clamp(19px,5.5vw,26px)}
-@media(max-width:1100px){
- html[data-platform=windows] body.cb-desk #cb64Home .v102-actions .cb64-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
- html[data-platform=windows] body.cb-desk #cb64Home .cb67-summary .cb67-card{padding:12px}
- html[data-platform=windows] body.cb-desk #cb64Home .cb67-summary .cb67-card .cb67-icon{display:none}
- html[data-platform=windows] body.cb-desk #cb64Home .cb67-summary .cb67-card .cb67-copy strong{font-size:clamp(19px,2.15vw,23px)}
-}
 #print119{position:fixed;top:0;left:0;right:0;bottom:0;margin:auto;padding:0;border:1px solid #abcceb;border-radius:16px;width:min(96vw,984px);max-width:98vw;height:94vh;max-height:96vh;background:#eaf4ff;overflow:hidden}
 #print119[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 #print119::backdrop{background:#03214c82}
@@ -15756,7 +15710,7 @@ html[data-platform] body.cb-sky #cb64Home .cb67-summary .cb67-card{gap:9px}
 html[data-platform] body.cb-sky #cb64Home .cb67-summary .cb67-card .cb67-icon{margin:0 3px 0 0}
 html[data-platform] body.cb-sky #cb64Home .cb67-summary .cb67-card .cb67-icon i.cb-line-icon{color:inherit!important}
 html[data-platform] body.cb-sky #dock118 button:not(.v104-add-entry) i.cb-line-icon{height:20px;display:grid;place-items:center}
-html[data-platform=windows] body.cb-desk #dock118 button:not(.v104-add-entry) i.cb-line-icon{height:23px}
+html[data-platform] body.cb-desk #dock118 button:not(.v104-add-entry) i.cb-line-icon{height:23px}
 html[data-platform=android] body.cb-sky{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 html[data-platform=android] body.cb-sky #cb64Home .cb67-summary .cb67-card .cb67-icon{margin:0}
 html[data-platform=android] body.cb-sky #cb64Home .cb67-summary .cb67-card{gap:7px}
@@ -15782,10 +15736,10 @@ html[data-platform] body.cb-sky #cb64Home #v114StockAction .v114-stock-summary{b
 #cb64Home.masked119 #v114StockAction .v114-stock-summary{display:none!important}
 #print119 header button{margin-left:6px}
 @media(min-width:760px){
- html[data-platform=windows] body.cb-desk #cb64Home .v102-actions .homeTools118{position:absolute;top:0;right:128px;margin:0;gap:6px}
- html[data-platform=windows] body.cb-desk #cb64Home .v102-actions .homeTools118 button{min-height:35px;padding:5px 11px;margin:0 2px}
- html[data-platform=windows] body.cb-desk #cb64Home .v102-actions .v112-more>summary{width:117px;box-sizing:border-box}
- html[data-platform=windows] body.cb-desk #cb64Home .v102-actions>.cb64-title{margin-right:350px}
+ html[data-platform] body.cb-desk #cb64Home .v102-actions .homeTools118{position:absolute;top:0;right:128px;margin:0;gap:6px}
+ html[data-platform] body.cb-desk #cb64Home .v102-actions .homeTools118 button{min-height:35px;padding:5px 11px;margin:0 2px}
+ html[data-platform] body.cb-desk #cb64Home .v102-actions .v112-more>summary{width:117px;box-sizing:border-box}
+ html[data-platform] body.cb-desk #cb64Home .v102-actions>.cb64-title{margin-right:350px}
 }
 html[data-platform=android] body.cb-sky #cb64Home .cb67-summary .cb67-balance .cb67-copy strong{margin-top:2px}
 html[data-platform=android] body.cb-sky .brand-subtitle-italic{margin-left:5px}
@@ -15805,5 +15759,459 @@ html[data-platform=android] body.cb-sky #dock118 button:not(.v104-add-entry) spa
 
 
 </style>
+<!-- desktop-only:start -->
+<style id="compact120">
+/* Desktop and browser use a single screen layout. Android keeps the touch dock. */
+@media print {#rail120,#shade120{display:none!important}}
+@media screen {
+html[data-platform] body.desk120{
+ --slim120:68px;--full120:200px;--rail120:var(--slim120);--pad120:clamp(12px,1.35vw,24px);
+ --menu120:var(--s115-bg);--lift120:0 3px 10px #0c4d9909;
+}
+html[data-platform] body.cb-sky.desk120{--menu120:linear-gradient(180deg,#fbfdff 0%,#f3f9ff 100%)}
+html[data-platform] body.desk120.wide120{--rail120:var(--full120)}
+html[data-platform] body.desk120 .app-shell{
+ box-sizing:border-box;width:100%;padding-left:var(--rail120)!important
+}
+html[data-platform] body.desk120 .app-shell .main-workspace{
+ width:100%!important;max-width:1640px;box-sizing:border-box;margin:0 auto!important;
+ padding:0 var(--pad120) 16px!important;min-width:0
+}
+html[data-platform] body.cb-desk #rail120 {
+ position:fixed;left:0;top:0;right:auto;bottom:0;z-index:1025;box-sizing:border-box;
+ display:flex;flex-direction:column;align-items:stretch;width:var(--rail120);
+ border-right:1px solid var(--s115-edge);padding:12px 11px max(12px,env(safe-area-inset-bottom,0px));
+ overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;
+ background:var(--menu120);color:var(--s115-ink);box-shadow:3px 0 18px #174e900a;
+}
+#rail120[hidden],#shade120[hidden],#rail120 #dock118[hidden]{display:none!important}
+#shade120{position:fixed;z-index:1024;left:0;right:0;top:0;bottom:0;background:#051d3d55}
+#rail120 .brand120{display:flex;align-items:center;flex:none;min-height:51px;padding:0 3px 12px;border-bottom:1px solid var(--s115-edge)}
+html[data-platform] body.cb-desk #rail120 .side-wallet-logo{
+ display:block!important;box-sizing:border-box;width:36px;height:35px;border-radius:23%;margin:0;flex:none;
+ background:var(--cb-art) 49.235% 2.98% / 426.6667% 673.6842% no-repeat
+}
+#rail120 .brand120 div{margin-left:8px;font-size:14px;font-weight:760;line-height:1.21;letter-spacing:-.04em}
+#rail120 .brand120 b{color:var(--s115-accent)}
+#rail120 .brand120 small{display:block;font-size:10px;font-weight:650;color:var(--s115-muted);margin-top:3px;letter-spacing:.06em}
+#rail120 #menu120{
+ display:flex;align-items:center;justify-content:flex-start;box-sizing:border-box;flex:none;
+ min-height:40px;width:100%;margin:10px 0 6px;border:none;cursor:pointer;
+ padding:6px 12px;background:none;color:var(--s115-muted);border-radius:10px;font:inherit;font-size:12px;font-weight:680
+}
+#rail120 #menu120 span{margin-left:11px}
+#rail120 #menu120 svg:last-child{margin-left:auto}
+#rail120 #menu120:hover{background:var(--s115-tint);color:var(--s115-accent)}
+html[data-platform] body.cb-desk #rail120 #dock118.mobile-dock:not([hidden]){
+ display:flex!important;position:static!important;width:100%!important;min-height:min-content;height:auto!important;
+ flex:1 0 auto;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ margin:0!important;padding:0!important;box-shadow:none;background:transparent!important;border:0;gap:0
+}
+html[data-platform] body.cb-desk #rail120 #dock118.mobile-dock button{
+ box-sizing:border-box;display:flex!important;flex:none;flex-direction:row!important;align-items:center;
+ justify-content:flex-start;width:100%!important;min-width:0!important;max-width:none!important;
+ min-height:44px!important;height:auto!important;border-radius:10px!important;
+ padding:10px 12px!important;margin:0 0 5px!important;gap:0!important;text-align:left;
+ line-height:1.25!important;transform:none!important;font-family:inherit;box-shadow:none
+}
+html[data-platform] body.cb-desk #rail120 #dock118.mobile-dock button:not(.v104-add-entry){color:var(--s115-ink)!important}
+html[data-platform] body.cb-desk #rail120 #dock118 button i.cb-line-icon{
+ display:grid;place-items:center;flex:none;width:20px!important;height:21px!important;
+ color:var(--s115-accent)!important;border:0!important
+}
+#rail120 #dock118 i.cb-line-icon svg{height:19px;width:19px}
+html[data-platform] body.cb-desk #rail120 #dock118.mobile-dock button span:last-child{
+ margin:0 0 0 11px!important;font-size:13px!important;font-weight:620;letter-spacing:-.014em;line-height:1.22;
+ max-width:none;min-width:0;overflow-wrap:anywhere;white-space:normal!important;word-spacing:normal
+}
+html[data-platform] body.cb-desk #rail120 #dock118 button:not(.v104-add-entry):hover,
+html[data-platform] body.cb-desk #rail120 #dock118.mobile-dock button:not(.v104-add-entry).active{
+ color:var(--s115-accent)!important;background:var(--s115-tint)!important;box-shadow:none
+}
+html[data-platform] body.cb-desk #rail120 #dock118.mobile-dock button:not(.v104-add-entry).active{
+ box-shadow:inset 3px 0 var(--s115-accent)
+}
+html[data-platform] body.cb-desk #rail120 #dock118.mobile-dock button.v104-add-entry{
+ color:white!important;background:linear-gradient(125deg,#087be6,#0552ce)!important;
+ border:0!important;box-shadow:0 3px 9px #0757cb28;margin:4px 0 9px!important;cursor:pointer
+}
+html[data-platform] body.cb-desk #rail120 #dock118 button.v104-add-entry .v105-sign{font-size:16px!important;white-space:nowrap!important;flex:none;width:23px;text-align:center;letter-spacing:-1.5px}
+html[data-platform] body.cb-desk #rail120 #dock118 button.v104-add-entry:hover{filter:brightness(1.08)}
+html[data-platform] body.cb-desk #rail120 #dock118.mobile-dock #dockLogoutBtn{
+ margin:auto 0 0!important;color:#ba2946!important
+}
+html[data-platform] body.cb-ocean #rail120 #dock118.mobile-dock #dockLogoutBtn{color:#ff9ca5!important}
+html[data-platform] body.cb-desk #rail120 #dock118 #dockLogoutBtn i.cb-line-icon{color:inherit!important}
+#rail120 button:focus-visible{outline:2px solid var(--s115-accent);outline-offset:2px}
+body.desk120:not(.wide120) #rail120 .brand120 div,
+body.desk120:not(.wide120) #rail120 #menu120 span,
+body.desk120:not(.wide120) #rail120 #menu120 svg:last-child,
+body.desk120:not(.wide120) #rail120 #dock118 button span:last-child{display:none!important}
+body.desk120:not(.wide120) #rail120 .brand120,
+body.desk120:not(.wide120) #rail120 #menu120,
+html[data-platform] body.desk120:not(.wide120) #rail120 #dock118.mobile-dock button{
+ padding-left:0!important;padding-right:0!important;justify-content:center
+}
+@media(max-width:1049px){
+ html[data-platform] body.desk120 .app-shell{padding-left:var(--slim120)!important}
+ html[data-platform] body.desk120.wide120 #rail120{box-shadow:6px 0 24px #00235124}
+}
+@media(max-width:679px){
+ html[data-platform] body.desk120{--slim120:0px;--pad120:10px}
+ html[data-platform] body.desk120:not(.wide120) #rail120{
+  position:absolute;top:8px;left:9px;bottom:auto;width:42px;padding:0;background:var(--s115-bg);border:1px solid var(--s115-edge);border-radius:11px;
+  box-shadow:var(--lift120);overflow:visible
+ }
+ body.desk120:not(.wide120) #rail120 .brand120{display:none}
+ body.desk120:not(.wide120) #rail120 #menu120{margin:0;color:var(--s115-accent)}
+}
+@media(max-height:520px){
+ #rail120 .brand120{display:none}
+ #rail120 #menu120{margin:0 0 4px}
+ html[data-platform] body.cb-desk #rail120 #dock118.mobile-dock button{min-height:39px!important;padding-block:7px!important}
+}
+
+
+/* Reduce empty space around accounting data and leave the print documents alone. */
+html[data-platform] body.desk120 .app-shell .main-workspace .top-ribbon{
+ padding:9px 0!important;min-height:60px;gap:8px;margin:0!important;border-radius:0
+}
+html[data-platform] body.desk120 .top-ribbon .v102-home-head h1{font-size:clamp(20px,1.65vw,26px);line-height:1.22;margin:0}
+html[data-platform] body.desk120 .top-ribbon .v102-home-head{margin:0}
+html[data-platform] body.desk120 .top-ribbon .header-icon-btn,
+html[data-platform] body.desk120 .top-ribbon #monthFilter{height:36px!important;min-height:36px!important;border-radius:10px}
+html[data-platform] body.desk120 .top-ribbon .header-icon-btn{width:36px;margin-left:6px}
+html[data-platform] body.desk120 #cb64Home .cb67-summary{gap:10px;margin:0 0 5px}
+html[data-platform] body.desk120 #cb64Home .cb67-summary .cb67-card{min-height:82px;padding:12px 15px;border-radius:14px;gap:5px}
+html[data-platform] body.desk120 #cb64Home .cb67-summary .cb67-card .cb67-icon{width:39px;height:39px;font-size:19px;border-radius:12px;margin:0}
+html[data-platform] body.desk120 #cb64Home .cb67-summary .cb67-card .cb67-copy small{font-size:13px}
+html[data-platform] body.desk120 #cb64Home .cb67-summary .cb67-card .cb67-copy strong{font-size:clamp(19px,1.68vw,26px);margin-top:2px}
+html[data-platform] body.desk120 #cb64Home>[data-cb64-source=statementSyncStatus61]{margin:2px 0 7px;line-height:1.38}
+body.desk120 .s115-toolbar{margin:4px 0 10px;gap:9px}
+body.desk120 .s115-summary{padding:8px 0;border-radius:12px}
+body.desk120 .s115-stat{gap:2px}
+body.desk120 .s115-quick .s115-btn{padding:7px 10px;min-height:37px}
+html[data-platform] body.desk120 #cb64Home .v102-actions{margin-bottom:12px}
+html[data-platform] body.desk120 #cb64Home .v102-actions>.cb64-title{
+ font-size:17px;line-height:35px;margin-bottom:6px
+}
+html[data-platform] body.desk120 #cb64Home .v102-actions .cb64-grid,
+html[data-platform] body.desk120 #cb64UdhaarHome .cb64-grid{gap:8px}
+html[data-platform] body.desk120 #cb64Home .v102-actions .cb64-grid button.cb64-action,
+html[data-platform] body.desk120 #cb64UdhaarHome .cb64-grid button.cb64-action{
+ min-height:74px;border-radius:12px;gap:0;padding:7px 4px;line-height:1.18;font-size:clamp(12px,.94vw,13.5px);box-shadow:var(--lift120)
+}
+html[data-platform] body.desk120 #cb64Home .v102-actions .cb64-grid button.cb64-action i,
+html[data-platform] body.desk120 #cb64UdhaarHome .cb64-grid button.cb64-action i{
+ width:31px;height:31px;border-radius:10px;margin:0 0 5px;font-size:16px
+}
+html[data-platform] body.desk120 #cb64Home .v102-detail{gap:11px;min-width:0}
+html[data-platform] body.desk120 #cb64Home .v102-balances .cb67-secondary{gap:8px}
+html[data-platform] body.desk120 .app-shell .cb64-tile{padding:10px 12px;border-radius:12px}
+html[data-platform] body.desk120 .app-shell .cb64-tile strong{font-size:17px}
+html[data-platform] body.desk120 .app-shell .v102-insights{padding:12px 14px;border-radius:13px;margin:0}
+html[data-platform] body.desk120 .v102-insights .v102-insight-head{margin-bottom:8px}
+html[data-platform] body.desk120 .v102-insights .v103-controls{margin:6px 0 8px}
+html[data-platform] body.desk120 .v102-report-table td,html[data-platform] body.desk120 .v102-report-table th{padding:7px 5px}
+html[data-platform] body.desk120 .app-shell .ledger-body-pad{padding:10px 12px!important}
+html[data-platform] body.desk120 .app-shell .ledger-top-bar{padding:10px 12px!important;gap:6px}
+html[data-platform] body.desk120 .app-shell .ledger-table td,html[data-platform] body.desk120 .app-shell .ledger-table th{padding:7px 8px!important;font-size:13px;line-height:1.3}
+html[data-platform] body.desk120 .app-shell .main-workspace .footer-ribbon{margin-top:12px;padding:8px 0}
+html[data-platform] body.desk120 #bank118 .b8body,html[data-platform] body.desk120 #bank118 .b8lead,
+body.desk120 #bank118 .b8stack,body.desk120 #bank118 .b8totals{gap:10px}
+body.desk120 #bank118 .b8body{margin-top:10px}
+body.desk120 #bank118 .b8hero,body.desk120 #bank118 .b8panel{border-radius:15px;padding:12px 14px}
+body.desk120 #bank118 .b8actions{gap:6px}
+body.desk120 #bank118 .b8action{padding-block:3px;gap:5px}
+body.desk120 #bank118 .b8action i{height:35px;width:35px;border-radius:11px}
+body.desk120 #bank118 .b8hero>.b8row:first-child{padding-bottom:8px}
+body.desk120 #bank118 .b8hero>.b8row:not(:first-child){padding-top:8px}
+html[data-platform] body.desk120 #profilePageSection .cb78-tabs{margin:8px 0;gap:6px}
+html[data-platform] body.desk120 #profilePageSection .cb78-tabs button:not([hidden]){min-height:40px;padding:6px}
+html[data-platform] body.desk120 #profilePageSection .card.p-3,
+html[data-platform] body.desk120 #toolsPageSection .card.p-3,
+html[data-platform] body.desk120 #analyticsPageSection .card.p-3{padding:12px!important;margin-bottom:10px!important}
+@media(max-width:1179px){
+ html[data-platform] body.desk120 #cb64Home .v102-actions .cb64-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ html[data-platform] body.desk120 #cb64Home .cb67-summary .cb67-card{padding:10px}
+ html[data-platform] body.desk120 #cb64Home .cb67-summary .cb67-card .cb67-icon{display:none}
+ html[data-platform] body.desk120 #cb64Home .cb67-summary .cb67-card .cb67-copy{margin-left:2px}
+}
+@media(max-width:879px){
+ html[data-platform] body.desk120 #cb64Home .v102-actions .cb64-grid,html[data-platform] body.desk120 #cb64UdhaarHome .cb64-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html[data-platform] body.desk120 .top-ribbon .v102-online{margin-left:8px;font-size:11px}
+}
+@media(max-width:759px){
+ html[data-platform] body.desk120 #cb64Home .v102-actions .homeTools118{margin:2px 0 6px;justify-content:stretch}
+ html[data-platform] body.desk120 #cb64Home .v102-actions .homeTools118 button{flex:1}
+ html[data-platform] body.desk120 #cb64Home .cb67-summary .cb67-card{min-height:68px}
+ html[data-platform] body.desk120 #cb64Home .cb67-summary .cb67-card .cb67-copy strong{font-size:17px}
+ html[data-platform] body.desk120 #cb64Home .cb67-summary .cb67-card.cb67-balance .cb67-copy strong{font-size:21px}
+}
+@media(max-width:679px){
+ html[data-platform] body.desk120 .app-shell .main-workspace .top-ribbon{padding-top:9px!important}
+ html[data-platform] body.desk120 .app-shell .top-ribbon .v102-home-head{margin:0 0 0 51px;min-height:40px;display:flex;align-items:center}
+ html[data-platform] body.desk120 .app-shell .top-ribbon .v102-home-head h1{font-size:19px}
+ html[data-platform] body.desk120 #cb64Home .v102-actions .cb64-grid,html[data-platform] body.desk120 #cb64UdhaarHome .cb64-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ body.desk120 .s115-stat{padding:7px 9px}
+ body.desk120 .s115-summary{padding:0}
+}
+@media(max-width:360px){
+ html[data-platform] body.desk120 #cb64Home .v102-actions .cb64-grid,html[data-platform] body.desk120 #cb64UdhaarHome .cb64-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+}
+
+@media screen{
+html[data-platform] body.desk120 .main-workspace .v102-shortcuts.no-print{margin-top:6px;font-size:11.5px}
+body.desk120 #bankStage118{max-width:none;margin-top:0}
+body.desk120 #bank118 .b8title{margin:0 0 7px;min-height:0}
+body.desk120 #bank118 .b8title h2{display:none}
+body.desk120 #bank118 .b8status{margin-left:auto}
+body.desk120 #bank118 .b8status>button{margin-left:8px}
+body.desk120 #bank118 h3{margin:4px 0 8px;font-size:16px}
+body.desk120 #bank118 .b8stack .b8line{min-height:38px}
+html[data-platform] body.desk120 #statementSection>.btn.no-print,
+html[data-platform] body.desk120 #statementSection .filters120 button{
+ background:var(--s115-bg);color:var(--s115-accent);border:1px solid var(--s115-edge);border-radius:8px;
+ font:inherit;font-weight:620;font-size:12px;line-height:1.2;padding:6px 10px;cursor:pointer;min-height:33px;
+}
+body.desk120 #statementSection>.btn.no-print{margin:0 6px 6px 0!important}
+html[data-platform] body.desk120 #statementSection>.btn.no-print:hover,
+html[data-platform] body.desk120 #statementSection .filters120 button:hover{background:var(--s115-tint);border-color:var(--s115-accent)}
+body.desk120 #statementSection .filters120{
+ background:var(--s115-bg);color:var(--s115-ink);border-radius:12px;border:1px solid var(--s115-edge);
+ display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:8px 10px;box-shadow:var(--lift120);margin:0 0 6px
+}
+html[data-platform] body.desk120 #statementSection .filters120 .cb-desktop-filter,
+html[data-platform] body.desk120 #statementSection .filters120 .cb-desktop-filter-status{
+ margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+ align-items:center;padding:0!important;gap:6px!important;flex-wrap:wrap;max-width:100%;min-width:0
+}
+body.desk120 #statementSection .filters120 .cb-desktop-filter{flex:1 1 auto}
+body.desk120 #statementSection .filters120 .cb-desktop-filter-status{flex:1 1 auto;justify-content:flex-end}
+body.desk120 #statementSection .filters120 .cb-desktop-filter-status .v102-cat-status{margin:0 auto 0 0}
+body.desk120 #statementSection .filters120 .cb-desktop-filter label{
+ display:flex;align-items:center;flex-wrap:wrap;font-weight:630;font-size:12px;gap:5px;min-width:0
+}
+html[data-platform] body.desk120 #statementSection .filters120 select{
+ margin:0!important;min-height:33px!important;width:auto;max-width:100%;font-size:12.5px!important;padding:5px 22px 5px 8px!important;
+ border-radius:8px!important;border:1px solid var(--s115-edge)!important;background-color:var(--s115-bg)!important;color:var(--s115-ink)!important
+}
+body.desk120 #statementSection .filters120 .v102-cat-field{min-width:0;gap:5px}
+html[data-platform] body.desk120 #statementSection .filters120 #v89Category{max-width:158px;min-width:0}
+body.desk120 #statementSection .relocated120,body.desk120 #statementSection #v100Filtered[hidden],
+body.desk120 #statementSection #cbV39ClosingSnapshotBar[hidden]{display:none!important}
+html[data-platform] body.desk120 #statementSection #v100Filtered{
+ gap:4px 12px;padding:8px 10px;border-radius:10px;margin:0 0 6px;flex-wrap:wrap;font-size:13px
+}
+body.desk120 #statementSection #statementSyncStatus61{font-size:12px;line-height:1.4;color:var(--s115-muted);margin:2px 0 5px!important}
+body.desk120 #statementSection #cbV39ClosingSnapshotBar{margin:0 0 6px!important}
+body.desk120 #statementSection #cbV39ClosingSnapshotBar .card-body{font-size:13px;gap:6px!important;padding:6px 10px!important}
+body.desk120 #cbV39ClosingSnapshotBar .card-body>div{min-width:0;max-width:100%;flex-wrap:wrap;gap:6px!important}
+body.desk120 #cbV39ClosingSnapshotBar select{min-width:0!important;max-width:100%;min-height:30px}
+body.desk120 #statementSection .find120,body.desk120 #statementSection .periods120{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;
+ margin:0 0 7px!important;--bs-gutter-x:0;--bs-gutter-y:0
+}
+body.desk120 #statementSection .periods120{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.desk120 #statementSection .find120>div,body.desk120 #statementSection .periods120>div{
+ width:100%!important;min-width:0;max-width:none;flex:auto;margin:0!important;padding:0
+}
+body.desk120 #statementSection .find120 .v117-duplicate{display:none!important}
+html[data-platform] body.desk120 #statementSection .find120 .search-pill{
+ display:flex;align-items:center;min-height:38px;gap:7px;padding:4px 8px;border-radius:10px;font-size:13px
+}
+body.desk120 #statementSection .find120 .search-pill input{width:0;flex:1;padding:5px 4px;min-height:30px}
+body.desk120 #statementSection #quickTypeFilterGroup{display:flex}
+body.desk120 #statementSection #quickTypeFilterGroup .btn{font-size:12px;padding:5px 10px;min-height:30px;white-space:nowrap}
+body.desk120 #statementSection .find120 .filter-pill-btn,
+body.desk120 #statementSection .periods120 .range-pill-btn{
+ min-height:36px;padding:7px 12px!important;border-radius:9px;font-size:13px;line-height:1.2;width:100%
+}
+body.desk120 #statementSection .ledger-top-bar .btn{margin:1px 0 1px 4px;font-size:12.5px;padding:6px 11px;border-radius:9px}
+body.desk120 .ledger-card .ledger-table{width:100%;border-collapse:collapse}
+body.desk120 #statementSection .ledger-card .ledger-body-pad{padding:8px 10px!important}
+body.desk120 .ledger-card .ledger-top-bar{border-radius:12px 12px 0 0}
+body.desk120 #statementSection .ledger-top-bar .btn-light{background:#f6fbff;color:#0858ad}
+body.desk120 #statementSection .ledger-top-bar .btn-outline-light{background:transparent;color:white}
+body.desk120 .app-shell .ledger-card .table-responsive{max-width:100%;overflow-x:auto}
+@media(min-width:760px){
+ body.desk120 #statementSection .filters120 .cb-desktop-filter-status{font-size:13px}
+ body.desk120 #statementSection .filters120 .v102-cat-status{font-size:12px}
+ body.desk120 #cb64Home .v102-home-grid .v102-actions .v112-more[open] .cb64-grid{margin-top:8px}
+}
+@media(max-width:759px){
+ html[data-platform] body.desk120 #cb64Home .v102-home-grid .v102-actions{display:flex;flex-direction:column;align-items:stretch}
+ html[data-platform] body.desk120 #cb64Home .v102-actions>.cb64-title{order:-1;margin:0 112px 5px 0}
+ html[data-platform] body.desk120 #cb64Home .v102-actions .homeTools118{order:0;margin:0 0 6px}
+ html[data-platform] body.desk120 #cb64Home .v102-actions .v112-more>summary{font-size:12px;padding:0 10px;height:35px}
+ body.desk120 #statementSection .filters120{padding:8px}
+ body.desk120 #statementSection .filters120 .cb-desktop-filter-status{justify-content:flex-start}
+ body.desk120 #statementSection .filters120 .cb-desktop-filter label{flex:1 1 148px}
+ body.desk120 #statementSection .find120,body.desk120 #statementSection .periods120{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.desk120 #statementSection .find120>div:first-child{grid-column:1/-1}
+ body.desk120 #statementSection .find120 .v117-date-button{grid-column:1/-1}
+ body.desk120 #statementSection .find120 .search-pill{flex-wrap:wrap}
+ body.desk120 #statementSection .find120 .search-pill input{width:calc(100% - 42px)!important;flex:1 1 calc(100% - 42px)!important}
+ body.desk120 #statementSection #quickTypeFilterGroup{width:100%;margin:0!important}
+ body.desk120 #statementSection #quickTypeFilterGroup button{flex:1}
+ body.desk120 #statementSection #cbV39ClosingSnapshotBar .card-body{font-size:12px}
+ body.desk120 #statementSection .filters120 .cb-desktop-filter-status .v102-cat-status{width:100%}
+ body.desk120 #statementSection .filters120 .cb-desktop-filter-status button{flex:1 1 auto}
+}
+@media(max-width:679px){
+ html[data-platform] body.desk120 #cb64Home .v102-actions>.cb64-title{font-size:16px}
+ body.desk120 #bank118 .b8status{margin-left:0}
+}
+@media(max-width:420px){
+ body.desk120 #statementSection .filters120 .cb-desktop-filter label{flex:1 1 100%}
+}
+}
+
+@media screen{
+html[data-platform] body.desk120 #cb64UdhaarHome .cb64-grid:first-of-type{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-platform] body.desk120 #cb64UdhaarHome .cb64-title{margin:12px 0 7px;font-size:17px}
+html[data-platform] body.desk120 #cb64UdhaarHome .cb64-title:first-child{margin-top:0}
+body.desk120 #profilePageSection .cb78-hero{margin:0 0 10px!important;padding:13px 16px!important}
+body.desk120 #profilePageSection .cb78-hero>.d-flex{gap:12px!important;align-items:center}
+body.desk120 #profilePageSection .cb78-hero .flex-grow-1{flex:1;min-width:0;overflow-wrap:anywhere;margin:0 5px;font-size:13px;line-height:1.4}
+body.desk120 #profilePageSection .cb78-hero #cb77Name{font-size:17px;margin:0 0 2px!important}
+body.desk120 #profilePageSection .cb78-hero #cb77Initial{display:grid;place-items:center;border-radius:50%;flex:none;width:46px!important;height:46px!important}
+body.desk120 #profilePageSection .cb78-hero .badge{padding:4px 7px;font-size:11px;border-radius:8px}
+html[data-platform] body.desk120 #profilePageSection .cb78-tabs{margin:8px 0 10px!important}
+body.desk120 #profilePageSection .card h6{font-size:15px;margin:2px 0 9px!important}
+body.desk120 #profilePageSection .card .form-label{font-size:13px;line-height:1.3;margin-bottom:4px}
+body.desk120 #profilePageSection .card input.form-control{min-height:35px;padding:6px 10px;font-size:14px;border:1px solid var(--s115-edge);border-radius:8px}
+body.desk120 #statementSection .search-pill #quickTypeFilterGroup button{border:1px solid var(--s115-edge);border-radius:6px;cursor:pointer}
+body.desk120 #statementSection .search-pill #quickTypeFilterGroup button:not(.active){background:var(--s115-bg);color:var(--s115-ink)}
+body.desk120 #statementSection .search-pill #quickTypeFilterGroup button.active{background:#0c61ce;color:white}
+body.desk120 #statementSection .search-pill #quickTypeFilterGroup button.active[data-qtype=CREDIT]{background:#057353}
+body.desk120 #statementSection .search-pill #quickTypeFilterGroup button.active[data-qtype=DEBIT]{background:#b62040}
+body.desk120 #statementSection .search-pill #quickTypeFilterGroup button:hover{border-color:var(--s115-accent)}
+body.desk120 #statementSection .search-pill .btn-group{margin-left:auto!important}
+body.desk120 #cbV39ClosingSnapshotBar .card-body>div:first-child>span{margin-right:4px}
+html[data-platform] body.cb-desk.cb-ocean .app-shell .form-select{
+ background-repeat:no-repeat!important;background-position:right .55rem center!important;background-size:14px 11px!important
+}
+html[data-platform] body.desk120 .app-shell .v102-insights .form-select{padding-right:26px}
+body.desk120 #cb64Home .cb67-card .cb67-copy{min-width:0}
+html[data-platform] body.desk120:not(.cb-sky) #cb64Home .cb67-card .cb67-copy{margin-left:7px}
+body.desk120 #rail120 #dock118 #navBank118 span{max-width:none!important;word-spacing:normal!important}
+body.desk120 #statementSection .ledger-card{margin-bottom:8px}
+@media(min-width:760px){
+ body.desk120 #profilePageSection [data-cb78-panel=account] .card>.row.g-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 8px!important;gap:8px 12px}
+ body.desk120 #profilePageSection [data-cb78-panel=account] .card>.row.g-2>div{width:100%;min-width:0;margin:0;padding:0}
+ body.desk120 #profilePageSection [data-cb78-panel=account] .card>.row.g-2>.col-12{grid-column:1/-1}
+}
+@media(max-width:679px){
+ body.desk120 #profilePageSection .cb78-hero>.d-flex{flex-wrap:wrap;gap:6px!important}
+ html[data-platform] body.desk120 .top-ribbon .v102-online{margin:0 0 0 6px;font-size:10px}
+ html[data-platform] body.desk120 .v102-shortcuts.no-print{display:none}
+}
+@supports not (aspect-ratio:1/1){
+ body.desk120 #statementSection .filters120 .cb-desktop-filter>*,body.desk120 #statementSection .filters120 .cb-desktop-filter-status>*{margin:2px 5px 2px 0!important}
+ body.desk120 #statementSection .filters120 select,body.desk120 #statementSection .filters120 .v102-cat-field{margin-left:4px!important}
+}
+}
+</style>
+<script id="desktop120">
+(function () {
+  'use strict';
+  const body=document.body;
+  if(!body.classList.contains('cb-desk') || document.getElementById('rail120')) return;
+  const nav=document.getElementById('dock118'), shell=document.querySelector('.app-shell');
+  if(!nav || !shell) return;
+  const rail=document.createElement('aside');
+  rail.id='rail120';rail.className='no-print';
+  rail.innerHTML='<div class="brand120"><span class="side-wallet-logo" aria-hidden="true"></span><div>My Cashbook <b>Pro</b><small>V120</small></div></div>'+
+    '<button type="button" id="menu120" aria-controls="dock118"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg><span>Main menu</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
+  const toggle=rail.querySelector('#menu120');
+
+  // Organise the existing statement controls. Leave all data and handlers on their nodes.
+  const statement=document.getElementById('statementSection');
+  if(statement){
+    const search=statement.querySelector('#searchInput')?.closest('.row');
+    const periods=statement.querySelector('#btnRangeMonth')?.closest('.row');
+    if(search)search.classList.add('find120');
+    if(periods)periods.classList.add('periods120');
+    const filter=statement.querySelector('.cb-desktop-filter');
+    const status=statement.querySelector('.cb-desktop-filter-status');
+    const sort=statement.querySelector('#cbStripSortSelect');
+    const strip=statement.querySelector('#cbScreenshot100Strip');
+    if(filter&&status&&filter.parentElement===statement&&status.parentElement===statement){
+      const group=document.createElement('div');
+      group.className='filters120 no-print';
+      filter.before(group);group.append(filter,status);
+      if(sort&&strip&&strip.contains(sort)){
+        sort.setAttribute('aria-label','Statement sort order');
+        sort.classList.add('sort120');status.append(sort);
+        strip.classList.add('relocated120');
+      }
+    }
+  }
+  const shade=document.createElement('div');
+  shade.id='shade120';shade.className='no-print';shade.hidden=true;
+  // Move the same seven controls. Keep the chooser, auth checks and view listeners.
+  const add=nav.querySelector('.v104-add-entry span:last-child');
+  if(add) add.textContent='Add Entry';
+  for(const button of nav.children){
+    const label=button.textContent.trim();
+    if(!button.title)button.title=label;
+    if(!button.getAttribute('aria-label'))button.setAttribute('aria-label',label);
+  }
+  shell.before(shade,rail);
+  rail.append(nav);
+  const narrow=window.matchMedia('(max-width: 1049px)');
+  const phone=window.matchMedia('(max-width: 679px)');
+  let wideOpen=true, drawer=false;
+  function layout(){
+    const open=narrow.matches?drawer:wideOpen;
+    body.classList.toggle('wide120',open);
+    body.classList.add('desk120');
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.title=open?'Collapse main menu':'Expand main menu';
+    toggle.setAttribute('aria-label',toggle.title);
+    shade.hidden=!(narrow.matches&&open);
+    nav.hidden=phone.matches&&!open;
+    if(!open)rail.scrollTop=0;
+  }
+  function close(returnFocus){
+    if(!drawer)return;
+    drawer=false;layout();
+    if(returnFocus)toggle.focus({preventScroll:true});
+  }
+  toggle.addEventListener('click',()=>{
+    if(narrow.matches)drawer=!drawer;
+    else wideOpen=!wideOpen;
+    layout();
+  });
+  shade.addEventListener('click',()=>close(true));
+  nav.addEventListener('click',e=>{
+    if(e.target.closest('button'))close(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&drawer){e.preventDefault();close(true);}
+  });
+  document.addEventListener('focusin',e=>{
+    if(drawer&&!rail.contains(e.target))close(false);
+  });
+  function resize(){drawer=false;layout();}
+  for(const breakpoint of [narrow,phone]){
+    if(breakpoint.addEventListener)breakpoint.addEventListener('change',resize);
+    else breakpoint.addListener(resize);
+  }
+  const blockers=['cbLoginGateOverlay','pinLockOverlay'].map(id=>document.getElementById(id)).filter(Boolean);
+  function security(){
+    const locked=blockers.some(el=>!el.hidden&&getComputedStyle(el).display!=='none');
+    if(locked)close(false);
+    rail.hidden=locked;
+  }
+  const observer=new MutationObserver(security);
+  for(const el of blockers)observer.observe(el,{attributes:true,attributeFilter:['style','class','hidden']});
+  observer.observe(body,{attributes:true,attributeFilter:['class']});
+  layout();security();
+})();
+</script>
+<!-- desktop-only:end -->
 </body>
 </html>

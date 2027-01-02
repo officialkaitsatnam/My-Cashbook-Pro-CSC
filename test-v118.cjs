@@ -134,8 +134,10 @@ t('account statement uses valid links once and drops edited, missing or ambiguou
  for(let i=0;i<12;i++)acc.getRange(i+5,1).setValue(JSON.stringify({id:'M111-'+crypto.randomUUID(),type:'adjustment',date,account:account.id,paise:i%2?100:-100,note:'Correction'}));
  r=mini();assert.equal(r.items.length,10);assert.equal(r.count,13);assert.equal(r.balance,9023);
 });
-t('alert-only pages avoid recomputing balances and version is current',()=>{
- assert.equal(c.v113Security_({op:'status'}).version,require('./package.json').version);
+t('alert-only pages preserve the deployed API contract and avoid recomputing balances',()=>{
+ const status=c.v113Security_({op:'status'});
+ assert.equal(status.version,require('./package.json').cashbook.apiVersion);
+ assert.equal(status.revocation,true);
  const check=c.v112AccountData_;
  try{
    c.v112AccountData_=()=>{throw Error('Unexpected account register read');};

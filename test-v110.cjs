@@ -31,11 +31,11 @@ t('Only read-only bank list has shorter lock wait; mutations retain full origina
  for(const action of ['v107List','v107Review','v107GmailIngest','v107Key'])assert.throws(()=>c.v107Bank_({},action),/busy/);
  assert.deepEqual(waits,[6000,20000,20000,20000]);
 });
-t('No new sensitive Android permissions, package identity and all release versions match',()=>{
- assert.equal(require('./package.json').version,'119.0.0');
- assert.equal(require('./manifest.json').version,'119.0.0');
+t('No new sensitive Android permissions, package identity and web/Windows versions match with Android held at V119',()=>{
+ assert.equal(require('./package.json').version,'120.0.0');
+ assert.equal(require('./manifest.json').version,'120.0.0');
  assert.equal(require('./capacitor.config.json').appId,'com.mycashbook.pro');
- assert.equal(require('./desktop/src-tauri/tauri.conf.json').version,'119.0.0');
+ assert.equal(require('./desktop/src-tauri/tauri.conf.json').version,'120.0.0');
  assert.equal(require('./desktop/src-tauri/tauri.conf.json').identifier,'com.mycashbookpro.csc.desktop');
  assert.match(fs.readFileSync('.github/workflows/build-test-apk.yml','utf8'),/versionCode 120/);
  assert.doesNotMatch(fs.readFileSync('native/BankSms.java','utf8'),/READ_SMS|RECEIVE_SMS|PluginMethod/);

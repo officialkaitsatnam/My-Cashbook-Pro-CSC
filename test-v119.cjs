@@ -114,10 +114,10 @@ test('balance action is account scoped and hides Home values without changing le
  for(const sel of ['.cb64-value','.s115-in','.s115-out','.s115-due','.v102-money','.v103-recent-money','#v114StockAction'])assert.ok(html.includes('#cb64Home.masked119 '+sel));
  assert.ok(html.includes("get('hideAmounts119',false)"));
 });
-test('Windows rail only, native defaults to sky, night remains optional',()=>{
- assert.match(html,/html\[data-platform=windows\] body\.cb-desk #dock118\.mobile-dock\{\s*top:0!important;left:auto!important;right:0!important;/);
- assert.match(html,/grid-template-rows:repeat\(7,minmax\(65px,1fr\)\)/);
- assert.match(html,/dataset\.platform==='web'\?'ocean':'sky'/);
+test('Web and desktop share the left menu, Android still uses its dock and night remains optional',()=>{
+ assert.match(html,/body\.cb-desk #rail120\s*\{[^}]*left:0/);
+ assert.ok(!html.includes('--rail119'));
+ assert.match(html,/const default119='sky';/);
  assert.match(html,/Switch to night mode/);assert.ok(html.includes('Sky blue'));
 });
 console.log(count+' V119 checks passed on isolated fixtures.');

@@ -140,12 +140,14 @@ test('Offline QR draws a scannable-size square with quiet margins, no remote QR 
  assert.throws(()=>c.window.v117QrCanvas('https://example.invalid'));
  assert(!/api\.qrserver\.com|quickchart\.io\/qr|chart\.googleapis\.com\/chart/.test(h));
 });
-test('Version and distribution agree on release, web and desktop',()=>{
+test('Every workflow name and package agrees with its target version',()=>{
  const manifest=require('./package.json');
  assert.equal(manifest.version,require('./desktop/src-tauri/tauri.conf.json').version);
  for(const path of ['build-windows','build-test-apk','build-signed-apk']){
   const y=fs.readFileSync('.github/workflows/'+path+'.yml','utf8');
-  assert(y.includes('V'+manifest.version.split('.')[0]+'-'));assert(y.includes('npm test'));
+  const target=path==='build-windows'?manifest.version:manifest.cashbook.androidVersion;
+  assert(y.includes('V'+target.split('.')[0]+'-'));assert(y.includes('npm test'));
+  if(path!=='build-windows')assert(y.split(String.fromCharCode(92)).join('').includes('versionName "'+target+'"'));
  }
  assert(h.includes('V'+manifest.version));
 });
