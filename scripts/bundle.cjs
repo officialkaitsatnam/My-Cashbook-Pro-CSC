@@ -4,12 +4,24 @@ const path=require('node:path');
 const root=path.join(__dirname,'..');
 module.exports=function bundle(dist,platform){
  const modules=path.join(root,'node_modules');
+ const android=platform==='android';
+ const {version:release,cashbook:{androidVersion}}=require('../package.json');
  fs.rmSync(dist,{recursive:true,force:true});
  fs.mkdirSync(dist,{recursive:true});
  for(const file of ['manifest.json','icon-192.png','icon-512.png','stamp.png']){
-   fs.copyFileSync(path.join(root,file),path.join(dist,file));
+   if(android && file==='manifest.json'){
+     const m=JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
+     m.version=androidVersion;m.version_name='v'+androidVersion;
+     fs.writeFileSync(path.join(dist,file),JSON.stringify(m,null,2)+'\n');
+   }else fs.copyFileSync(path.join(root,file),path.join(dist,file));
  }
  let html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace('data-platform="web"','data-platform="'+platform+'"');
+ // Package the existing Android UI without the desktop sidebar or its handlers.
+ if(android){
+   html=html.replace(/<!-- desktop-only:start -->[\s\S]*?<!-- desktop-only:end -->\r?\n/g,'')
+            .replaceAll('V'+release,'V'+androidVersion)
+            .replace(' • V'+release.split('.')[0]+"'",' • V'+androidVersion.split('.')[0]+"'");
+ }
  const libs=[
   ['bootstrap/dist/css/bootstrap.min.css','bootstrap.min.css','https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css'],
   ['bootstrap/dist/js/bootstrap.bundle.min.js','bootstrap.bundle.min.js','https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js'],
