@@ -741,8 +741,16 @@ function saveTransaction_(payload, heldLock, checkout) {
         var idx=prior.findIndex(function(r){return String(r[8]).toLowerCase()===requestId.toLowerCase();});
         found=idx<0?0:idx+headerRow+1;
       }else found=cb80Find_(sh,headerRow+1,9,requestId);
+      // V118 posts use the immutable ID in their descriptions. A retry must
+      // compare against the original saved label even after JSK numbering.
+      if(/^CB80-R93-[a-f0-9-]{36}$/i.test(requestId)&&desc==='Receipt '+requestId.slice(5)){
+        var publicNo=v119Lookup_(ss)[requestId.slice(5)];
+        if(publicNo)desc='Receipt '+v119BillLabel_(publicNo);
+      }
       if (found) {
         var old=sh.getRange(found,2,1,7).getValues()[0];
+        if(/^CB80-R93-[a-f0-9-]{36}$/i.test(requestId)&&old[1]==='Receipt '+requestId.slice(5)&&
+           String(payload.description||'').trim()===old[1])desc=old[1];
         var oldDate=old[0] instanceof Date ? Utilities.formatDate(old[0],tz,"yyyy-MM-dd") : String(old[0]).slice(0,10);
         if(oldDate!==rawDateStr || String(old[1])!==desc || Number(old[2]||0)!==cr || Number(old[3]||0)!==dr || String(old[5])!==cat) throw Error("Sync ID conflict. Refresh and review the existing entry before retrying.");
         if(fast){
@@ -1858,15 +1866,24 @@ function v93AdminSet_(p){
 }
 function v93Sync_(p){
  var lock=LockService.getScriptLock();lock.waitLock(10000);try{
- var ss=SpreadsheetApp.openById(cb83Account_.book),sh=ss.getSheetByName('Receipt_Cloud_V93');if(!sh){sh=ss.insertSheet('Receipt_Cloud_V93');sh.appendRow(['Receipt ID','JSON']);sh.hideSheet();}
+ var ss=getTargetSpreadsheet_(),sh=ss.getSheetByName('Receipt_Cloud_V93');
+ if(!sh){sh=ss.insertSheet('Receipt_Cloud_V93');sh.getRange(1,1,1,2).setValues([['Receipt ID','JSON']]);sh.hideSheet();}
+ if(sh.getRange(1,1).getValue()!=='Receipt ID')throw Error('Check cloud receipt sheet');
+ v119LegacyMax_(p.legacy119);
  var props=PropertiesService.getScriptProperties(),key='V93_CAT_'+cb83Account_.id;
  var cats=JSON.parse(props.getProperty(key)||'[]');
  if(p.categories!==undefined){if(!Array.isArray(p.categories)||p.categories.length>100||p.categories.some(function(x){return typeof x!=='string'||x.length>80;}))throw Error('Invalid categories');cats=Array.from(new Set(cats.concat(p.categories)));if(cats.length>100||JSON.stringify(cats).length>3000)throw Error('Category limit');props.setProperty(key,JSON.stringify(cats));}
  var rows=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,2).getValues():[],seen={};rows.forEach(function(r){seen[r[0]]=r[1];});
  var incoming=p.receipts||[];if(!Array.isArray(incoming)||incoming.length>50)throw Error('Invalid receipt batch');
  var add=[];incoming.forEach(function(r){if(!r||!/^R93-[a-f0-9-]{36}$/i.test(r.bill)||!r.fields||!Number.isFinite(Date.parse(r.date)))throw Error('Invalid receipt');var j=JSON.stringify(r);if(j.length>20000)throw Error('Receipt too large');if(seen[r.bill]&&seen[r.bill]!==j)throw Error('Receipt conflict');if(!seen[r.bill]){seen[r.bill]=j;add.push([r.bill,j]);}});
- if(add.length)sh.getRange(sh.getLastRow()+1,1,add.length,2).setValues(add);
- return {ok:true,categories:cats,receipts:Object.keys(seen).map(function(k){return JSON.parse(seen[k]);})};
+ if(add.length){
+    var start=sh.getLastRow()+1;
+    v115Capacity_(sh,start+add.length-1);
+    sh.getRange(start,1,add.length,2).setValues(add);
+ }
+ var ids=Object.keys(seen),refs=v119RefsLocked_(ss,ids,p.legacy119);
+ if(p.only119===true&&incoming.length===1)return {ok:true,bill:incoming[0].bill,sequence:refs[incoming[0].bill]};
+ return {ok:true,refs119:refs,categories:cats,receipts:ids.map(function(k){return JSON.parse(seen[k]);})};
  }finally{lock.releaseLock();}
 }
 
@@ -1890,19 +1907,83 @@ function v96Business_(p){
  }finally{lock.releaseLock();}
 }
 
-// Account-scoped sequential display references; UUID remains the immutable receipt key.
+// Receipt numbers are issued under the same script lock as checkout and receipt sync.
+// Columns A/B stay compatible with V97. C stores the printed JSK number and never
+// moves when another device syncs an older bill. No changes to receipt JSON or IDs.
+function v119BillLabel_(n){return 'JSK-'+String(n).padStart(4,'0');}
+function v119LegacyMax_(x){
+  if(x==null)return 0;
+  if(!Number.isSafeInteger(x)||x<0||x>99999999)throw Error('Check legacy receipt numbers.');
+  return x;
+}
+function v119RefsLocked_(ss,ids,legacy){
+  var floor=v119LegacyMax_(legacy);
+  var sh=ss.getSheetByName('Receipt_References_V97');
+  var valid=function(k){return /^R93-[a-f0-9-]{36}$/i.test(k);};
+  var list=ids.filter(valid);
+  // A device with only pre-cloud JSK slips can sync before the first new receipt.
+  // Remember its highest used number even when it sends no new receipt IDs.
+  var prop=PropertiesService.getScriptProperties(),key119='JSK119_FLOOR_'+cb83Account_.book;
+  var previous=v119LegacyMax_(Number(prop.getProperty(key119)||0));
+  if(!sh&&!list.length){
+    if(floor>previous)prop.setProperty(key119,String(floor));
+    return {};
+  }
+  floor=Math.max(previous,floor);
+  if(!sh){sh=ss.insertSheet('Receipt_References_V97');sh.hideSheet();}
+  var n=sh.getLastRow();
+  var data=n?sh.getRange(1,1,n,3).getValues():[];
+  if(n&&(data[0][0]!=='Receipt ID'||data[0][1]!=='Sequence'||(data[0][2]&&data[0][2]!=='JSK No')))
+    throw Error('Check receipt reference sheet headers.');
+  var seq=Object.create(null),out=Object.create(null),used=new Set(),high=0,last=floor,extra=[];
+  for(var i=1;i<n;i++){
+    var id=String(data[i][0]),original=Number(data[i][1]),number=Number(data[i][2]);
+    if(!valid(id)||seq[id]||!Number.isSafeInteger(original)||original<=0)throw Error('Invalid receipt reference. Check backup.');
+    seq[id]=original;high=Math.max(high,original);
+    if(data[i][2]!==''&&data[i][2]!=null){
+      if(!Number.isSafeInteger(number)||number<=0||used.has(number))throw Error('Duplicate or invalid JSK number.');
+      if(number<=floor)throw Error('Check old JSK receipts for overlapping numbers before continuing.');
+      out[id]=number;used.add(number);last=Math.max(last,number);
+    }
+  }
+  if(floor>previous)prop.setProperty(key119,String(floor));
+  // Preserve available V97 sequence numbers. Legacy JSK numbers take priority.
+  var fill=false;
+  for(var k=1;k<n;k++){
+    var prior=data[k][0],v=seq[prior];
+    if(!out[prior]&&v>floor&&!used.has(v)){out[prior]=v;last=Math.max(last,v);used.add(v);fill=true;}
+  }
+  for(var j=1;j<n;j++){
+    var key=data[j][0];
+    if(!out[key]){out[key]=++last;fill=true;}
+  }
+  list.forEach(function(key){
+    if(!out[key]){out[key]=++last;extra.push([key,++high,last]);}
+  });
+  if(!n){sh.getRange(1,1,1,3).setValues([['Receipt ID','Sequence','JSK No']]);n=1;}
+  else if(!data[0][2]||fill){
+    sh.getRange(1,3,n,1).setValues([['JSK No']].concat(data.slice(1).map(function(r){return [out[r[0]]];})));
+  }
+  if(extra.length){
+    v115Capacity_(sh,n+extra.length);
+    sh.getRange(n+1,1,extra.length,3).setValues(extra);
+  }
+  if(fill||extra.length)SpreadsheetApp.flush();
+  return out;
+}
+function v119Lookup_(ss){
+  var sh=ss.getSheetByName('Receipt_References_V97'),refs=Object.create(null);
+  if(sh&&sh.getLastRow()>1&&sh.getRange(1,3).getValue()==='JSK No')
+    sh.getRange(2,1,sh.getLastRow()-1,3).getValues().forEach(function(r){if(Number.isSafeInteger(r[2])&&r[2]>0)refs[r[0]]=r[2];});
+  return refs;
+}
 function v97ReceiptTools_(p){
- var ss=getTargetSpreadsheet_(), lock=LockService.getScriptLock();lock.waitLock(10000);
- try{
- var source=ss.getSheetByName('Receipt_Cloud_V93');
- var records=source&&source.getLastRow()>1?source.getRange(2,1,source.getLastRow()-1,2).getValues():[];
- var sh=ss.getSheetByName('Receipt_References_V97');if(!sh){sh=ss.insertSheet('Receipt_References_V97');sh.appendRow(['Receipt ID','Sequence']);sh.hideSheet();}
- var rows=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,2).getValues():[], map={},max=0;
- rows.forEach(function(r){map[r[0]]=r[1];max=Math.max(max,Number(r[1])||0);});
- var add=[];records.forEach(function(r){if(/^R93-[a-f0-9-]{36}$/i.test(r[0])&&!map[r[0]]){map[r[0]]=++max;add.push([r[0],max]);}});
- if(add.length)sh.getRange(sh.getLastRow()+1,1,add.length,2).setValues(add);
- return {ok:true,refs:map};
- }finally{lock.releaseLock();}
+  var ss=getTargetSpreadsheet_(), lock=LockService.getScriptLock();lock.waitLock(10000);
+  try{
+    var source=ss.getSheetByName('Receipt_Cloud_V93');
+    var ids=source&&source.getLastRow()>1?source.getRange(2,1,source.getLastRow()-1,1).getValues().map(function(r){return r[0];}):[];
+    return {ok:true,refs:v119RefsLocked_(ss,ids,p.legacy119)};
+  }finally{lock.releaseLock();}
 }
 
 function v99AdminOverview_(){
@@ -2524,7 +2605,7 @@ function v113EpochKey_(id){return 'V113_SESSION_EPOCH_'+id;}
 function v113Epoch_(id){return PropertiesService.getScriptProperties().getProperty(v113EpochKey_(id))||'';}
 function v113Security_(p){
   if(!cb83Account_)throw Error('Authentication required');
-  if(p.op==='status')return {ok:true,version:'118.0.0',revocation:true};
+  if(p.op==='status')return {ok:true,version:'119.0.0',revocation:true};
   if(p.op!=='revokeOthers')throw Error('Unknown security action');
   var lock=LockService.getScriptLock();lock.waitLock(10000);
   try{
@@ -2728,7 +2809,15 @@ function v115Checkout_(ss,p,lock){
   var old=j.rows.findIndex(function(e){return e.id===id;}),record=j.rows[old];
   if(record&&record.signature!==signature)throw Error('This request already has different details. Open Pending checkouts.');
   var receipt={bill:bill,date:new Date(record?record.at:at).toISOString(),fields:b.fields,checkout:{cash:b.cash,upi:b.upi,due:b.due}};
-  function result(){return {ok:true,receipt:receipt,customer:record.customer||'',date:b.date};}
+  var sequence,legacy=v119LegacyMax_(p.legacy119);
+  function result(){
+    if(!sequence){
+      var list=ss.getSheetByName('Receipt_Cloud_V93');
+      var ids=list&&list.getLastRow()>1?list.getRange(2,1,list.getLastRow()-1,1).getValues().map(function(a){return a[0];}):[];
+      sequence=v119RefsLocked_(ss,ids.concat(bill),legacy)[bill];
+    }
+    return {ok:true,receipt:receipt,sequence:sequence,customer:record.customer||'',date:b.date};
+  }
   if(record&&record.status==='done')return result();
   if(!record&&b.date!==v113Today_())throw Error('Use today’s date for a new checkout. Check the phone clock.');
   if(v112LaterMonth_(ss,month))throw Error('Later ledger already exists. Check opening balances before posting.');
@@ -2736,7 +2825,8 @@ function v115Checkout_(ss,p,lock){
   var book=v112LedgerRows_(ss,month),f=b.fields,who=f.cbV55RecCust,label='R-'+b.uuid.replace(/-/g,'').slice(0,12).toUpperCase();
   var cloud=ss.getSheetByName('Receipt_Cloud_V93'),json=JSON.stringify(receipt);
   if(cloud&&cloud.getRange(1,1).getValue()!=='Receipt ID')throw Error('Check cloud receipt sheet before checkout');
-  var previous=cloud&&cloud.getLastRow()>1?cloud.getRange(2,1,cloud.getLastRow()-1,2).getValues().filter(function(r){return r[0]===bill;}):[];
+  var cloudRows=cloud&&cloud.getLastRow()>1?cloud.getRange(2,1,cloud.getLastRow()-1,2).getValues():[];
+  var previous=cloudRows.filter(function(r){return r[0]===bill;});
   if(!previous.length&&cloud&&cloud.getLastRow()>=10001)throw Error('Receipt history limit. Export and review before saving.');
   if(previous.length&&(!record||previous.length!==1||previous[0][1]!==json))throw Error('Receipt already exists with other details');
   var desk=b.customer?v113Rows_(ss):[],s=v113State_(desk),client=b.customer==='new'?'D113-'+b.uuid:b.customer,person=s.customers[client];
@@ -2756,9 +2846,12 @@ function v115Checkout_(ss,p,lock){
     });
     if(f.cbV63Utr&&j.rows.some(function(x){return x.utr&&x.utr.toLowerCase()===f.cbV63Utr.toLowerCase();}))throw Error('This UTR already belongs to a checkout. Check history.');
     if((same||collision)&&p.confirmDistinct!==true)return {ok:false,code:'POSSIBLE_DUPLICATE',error:'A similar bill or credit exists today. Check Main Statement before confirming a separate payment.'};
-    record={id:id,type:'checkout',signature:signature,party:who,total:b.total,date:b.date,utr:f.cbV63Utr,at:at,status:'pending',customer:client};
+    record={id:id,type:'checkout',jsk119:true,signature:signature,party:who,total:b.total,date:b.date,utr:f.cbV63Utr,at:at,status:'pending',customer:client};
     v114Append_(ss,j,record);old=j.rows.length;
   }
+  // Pending checkouts from older builds must retry with the exact original description.
+  sequence=v119RefsLocked_(ss,cloudRows.map(function(a){return a[0];}).concat(bill),legacy)[bill];
+  if(record.jsk119)label=v119BillLabel_(sequence);
   // Each step can be repeated after a timeout, using the same immutable bill.
   function credit(mode,value){
     if(!value)return;
@@ -2833,7 +2926,7 @@ function v115Service_(p){
       if(p.op==='check')return {ok:true,status:a?a.status:'missing'};
       if(!a)throw Error('No checkout found. Retry the original request.');
       var b=JSON.parse(a.signature),f=b.fields;
-      p={uuid:b.uuid,party:f.cbV55RecCust,mobile:f.cbV63Mobile,address:f.v92Address,txn:f.cbV63Txn,utr:f.cbV63Utr,
+      p={legacy119:p.legacy119,uuid:b.uuid,party:f.cbV55RecCust,mobile:f.cbV63Mobile,address:f.v92Address,txn:f.cbV63Txn,utr:f.cbV63Utr,
         lines:JSON.parse(f.v87Lines),cash:b.cash,upi:b.upi,due:b.due,discount:Math.round(Number(f.cb70Discount)*100),date:b.date,customer:b.customer};
     }
     return v115Checkout_(ss,p,lock);
@@ -2850,9 +2943,10 @@ function v115Search_(ss,p){
   }
   var people=v113State_(v113Rows_(ss)).customers;
   v114Values_(people).forEach(function(x){push('Customer',x.name,x.mobile+(x.archived?' · Archived':''),'',null);});
+  var references=v119Lookup_(ss);
   v113JsonRows_(ss,'Receipt_Cloud_V93').reverse().forEach(function(x){
     var f=x.fields||{},v=Math.round(Number(f.cbV55RecAmt)*100)+Math.round(Number(f.cbV63Fee||0)*100)-Math.round(Number(f.cb70Discount||0)*100);
-    push('Receipt',f.cbV55RecCust||'',(f.cbV63Mobile||'')+' · '+(f.cbV55RecWork||'')+' · '+(f.cbV55RecMode||''),Utilities.formatDate(new Date(x.date),'Asia/Kolkata','yyyy-MM-dd'),Number.isSafeInteger(v)?v:null,x.bill+' '+(f.cbV63Utr||''));
+    push('Receipt',f.cbV55RecCust||'',(references[x.bill]?v119BillLabel_(references[x.bill])+' · ':'')+(f.cbV63Mobile||'')+' · '+(f.cbV55RecWork||'')+' · '+(f.cbV55RecMode||''),Utilities.formatDate(new Date(x.date),'Asia/Kolkata','yyyy-MM-dd'),Number.isSafeInteger(v)?v:null,x.bill+' '+(f.cbV63Utr||''));
   });
   v113Sources_(ss,'work').reverse().forEach(function(w){push('Work',w.name,[w.mobile,w.label,w.status].join(' · '),w.date,w.govFee+w.serviceFee);});
   v113Sources_(ss,'udhaar').reverse().forEach(function(u){push('Udhaar',u.name,u.label+' · '+u.status,u.date,u.remaining);});
